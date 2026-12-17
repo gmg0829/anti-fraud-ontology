@@ -1,4 +1,4 @@
-# Eval report (backend: uc-real, mock-LLM routing)
+# Eval report (backend: uc-mock, mock-LLM routing)
 
 - 题数 50；有本体准确率 **100%**；无本体基线 **4%**；阈值泄露 0
 
@@ -14,10 +14,10 @@
 ## 检索 vs 引用（按域）
 | 域 | 检索命中 | 被引用 | 引用率 |
 |---|---|---|---|
-| domains/telecom-fraud | 80 | 29 | 0.362 |
-| (无域) | 35 | 0 | 0.0 |
-| domains/common | 16 | 2 | 0.125 |
-| domains/marketing | 5 | 4 | 0.8 |
+| domains/telecom-fraud | 152 | 31 | 0.204 |
+| domains/common | 27 | 3 | 0.111 |
+| (无域) | 2 | 0 | 0.0 |
+| domains/marketing | 6 | 4 | 0.667 |
 
 ## 缺口队列（无定义的问题）
 - 洗钱分层交易是什么？

@@ -1,110 +1,110 @@
 @prefix uc: <urn:uc:> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-<urn:uc:page:a4a16f47-d701-4878-87ab-df78979e2dc9> a owl:Class ; rdfs:label "客户 (Customer)" ; uc:domain "domains/common" .
-<urn:uc:page:bb6bc9bd-7144-462a-b639-863fa488e0d7> a owl:DatatypeProperty ; rdfs:label "客户号" ; uc:domain "domains/common" .
-<urn:uc:page:153bf445-36ff-4016-bacf-9ae54d0f1250> a owl:DatatypeProperty ; rdfs:label "姓名" ; uc:domain "domains/common" .
-<urn:uc:page:da526b44-e8e1-437f-90f1-3b4500e254c7> a owl:DatatypeProperty ; rdfs:label "年龄" ; uc:domain "domains/common" .
-<urn:uc:page:d58df55d-cc97-436d-8b4d-b48564f3afbe> a owl:DatatypeProperty ; rdfs:label "常住城市" ; uc:domain "domains/common" .
-<urn:uc:page:255e897e-802f-4175-8978-550d4d36ea23> a owl:DatatypeProperty ; rdfs:label "职业" ; uc:domain "domains/common" .
-<urn:uc:page:3c860f11-9097-443e-9980-00c7593e991b> a owl:DatatypeProperty ; rdfs:label "风险等级" ; uc:domain "domains/common" .
-<urn:uc:page:acfb3937-8e3d-4386-b4e9-67ab3578b817> a owl:Class ; rdfs:label "账户 (Account)" ; uc:domain "domains/common" .
-<urn:uc:page:f087a438-caaf-4e2b-ab3c-b88902396d00> a owl:DatatypeProperty ; rdfs:label "账号" ; uc:domain "domains/common" .
-<urn:uc:page:19a5dbbf-0be0-46f1-ba12-dd5fd6b91d99> a owl:DatatypeProperty ; rdfs:label "开户日期" ; uc:domain "domains/common" .
-<urn:uc:page:7a41b27b-3482-4e74-a28d-533069765068> a owl:DatatypeProperty ; rdfs:label "账户类型" ; uc:domain "domains/common" .
-<urn:uc:page:6f064bf3-d406-4864-a69e-fe1c058d7a9c> a owl:DatatypeProperty ; rdfs:label "开户渠道" ; uc:domain "domains/common" .
-<urn:uc:page:98a47afb-4f2a-4d6e-a891-9233e3eb6e10> a owl:Class ; rdfs:label "卡 (Card)" ; uc:domain "domains/common" .
-<urn:uc:page:ed453e3f-eeb3-4b54-a366-c18f707028fa> a owl:DatatypeProperty ; rdfs:label "卡号(脱敏)" ; uc:domain "domains/common" .
-<urn:uc:page:dcb299f8-00fc-49f5-aed5-541044cdb91e> a owl:DatatypeProperty ; rdfs:label "卡类型" ; uc:domain "domains/common" .
-<urn:uc:page:aaa100b6-8020-499d-88d3-c7df4ba6582b> a owl:Class ; rdfs:label "设备 (Device)" ; uc:domain "domains/common" .
-<urn:uc:page:790cb3a9-af5e-4c2a-8018-e9f1100c7af1> a owl:DatatypeProperty ; rdfs:label "设备指纹" ; uc:domain "domains/common" .
-<urn:uc:page:b32401fa-d084-44b0-9142-34618f072ef1> a owl:DatatypeProperty ; rdfs:label "设备型号" ; uc:domain "domains/common" .
-<urn:uc:page:51c139a1-ac9a-41f6-b056-4dd4576fa7ca> a owl:DatatypeProperty ; rdfs:label "是否模拟器" ; uc:domain "domains/common" .
-<urn:uc:page:c9268cd7-1fcd-48d3-92c8-de607209e3f9> a owl:Class ; rdfs:label "IP (IP)" ; uc:domain "domains/common" .
-<urn:uc:page:8b8d1ced-00ae-462d-a534-ab39260f942d> a owl:DatatypeProperty ; rdfs:label "IP地址" ; uc:domain "domains/common" .
-<urn:uc:page:82c1443b-82bd-4351-99b7-28f980c4e4d1> a owl:DatatypeProperty ; rdfs:label "IP归属城市" ; uc:domain "domains/common" .
-<urn:uc:page:3f3a2699-47ba-44fc-b30c-1bedcb0ecf80> a owl:Class ; rdfs:label "手机号 (Phone)" ; uc:domain "domains/common" .
-<urn:uc:page:9e821596-e0c6-40d2-b3fb-d19e40757cb2> a owl:DatatypeProperty ; rdfs:label "手机号(脱敏)" ; uc:domain "domains/common" .
-<urn:uc:page:61be5cf2-fa8c-425f-8f4b-b12c8fa70abe> a owl:Class ; rdfs:label "商户 (Merchant)" ; uc:domain "domains/common" .
-<urn:uc:page:c96c5c8f-f46b-41cd-a981-bfc1e23fabaa> a owl:DatatypeProperty ; rdfs:label "商户号" ; uc:domain "domains/common" .
-<urn:uc:page:3af8a8f7-d92f-4566-b9bf-fc0fac2f7b30> a owl:DatatypeProperty ; rdfs:label "MCC" ; uc:domain "domains/common" .
-<urn:uc:page:0cdf77f2-9b46-4999-91ec-413e27507dc3> a owl:Class ; rdfs:label "交易 (Transaction)" ; uc:domain "domains/common" .
-<urn:uc:page:c788e377-0461-4881-b498-583b6510671d> a owl:DatatypeProperty ; rdfs:label "交易流水号" ; uc:domain "domains/common" .
-<urn:uc:page:46bb7e08-0381-414b-866d-a99266ab0c73> a owl:DatatypeProperty ; rdfs:label "交易时间" ; uc:domain "domains/common" .
-<urn:uc:page:fe302a33-7823-4251-b3a8-fa1222f10a51> a owl:DatatypeProperty ; rdfs:label "金额(元)" ; uc:domain "domains/common" .
-<urn:uc:page:42299485-e69b-4793-a1e7-876d2987ad06> a owl:DatatypeProperty ; rdfs:label "交易类型" ; uc:domain "domains/common" .
-<urn:uc:page:a45b8833-d58c-4817-91d7-b29475e1ef2f> a owl:DatatypeProperty ; rdfs:label "交易备注" ; uc:domain "domains/common" .
-<urn:uc:page:66c36f84-0ea1-4139-9728-f93e9c48400d> a owl:Class ; rdfs:label "登录事件 (LoginEvent)" ; uc:domain "domains/common" .
-<urn:uc:page:29e58acc-69c7-4ad0-aad4-8b5a99199c96> a owl:DatatypeProperty ; rdfs:label "事件ID" ; uc:domain "domains/common" .
-<urn:uc:page:04f8e192-ed7e-4cec-b9b9-a238cbdb71da> a owl:DatatypeProperty ; rdfs:label "登录时间" ; uc:domain "domains/common" .
-<urn:uc:page:8f16b3aa-dbaa-423f-8914-d7227ec01ae5> a owl:DatatypeProperty ; rdfs:label "远程控制环境" ; uc:domain "domains/common" .
-<urn:uc:page:7bd87150-a32b-4140-a4bd-8de63845698d> a owl:DatatypeProperty ; rdfs:label "新设备" ; uc:domain "domains/common" .
-<urn:uc:page:e9c1a33e-6e4e-40d0-98b4-3ae0814ad203> a owl:Class ; rdfs:label "案件 (Case)" ; uc:domain "domains/common" .
-<urn:uc:page:1a783b76-91c1-4f0b-9939-0ba450a3641f> a owl:DatatypeProperty ; rdfs:label "案件号" ; uc:domain "domains/common" .
-<urn:uc:page:8ddd95cd-2b45-47a3-99e2-c9256867506f> a owl:DatatypeProperty ; rdfs:label "诈骗类型" ; uc:domain "domains/common" .
-<urn:uc:page:9618c66f-7c8f-4d19-84ca-57c2a2c216ff> a owl:DatatypeProperty ; rdfs:label "案件角色" ; uc:domain "domains/common" .
-<urn:uc:page:fb33290b-cb0d-4cda-a572-cdfc4416fdf5> a owl:DatatypeProperty ; rdfs:label "损失金额" ; uc:domain "domains/common" .
-<urn:uc:page:6c8326f2-c994-4b45-b0ba-af84c6042681> a owl:Class ; rdfs:label "名单 (Watchlist)" ; uc:domain "domains/common" .
-<urn:uc:page:072d944f-dd3c-49ce-9d65-59d6aa5a476e> a owl:DatatypeProperty ; rdfs:label "名单类型" ; uc:domain "domains/common" .
-<urn:uc:page:69c939ed-90df-4eb3-8969-bbf789e0cbef> a owl:DatatypeProperty ; rdfs:label "名单对象类型" ; uc:domain "domains/common" .
-<urn:uc:page:1e3c13af-88bc-448e-83f8-51b2f7e99454> a owl:DatatypeProperty ; rdfs:label "名单对象值" ; uc:domain "domains/common" .
-<urn:uc:page:f9cbad96-4738-4a36-aa94-a45ab1917a7c> a owl:Class ; rdfs:label "解析实体 (ResolvedPerson)" ; uc:domain "domains/common" .
-<urn:uc:page:cb660d57-f98c-4ba2-b470-7377761364cd> a owl:Class ; rdfs:label "团伙 (Ring)" ; uc:domain "domains/common" .
-<urn:uc:page:98315b99-7ba0-491a-bef4-b4c75756f905> a owl:ObjectProperty ; rdfs:label "持有" ; uc:domain "domains/common" .
-<urn:uc:page:2c6aa4e5-9e7c-4851-9627-cddbd7d241df> a owl:ObjectProperty ; rdfs:label "持有卡" ; uc:domain "domains/common" .
-<urn:uc:page:f8fdb977-6719-4fba-87b3-076646294eeb> a owl:ObjectProperty ; rdfs:label "登录于" ; uc:domain "domains/common" .
-<urn:uc:page:3fbe7fea-58bf-4027-897d-a585023cc658> a owl:ObjectProperty ; rdfs:label "登录IP" ; uc:domain "domains/common" .
-<urn:uc:page:f3b39129-2974-446b-9aa6-1e236a4bb52e> a owl:ObjectProperty ; rdfs:label "转账给" ; uc:domain "domains/common" .
-<urn:uc:page:f108b742-d443-4d0b-8fcc-04d6bce80747> a owl:ObjectProperty ; rdfs:label "共用设备" ; uc:domain "domains/common" .
-<urn:uc:page:bb0eba23-b94c-4a94-9060-2cb1c3631106> a owl:ObjectProperty ; rdfs:label "共用IP" ; uc:domain "domains/common" .
-<urn:uc:page:64bb15dd-b7a0-4b7b-a8b3-6c6a3c28d1e6> a owl:ObjectProperty ; rdfs:label "命中名单" ; uc:domain "domains/common" .
-<urn:uc:page:e04e4ac4-d568-494c-a1b1-0e9dbe965b2b> a owl:ObjectProperty ; rdfs:label "归属案件" ; uc:domain "domains/common" .
-<urn:uc:page:6d439b60-c966-4b6b-9b23-4083866bd8ff> a owl:ObjectProperty ; rdfs:label "解析为" ; uc:domain "domains/common" .
-<urn:uc:page:53c0cc6d-b16a-4e0f-b656-bcdf238e8c3e> a owl:ObjectProperty ; rdfs:label "属于团伙" ; uc:domain "domains/common" .
-<urn:uc:page:eded2a75-aff2-4b69-b74e-a0ca56d08a8d> a uc:Page ; rdfs:label "M001 快进快出比率" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:d01827da-517f-4bc5-bf62-bb8ea2b63fd7> a uc:Page ; rdfs:label "M002 入账交易对手数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:b8d86989-264a-4aac-9592-58e9c1531f2a> a uc:Page ; rdfs:label "M003 出账交易对手数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:02d68fb2-6386-4dd5-b716-bc79eff16c61> a uc:Page ; rdfs:label "M004 夜间交易占比" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:56504e75-e044-4b92-a213-5237025da80c> a uc:Page ; rdfs:label "M005 新开户" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:5a580eaf-f333-40dd-a575-dca85668fcca> a uc:Page ; rdfs:label "M005_MKT 新开户" ; uc:domain "domains/marketing" .
-<urn:uc:page:df47b28f-ef31-47ec-add5-c1d8dc1e11a4> a uc:Page ; rdfs:label "M006 单笔大额转出次数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:ba78ab49-c7b6-4225-ae40-21e8bc5893f1> a uc:Page ; rdfs:label "M007 向新收款人转账金额" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:c65fd5cd-7e0f-481d-b64d-075335374edd> a uc:Page ; rdfs:label "M008 远程控制登录次数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:62edd3c1-4dab-4da9-b2b9-c1a52f6a5985> a uc:Page ; rdfs:label "M009 异地登录次数" ; uc:domain "domains/common" .
-<urn:uc:page:8c4b25f5-f616-4848-8881-75360fb2101b> a uc:Page ; rdfs:label "M010 设备关联账户数" ; uc:domain "domains/common" .
-<urn:uc:page:cd353332-9d5b-4c69-95df-cf63a9d10032> a uc:Page ; rdfs:label "M011 IP关联账户数" ; uc:domain "domains/common" .
-<urn:uc:page:d7eb26f3-2365-4ea1-8850-300ff1d64184> a uc:Page ; rdfs:label "M012 整数金额转账占比" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:bfae6c6f-8ec6-4aa1-8fbd-8a8ad9146988> a uc:Page ; rdfs:label "M013 小额试探交易次数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:3df6c459-60ed-4dcc-80c5-72d31777b52b> a uc:Page ; rdfs:label "M014 资金停留时长中位数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:cc032d1a-0fc7-4a52-8984-172e3630f411> a uc:Page ; rdfs:label "M015 命中涉诈名单次数" ; uc:domain "domains/common" .
-<urn:uc:page:6559377b-5acc-4ec3-8fdb-0265685af7c6> a uc:Page ; rdfs:label "M016 递增转账序列长度" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:2280a835-e38e-4c06-af27-e23b84a1a68e> a uc:Page ; rdfs:label "M017 规则误报率" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:76942844-f1ae-42ab-abb6-ec98c75b6e25> a uc:Page ; rdfs:label "M018 案件损失金额" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:ed8ed929-3c08-4ec5-be24-9961625b22d0> a uc:Page ; rdfs:label "M019 涉案账户数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:3d53f8cf-cc3f-4763-8d04-f609c7ace698> a uc:Page ; rdfs:label "M020 登录后快速转账次数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:1b9e2722-2c09-42e8-8fa3-57e85dfb715c> a uc:Page ; rdfs:label "M021 老年客户大额转出占比" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:3d4c7f5c-e383-4e44-af14-346dddee64cb> a uc:Page ; rdfs:label "M022 敏感备注转账次数" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:e6223f13-d313-4206-93d8-8dcd30b03072> a uc:Page ; rdfs:label "T_KF 冒充客服" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:5981d6a7-cf1c-4d26-92c1-c33494ed8a23> a uc:Page ; rdfs:label "T_SD 刷单返利" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:c068a1de-4028-47b1-932b-836ddaef6378> a uc:Page ; rdfs:label "T_SZP 杀猪盘/投资理财" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:662ccd4e-1ae2-4564-8a23-b0ab75ebb4db> a uc:Page ; rdfs:label "T_GJF 冒充公检法" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:c7c7c9e4-826f-4292-ad0d-5b17d0ebb4af> a uc:Page ; rdfs:label "T_ZZK 中转卡/跑分" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:e6f22b32-8f87-46ca-a6dc-e28112c93356> a uc:Page ; rdfs:label "R001 中转卡快进快出" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:bb711cdb-af1b-4693-9f09-da7e92cb42e8> a uc:Page ; rdfs:label "R002 多对手入账聚集" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:9e6d0049-71ff-4a22-87ef-a509911374fc> a uc:Page ; rdfs:label "R003 夜间高频交易" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:cfbdb9eb-d949-4868-afe7-906f71cc07b8> a uc:Page ; rdfs:label "R004 共用设备团伙" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:0c3de00e-5b73-4eef-b089-fb78f67b4120> a uc:Page ; rdfs:label "R005 远程控制后转账" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:ddfccdeb-f9cf-4e39-b7c8-5c8ae746001d> a uc:Page ; rdfs:label "R006 递增转账序列" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:19a967a0-ff20-4908-a3aa-d39d3b4cc147> a uc:Page ; rdfs:label "R007 敏感备注转账" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:0b45fe0b-de56-4eee-a1ee-c1d2377a387f> a uc:Page ; rdfs:label "R008 老年客户大额转出" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:c42f26b1-d663-4207-b549-de4510b27b2d> a uc:Page ; rdfs:label "R009 命中涉诈名单" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:1b1b24e6-cda7-4b5a-9eee-7783f71fb325> a uc:Page ; rdfs:label "R010 新设备异地登录后转账" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:44ff8c0e-9599-4868-bc77-8a52c06e696b> a uc:Page ; rdfs:label "R011 老年客户购买本行理财放行" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:b0871235-4feb-41d1-9367-546f710b6ff9> a uc:Page ; rdfs:label "A_BLOCK 拦截" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:c2a4e0df-a670-4773-900e-a534e13aa2dd> a uc:Page ; rdfs:label "A_VERIFY 加强验证" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:a233b9d3-cce3-48a9-a988-626686628162> a uc:Page ; rdfs:label "A_DELAY 延迟到账" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:4fee55f4-384e-4807-8f2c-676f066e78ac> a uc:Page ; rdfs:label "A_FREEZE 止付" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:6413896b-7bdf-45c0-b63e-c4f743d85b6d> a uc:Page ; rdfs:label "A_CALL 电话核实" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:71367044-0079-47cd-a363-be83563b890b> a uc:Page ; rdfs:label "A_ALLOW 放行" ; uc:domain "domains/telecom-fraud" .
-<urn:uc:page:8d994977-6322-4154-b36d-100d60b9e400> a uc:Page ; rdfs:label "P001 电信网络诈骗风险防控管理办法（虚构）" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:8fa5774d-7f09-4d1a-8ad7-d76e9e61b4e5> a owl:Class ; rdfs:label "客户 (Customer)" ; uc:domain "domains/common" .
+<urn:uc:page:210c7e81-e71c-40f9-8dcd-698a126f9af1> a owl:DatatypeProperty ; rdfs:label "客户号" ; uc:domain "domains/common" .
+<urn:uc:page:138fefab-f69b-4394-bda8-7390f2c0bbaf> a owl:DatatypeProperty ; rdfs:label "姓名" ; uc:domain "domains/common" .
+<urn:uc:page:c34a7d0a-9891-42c5-a96c-c258a1ed66ea> a owl:DatatypeProperty ; rdfs:label "年龄" ; uc:domain "domains/common" .
+<urn:uc:page:42a61e18-ba1d-40c9-bce0-b9fa11025d70> a owl:DatatypeProperty ; rdfs:label "常住城市" ; uc:domain "domains/common" .
+<urn:uc:page:80631357-8e18-4f98-a705-7c005153e31a> a owl:DatatypeProperty ; rdfs:label "职业" ; uc:domain "domains/common" .
+<urn:uc:page:6bab53a5-2e6a-4d4b-bcf3-1a5e67d3f0da> a owl:DatatypeProperty ; rdfs:label "风险等级" ; uc:domain "domains/common" .
+<urn:uc:page:0b1dfcad-61b6-462f-a5db-d1ed75728cdc> a owl:Class ; rdfs:label "账户 (Account)" ; uc:domain "domains/common" .
+<urn:uc:page:830e8f46-7d50-4c37-a9b4-890f6dac8db6> a owl:DatatypeProperty ; rdfs:label "账号" ; uc:domain "domains/common" .
+<urn:uc:page:62bf27cf-b9b6-46f2-840e-184dce05ffa2> a owl:DatatypeProperty ; rdfs:label "开户日期" ; uc:domain "domains/common" .
+<urn:uc:page:b7f8d352-cbf8-462a-822a-a6b2598d4813> a owl:DatatypeProperty ; rdfs:label "账户类型" ; uc:domain "domains/common" .
+<urn:uc:page:a6e8f502-efb4-4cf2-8941-b9041703fcf9> a owl:DatatypeProperty ; rdfs:label "开户渠道" ; uc:domain "domains/common" .
+<urn:uc:page:5753b6a0-446b-4914-b09b-6322a85739e9> a owl:Class ; rdfs:label "卡 (Card)" ; uc:domain "domains/common" .
+<urn:uc:page:4ff98256-a55e-4328-8f02-239d13188ef9> a owl:DatatypeProperty ; rdfs:label "卡号(脱敏)" ; uc:domain "domains/common" .
+<urn:uc:page:07e3762a-5e65-4279-8b6c-3bb0d206263c> a owl:DatatypeProperty ; rdfs:label "卡类型" ; uc:domain "domains/common" .
+<urn:uc:page:e99b05fe-3ce0-47f3-9853-9fbb8b36f9f0> a owl:Class ; rdfs:label "设备 (Device)" ; uc:domain "domains/common" .
+<urn:uc:page:28b990f5-4ec9-4904-8d7d-c01ed20e63f9> a owl:DatatypeProperty ; rdfs:label "设备指纹" ; uc:domain "domains/common" .
+<urn:uc:page:517867b0-2b00-4e7b-9c66-dd7e94075d59> a owl:DatatypeProperty ; rdfs:label "设备型号" ; uc:domain "domains/common" .
+<urn:uc:page:7edc08f5-23fd-4412-b930-4754d830e326> a owl:DatatypeProperty ; rdfs:label "是否模拟器" ; uc:domain "domains/common" .
+<urn:uc:page:4a9c411f-d21d-4a34-989e-c14d2664e29f> a owl:Class ; rdfs:label "IP (IP)" ; uc:domain "domains/common" .
+<urn:uc:page:9a926457-96fa-4ff4-8bd1-5f3bc99f7245> a owl:DatatypeProperty ; rdfs:label "IP地址" ; uc:domain "domains/common" .
+<urn:uc:page:24d997a9-fc14-4497-b2dd-04bdcf1d74b8> a owl:DatatypeProperty ; rdfs:label "IP归属城市" ; uc:domain "domains/common" .
+<urn:uc:page:4f9672eb-35d6-401a-b5fd-385722cfa4f8> a owl:Class ; rdfs:label "手机号 (Phone)" ; uc:domain "domains/common" .
+<urn:uc:page:d9c74f16-af37-4b8d-9d0b-b6e0f69c7129> a owl:DatatypeProperty ; rdfs:label "手机号(脱敏)" ; uc:domain "domains/common" .
+<urn:uc:page:4b6eaf0b-c7ef-466a-bc75-84e733e95da9> a owl:Class ; rdfs:label "商户 (Merchant)" ; uc:domain "domains/common" .
+<urn:uc:page:5244f76a-2dd0-474f-9873-6e2bca8798f8> a owl:DatatypeProperty ; rdfs:label "商户号" ; uc:domain "domains/common" .
+<urn:uc:page:eca3e2dd-4103-4a05-adf5-2e665de4017b> a owl:DatatypeProperty ; rdfs:label "MCC" ; uc:domain "domains/common" .
+<urn:uc:page:eaf8d97c-0df7-4e23-ac98-fc588c6ab2f1> a owl:Class ; rdfs:label "交易 (Transaction)" ; uc:domain "domains/common" .
+<urn:uc:page:2b60a6a7-2a61-4aa5-a89d-639eb0f843b5> a owl:DatatypeProperty ; rdfs:label "交易流水号" ; uc:domain "domains/common" .
+<urn:uc:page:7adee8c2-09b0-4506-a24b-ef44e09f4d64> a owl:DatatypeProperty ; rdfs:label "交易时间" ; uc:domain "domains/common" .
+<urn:uc:page:1a499c62-c60d-4baa-bdc2-6c709bea732a> a owl:DatatypeProperty ; rdfs:label "金额(元)" ; uc:domain "domains/common" .
+<urn:uc:page:6cec0b88-6f10-4b52-ad34-4ce0bc645a6c> a owl:DatatypeProperty ; rdfs:label "交易类型" ; uc:domain "domains/common" .
+<urn:uc:page:4447e173-fe3e-44ff-a4f2-14a2b4784c35> a owl:DatatypeProperty ; rdfs:label "交易备注" ; uc:domain "domains/common" .
+<urn:uc:page:00a8ec3e-3a56-40f9-9c28-fff19d8f5ccb> a owl:Class ; rdfs:label "登录事件 (LoginEvent)" ; uc:domain "domains/common" .
+<urn:uc:page:cb4b15b2-53b7-45e0-b7b0-36862f9f4e97> a owl:DatatypeProperty ; rdfs:label "事件ID" ; uc:domain "domains/common" .
+<urn:uc:page:9e06bf70-1282-487f-a32e-86855533d57f> a owl:DatatypeProperty ; rdfs:label "登录时间" ; uc:domain "domains/common" .
+<urn:uc:page:28c170a8-5512-45d5-a89a-154a4392b040> a owl:DatatypeProperty ; rdfs:label "远程控制环境" ; uc:domain "domains/common" .
+<urn:uc:page:6d00c7f7-2442-4844-8585-04c9e1fb674f> a owl:DatatypeProperty ; rdfs:label "新设备" ; uc:domain "domains/common" .
+<urn:uc:page:2be2cf69-3224-4852-a6ef-b5c088971976> a owl:Class ; rdfs:label "案件 (Case)" ; uc:domain "domains/common" .
+<urn:uc:page:429648b0-889a-448b-bd23-a9c4e9617e30> a owl:DatatypeProperty ; rdfs:label "案件号" ; uc:domain "domains/common" .
+<urn:uc:page:ded4c692-c541-42fd-a2e5-21394a873f1b> a owl:DatatypeProperty ; rdfs:label "诈骗类型" ; uc:domain "domains/common" .
+<urn:uc:page:7ae9af24-1c8e-4309-81b5-ce246a224043> a owl:DatatypeProperty ; rdfs:label "案件角色" ; uc:domain "domains/common" .
+<urn:uc:page:6793fec1-4214-429e-ae09-aada8ad5de4d> a owl:DatatypeProperty ; rdfs:label "损失金额" ; uc:domain "domains/common" .
+<urn:uc:page:59a9f9e0-1002-4241-ad8e-25ea90fa723a> a owl:Class ; rdfs:label "名单 (Watchlist)" ; uc:domain "domains/common" .
+<urn:uc:page:cb2a0a7d-6245-4233-b8d2-8917c22622a0> a owl:DatatypeProperty ; rdfs:label "名单类型" ; uc:domain "domains/common" .
+<urn:uc:page:93299f87-acc6-44a9-b30d-eee5a48e33e8> a owl:DatatypeProperty ; rdfs:label "名单对象类型" ; uc:domain "domains/common" .
+<urn:uc:page:41da4250-4fc6-4881-a6be-0999833c18c7> a owl:DatatypeProperty ; rdfs:label "名单对象值" ; uc:domain "domains/common" .
+<urn:uc:page:334a2725-c27a-42f7-9383-a52931f96789> a owl:Class ; rdfs:label "解析实体 (ResolvedPerson)" ; uc:domain "domains/common" .
+<urn:uc:page:9eee53fb-a122-4377-aacc-debbd6305db2> a owl:Class ; rdfs:label "团伙 (Ring)" ; uc:domain "domains/common" .
+<urn:uc:page:80c89691-8d82-48fb-81e1-a481736c9661> a owl:ObjectProperty ; rdfs:label "持有" ; uc:domain "domains/common" .
+<urn:uc:page:d512f12e-8e61-4866-ae96-4aa86880cbcb> a owl:ObjectProperty ; rdfs:label "持有卡" ; uc:domain "domains/common" .
+<urn:uc:page:44fa0157-4d54-4d31-8946-66209ec3cf3d> a owl:ObjectProperty ; rdfs:label "登录于" ; uc:domain "domains/common" .
+<urn:uc:page:71e038ef-63c4-4560-a2e3-bc18a679b859> a owl:ObjectProperty ; rdfs:label "登录IP" ; uc:domain "domains/common" .
+<urn:uc:page:cd4a25b7-dbfc-48ed-88f2-137c91f7f0da> a owl:ObjectProperty ; rdfs:label "转账给" ; uc:domain "domains/common" .
+<urn:uc:page:3c8286ba-6b28-4b2d-8245-8084a24cd15b> a owl:ObjectProperty ; rdfs:label "共用设备" ; uc:domain "domains/common" .
+<urn:uc:page:60b1b60b-01c0-4dd2-b7ef-4959d25d0e90> a owl:ObjectProperty ; rdfs:label "共用IP" ; uc:domain "domains/common" .
+<urn:uc:page:12d4813c-770a-4376-a052-8436808676db> a owl:ObjectProperty ; rdfs:label "命中名单" ; uc:domain "domains/common" .
+<urn:uc:page:99792e6b-e563-4a9d-b1b8-459ec9f9a6ba> a owl:ObjectProperty ; rdfs:label "归属案件" ; uc:domain "domains/common" .
+<urn:uc:page:9d94dc69-29c8-498d-b2ed-c54ce7c76d17> a owl:ObjectProperty ; rdfs:label "解析为" ; uc:domain "domains/common" .
+<urn:uc:page:afab6495-d91e-4189-ad2a-53b88b39a529> a owl:ObjectProperty ; rdfs:label "属于团伙" ; uc:domain "domains/common" .
+<urn:uc:page:40e3db06-4218-466b-b21e-2c4e9b2d6106> a uc:Page ; rdfs:label "M001 快进快出比率" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:b0589ac1-1d89-4b63-92d4-1058aead90cc> a uc:Page ; rdfs:label "M002 入账交易对手数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:47edeebd-01ce-4400-a8a5-bc5ead5670b9> a uc:Page ; rdfs:label "M003 出账交易对手数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:f9505b08-92f9-4822-bbf4-8e9863bd3536> a uc:Page ; rdfs:label "M004 夜间交易占比" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:04ac2a84-365f-4f46-b946-44f1ae0a4b76> a uc:Page ; rdfs:label "M005 新开户" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:7a69904a-8e04-4bfd-a2a0-fed0058976b3> a uc:Page ; rdfs:label "M005_MKT 新开户" ; uc:domain "domains/marketing" .
+<urn:uc:page:956eff40-ed5c-4928-89f4-a8639f0e63c4> a uc:Page ; rdfs:label "M006 单笔大额转出次数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:48b3c804-a4e5-4bef-b20b-c218321abedc> a uc:Page ; rdfs:label "M007 向新收款人转账金额" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:4b6e47bc-1d3a-4522-9afa-7337e06bf9eb> a uc:Page ; rdfs:label "M008 远程控制登录次数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:360477f6-c380-4fdf-b04e-f310e113d201> a uc:Page ; rdfs:label "M009 异地登录次数" ; uc:domain "domains/common" .
+<urn:uc:page:90f49b7a-21f9-4cd4-b619-d7bf0d731489> a uc:Page ; rdfs:label "M010 设备关联账户数" ; uc:domain "domains/common" .
+<urn:uc:page:1092d6ed-853c-4edf-a50d-1ff2f98ed1c6> a uc:Page ; rdfs:label "M011 IP关联账户数" ; uc:domain "domains/common" .
+<urn:uc:page:276a1427-6614-49ae-830d-d125df180531> a uc:Page ; rdfs:label "M012 整数金额转账占比" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:3c5bf494-7b2e-4bdd-9857-45807ed45812> a uc:Page ; rdfs:label "M013 小额试探交易次数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:f727bc1a-4771-45f2-b365-9676fcb4645f> a uc:Page ; rdfs:label "M014 资金停留时长中位数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:838a4b29-1e4e-47ea-a931-d27b5fcf1012> a uc:Page ; rdfs:label "M015 命中涉诈名单次数" ; uc:domain "domains/common" .
+<urn:uc:page:29625f5f-582a-47eb-b2db-e61cbd6824d5> a uc:Page ; rdfs:label "M016 递增转账序列长度" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:ac66c06f-a4ac-4187-b275-e55b1c1d4dc4> a uc:Page ; rdfs:label "M017 规则误报率" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:612b1dee-7aa0-488b-b14c-48bc9c8e4ce8> a uc:Page ; rdfs:label "M018 案件损失金额" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:63b8465b-643a-4eb3-8c43-1975a6b9c876> a uc:Page ; rdfs:label "M019 涉案账户数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:cfe06979-a9f0-44ff-aad6-fdb2a854812b> a uc:Page ; rdfs:label "M020 登录后快速转账次数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:6594482b-81cc-47b9-8681-7f5662d996a1> a uc:Page ; rdfs:label "M021 老年客户大额转出占比" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:36bfbff9-f422-4014-8b04-13ca1b07d1d0> a uc:Page ; rdfs:label "M022 敏感备注转账次数" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:e267391a-eb48-42f8-aba6-104a30774bf9> a uc:Page ; rdfs:label "T_KF 冒充客服" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:780ddc33-3bc7-460b-be2d-ed8c80ad7cc1> a uc:Page ; rdfs:label "T_SD 刷单返利" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:2e8d50ba-2ee1-466d-a10e-8e9e36a19ca0> a uc:Page ; rdfs:label "T_SZP 杀猪盘/投资理财" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:a808dde1-60c2-4546-8833-b010baeaede5> a uc:Page ; rdfs:label "T_GJF 冒充公检法" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:1abfcfaa-bcc2-4b23-b68d-7eb7de68086f> a uc:Page ; rdfs:label "T_ZZK 中转卡/跑分" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:ec122005-3b0a-411e-a292-77092a5e2e22> a uc:Page ; rdfs:label "R001 中转卡快进快出" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:51132aea-5585-4e10-8477-21a0011819fa> a uc:Page ; rdfs:label "R002 多对手入账聚集" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:2e13e085-3ce0-485e-9362-a7f13aafef83> a uc:Page ; rdfs:label "R003 夜间高频交易" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:2c743681-401a-4961-a7f4-6d15330df450> a uc:Page ; rdfs:label "R004 共用设备团伙" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:6459c25d-56b1-4705-9995-a16ed695aec7> a uc:Page ; rdfs:label "R005 远程控制后转账" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:f1b9ee37-5ef5-4aa6-b487-518bd8bf4d78> a uc:Page ; rdfs:label "R006 递增转账序列" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:6a87b0df-6655-4a8e-baeb-b2cb8962172a> a uc:Page ; rdfs:label "R007 敏感备注转账" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:5e9cdacf-7565-4b3b-b321-e82901af8e96> a uc:Page ; rdfs:label "R008 老年客户大额转出" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:12696a90-d54a-4370-b065-6662fa828298> a uc:Page ; rdfs:label "R009 命中涉诈名单" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:71d0a18b-f4c1-4f8f-ab38-2e78381e7a5d> a uc:Page ; rdfs:label "R010 新设备异地登录后转账" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:956eb0b4-5351-4ee8-922d-0bcca22239fe> a uc:Page ; rdfs:label "R011 老年客户购买本行理财放行" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:94c16dc7-139e-45f6-902c-a730ac3a4142> a uc:Page ; rdfs:label "A_BLOCK 拦截" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:c937106f-7087-4934-9ddd-64e61ef4fe2f> a uc:Page ; rdfs:label "A_VERIFY 加强验证" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:d18fbf6d-2f37-4d88-8624-d589e6e7fe36> a uc:Page ; rdfs:label "A_DELAY 延迟到账" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:48baed41-8492-4127-9f8f-16ff5e200b34> a uc:Page ; rdfs:label "A_FREEZE 止付" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:b6b8a084-7cc9-40cf-9fbc-66a50f0391b7> a uc:Page ; rdfs:label "A_CALL 电话核实" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:d768a72f-a94a-45e9-887f-35fb9450c136> a uc:Page ; rdfs:label "A_ALLOW 放行" ; uc:domain "domains/telecom-fraud" .
+<urn:uc:page:61db7304-5740-4335-8787-3eab5aab9785> a uc:Page ; rdfs:label "P001 电信网络诈骗风险防控管理办法（虚构）" ; uc:domain "domains/telecom-fraud" .
 [] a uc:ExportPage .

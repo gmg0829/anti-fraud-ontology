@@ -1,0 +1,9 @@
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.page { padding: 16px 20px 32px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.pii { color: #999; font-style: italic; }
+.muted { color: #8c8c8c; }
+.full-height { height: 100%; }
+.gap-between { display: flex; gap: 12px; }
+.flex-1 { flex: 1; }

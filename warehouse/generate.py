@@ -303,17 +303,28 @@ def write(w: W):
         DB.unlink()
     con = duckdb.connect(str(DB))
     import pandas as pd  # noqa: F401  (duckdb accepts list-of-dict via pandas)
+    from datetime import date
     for name, rows in [("customers", w.customers), ("accounts", w.accounts), ("cards", w.cards), ("devices", w.devices),
                        ("merchants", w.merchants), ("txns", w.txns), ("login_events", w.logins), ("cases", w.cases),
                        ("watchlists", w.watch)]:
         df = pd.DataFrame(rows)
+        # pandas>=3.0: str cols get native `str` dtype and datetime.date cols stay `object`,
+        # neither of which duckdb's register() accepts -> rebuild with concrete dtypes.
+        for c in df.columns:
+            if df[c].dtype != "object":
+                df[c] = df[c].astype(object)
+            if df[c].map(type).eq(date).any():
+                df[c] = pd.to_datetime(df[c].dropna().apply(lambda x: x.isoformat()))
         con.register("df", df)
         con.execute(f"CREATE TABLE {name} AS SELECT * FROM df")
         con.unregister("df")
     con.execute("CREATE TABLE meta AS SELECT TIMESTAMP '2026-12-15 23:59:59' AS as_of")
     # rule thresholds table (restricted) + rule_hits produced by evaluating rules on metrics later (ci/build_hits)
     th = [dict(rule_id=r[0], param=k, value=v) for r in RULES_CONFIG for k, v in r[4].items()]
-    con.register("df", pd.DataFrame(th)); con.execute("CREATE TABLE rule_thresholds AS SELECT * FROM df"); con.unregister("df")
+    df = pd.DataFrame(th)
+    for c in df.columns:
+        df[c] = df[c].astype(object)
+    con.register("df", df); con.execute("CREATE TABLE rule_thresholds AS SELECT * FROM df"); con.unregister("df")
     con.close()
     cfg = [dict(rule_id=r[0], name=r[1], metrics=r[2], expression=r[3], params=r[4], typologies=r[5], action=r[6],
                 enabled=True, updated_at="2026-11-20T10:00:00Z", owner="策略团队-张策略(虚构)") for r in RULES_CONFIG]

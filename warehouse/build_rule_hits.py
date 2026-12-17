@@ -37,6 +37,9 @@ for r in cfg:
                              hit_time=as_of - timedelta(days=rng.randint(0, 29), minutes=rng.randint(0, 1400)),
                              action=r["action"], disposition=disp))
 con.execute("DROP TABLE IF EXISTS rule_hits")
-con.register("df", pd.DataFrame(rows))
+df = pd.DataFrame(rows)
+for c in df.columns:
+    df[c] = df[c].astype(object)  # pandas>=3.0 `str` dtype is not ingestible by duckdb register()
+con.register("df", df)
 con.execute("CREATE TABLE rule_hits AS SELECT * FROM df")
 print("rule_hits:", con.execute("SELECT rule_id, COUNT(*), SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END) FROM rule_hits GROUP BY 1 ORDER BY 1").fetchall())

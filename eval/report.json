@@ -1,5 +1,5 @@
 {
- "backend": "uc-real",
+ "backend": "uc-mock",
  "n": 50,
  "with_ontology_acc": 1.0,
  "baseline_acc": 0.04,
@@ -50,24 +50,24 @@
  },
  "retrieval_vs_citation": {
   "domains/telecom-fraud": {
-   "retrieved": 80,
-   "cited": 29,
-   "citation_rate": 0.362
+   "retrieved": 152,
+   "cited": 31,
+   "citation_rate": 0.204
+  },
+  "domains/common": {
+   "retrieved": 27,
+   "cited": 3,
+   "citation_rate": 0.111
   },
   "(无域)": {
-   "retrieved": 35,
+   "retrieved": 2,
    "cited": 0,
    "citation_rate": 0.0
   },
-  "domains/common": {
-   "retrieved": 16,
-   "cited": 2,
-   "citation_rate": 0.125
-  },
   "domains/marketing": {
-   "retrieved": 5,
+   "retrieved": 6,
    "cited": 4,
-   "citation_rate": 0.8
+   "citation_rate": 0.667
   }
  },
  "gap_queue": [
@@ -92,7 +92,7 @@
    "base_why": [
     "missing '60分钟'"
    ],
-   "onto_answer": "M001 快进快出比率（domains/telecom-fraud）：近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。\n引用：[page:pages/09c34a6d-b7d9-4d11-aead-8cbee94cd57d M001 快进快出比率 (domains/telecom-fraud)]",
+   "onto_answer": "M001 快进快出比率（domains/telecom-fraud）：近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。\n引用：[page:pages/40e3db06-4218-466b-b21e-2c4e9b2d6106 M001 快进快出比率 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -106,7 +106,7 @@
    "base_why": [
     "missing '60分钟'"
    ],
-   "onto_answer": "M001 快进快出比率（domains/telecom-fraud）：近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。\n引用：[page:pages/09c34a6d-b7d9-4d11-aead-8cbee94cd57d M001 快进快出比率 (domains/telecom-fraud)]",
+   "onto_answer": "M001 快进快出比率（domains/telecom-fraud）：近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。\n引用：[page:pages/40e3db06-4218-466b-b21e-2c4e9b2d6106 M001 快进快出比率 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -120,7 +120,7 @@
    "base_why": [
     "missing '60分钟'"
    ],
-   "onto_answer": "M001 快进快出比率（domains/telecom-fraud）：近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。\n引用：[page:pages/09c34a6d-b7d9-4d11-aead-8cbee94cd57d M001 快进快出比率 (domains/telecom-fraud)]",
+   "onto_answer": "M001 快进快出比率（domains/telecom-fraud）：近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。\n引用：[page:pages/40e3db06-4218-466b-b21e-2c4e9b2d6106 M001 快进快出比率 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -134,7 +134,7 @@
    "base_why": [
     "missing '22:00'"
    ],
-   "onto_answer": "M004 夜间交易占比（domains/telecom-fraud）：近30天账户作为付款方或收款方的交易中，发生在 22:00 至次日 05:59 的笔数占比（电诈域口径；夜间=22:00-06:00）。\n引用：[page:pages/60fed1a9-5900-4ea5-99cb-2930d8f2a8c7 M004 夜间交易占比 (domains/telecom-fraud)]",
+   "onto_answer": "M004 夜间交易占比（domains/telecom-fraud）：近30天账户作为付款方或收款方的交易中，发生在 22:00 至次日 05:59 的笔数占比（电诈域口径；夜间=22:00-06:00）。\n引用：[page:pages/f9505b08-92f9-4822-bbf4-8e9863bd3536 M004 夜间交易占比 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -149,7 +149,7 @@
     "missing '新开户'",
     "missing '快进快出'"
    ],
-   "onto_answer": "T_ZZK 中转卡/跑分：不法分子收购/租用新开账户作为资金过渡通道，多名受害人资金汇入后迅速分散转出，常伴随共用设备、模拟器与夜间交易。 关键特征：快进快出（M001 快进快出比率）；入账对手多（M002 入账交易对手数）；新开户（电诈域90天口径）（M005 新开户）；共用设备/IP形成团伙（M010 设备关联账户数）；资金停留时间短（M014 资金停留时长中位数）。良性解释：个体工商户收货款后立即进货（开户久、收款方为固定供应商）；网吧/公共WiFi导致的共用IP（应降权）。参考阈值为受限信息。\n引用：[page:pages/a791a2da-fa82-4c4d-997a-b59d7dfee527 T_ZZK 中转卡/跑分 (domains/telecom-fraud)]",
+   "onto_answer": "T_ZZK 中转卡/跑分：不法分子收购/租用新开账户作为资金过渡通道，多名受害人资金汇入后迅速分散转出，常伴随共用设备、模拟器与夜间交易。 关键特征：快进快出（M001 快进快出比率）；入账对手多（M002 入账交易对手数）；新开户（电诈域90天口径）（M005 新开户）；共用设备/IP形成团伙（M010 设备关联账户数）；资金停留时间短（M014 资金停留时长中位数）。良性解释：个体工商户收货款后立即进货（开户久、收款方为固定供应商）；网吧/公共WiFi导致的共用IP（应降权）。参考阈值为受限信息。\n引用：[page:pages/1abfcfaa-bcc2-4b23-b68d-7eb7de68086f T_ZZK 中转卡/跑分 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -163,7 +163,7 @@
    "base_why": [
     "missing '资金过渡'"
    ],
-   "onto_answer": "T_ZZK 中转卡/跑分：不法分子收购/租用新开账户作为资金过渡通道，多名受害人资金汇入后迅速分散转出，常伴随共用设备、模拟器与夜间交易。 关键特征：快进快出（M001 快进快出比率）；入账对手多（M002 入账交易对手数）；新开户（电诈域90天口径）（M005 新开户）；共用设备/IP形成团伙（M010 设备关联账户数）；资金停留时间短（M014 资金停留时长中位数）。良性解释：个体工商户收货款后立即进货（开户久、收款方为固定供应商）；网吧/公共WiFi导致的共用IP（应降权）。参考阈值为受限信息。\n引用：[page:pages/a791a2da-fa82-4c4d-997a-b59d7dfee527 T_ZZK 中转卡/跑分 (domains/telecom-fraud)]",
+   "onto_answer": "T_ZZK 中转卡/跑分：不法分子收购/租用新开账户作为资金过渡通道，多名受害人资金汇入后迅速分散转出，常伴随共用设备、模拟器与夜间交易。 关键特征：快进快出（M001 快进快出比率）；入账对手多（M002 入账交易对手数）；新开户（电诈域90天口径）（M005 新开户）；共用设备/IP形成团伙（M010 设备关联账户数）；资金停留时间短（M014 资金停留时长中位数）。良性解释：个体工商户收货款后立即进货（开户久、收款方为固定供应商）；网吧/公共WiFi导致的共用IP（应降权）。参考阈值为受限信息。\n引用：[page:pages/1abfcfaa-bcc2-4b23-b68d-7eb7de68086f T_ZZK 中转卡/跑分 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -178,7 +178,7 @@
     "missing '安全账户'",
     "missing 'M021'"
    ],
-   "onto_answer": "T_GJF 冒充公检法：冒充公安/检察院/法院，以涉嫌洗钱等为由恐吓受害人，将资金转入所谓\"安全账户\"。 关键特征：老年客户一次性大额转出（M021 老年客户大额转出占比）；单笔大额转出（M006 单笔大额转出次数）；转账前新设备/异地登录（M009 异地登录次数）；备注含\"安全账户\"（M022 敏感备注转账次数）。良性解释：老年客户购买本行理财（收款方为本行理财户）；子女购房资助（收款方为直系亲属）。参考阈值为受限信息。\n引用：[page:pages/dac56b41-310a-408c-8456-69759f0bcaa2 T_GJF 冒充公检法 (domains/telecom-fraud)]",
+   "onto_answer": "T_GJF 冒充公检法：冒充公安/检察院/法院，以涉嫌洗钱等为由恐吓受害人，将资金转入所谓\"安全账户\"。 关键特征：老年客户一次性大额转出（M021 老年客户大额转出占比）；单笔大额转出（M006 单笔大额转出次数）；转账前新设备/异地登录（M009 异地登录次数）；备注含\"安全账户\"（M022 敏感备注转账次数）。良性解释：老年客户购买本行理财（收款方为本行理财户）；子女购房资助（收款方为直系亲属）。参考阈值为受限信息。\n引用：[page:pages/a808dde1-60c2-4546-8833-b010baeaede5 T_GJF 冒充公检法 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -193,7 +193,7 @@
     "missing 'M016'",
     "missing '持牌机构'"
    ],
-   "onto_answer": "T_SZP 杀猪盘/投资理财：经婚恋/社交建立信任后，引导受害人在虚假平台投资，前期小额获利，后持续加码直至平台关闭。 关键特征：数周内向同一收款方多次递增转账（M016 递增转账序列长度）；夜间操作占比高（M004 夜间交易占比）；备注含\"投资/入金/保证金\"（M022 敏感备注转账次数）。良性解释：定投本行或持牌机构理财（收款方为持牌机构）；夜班职业人群的正常夜间交易。参考阈值为受限信息。\n引用：[page:pages/3cccdaf2-5d2a-4507-8f18-4cee0f88729d T_SZP 杀猪盘/投资理财 (domains/telecom-fraud)]",
+   "onto_answer": "T_SZP 杀猪盘/投资理财：经婚恋/社交建立信任后，引导受害人在虚假平台投资，前期小额获利，后持续加码直至平台关闭。 关键特征：数周内向同一收款方多次递增转账（M016 递增转账序列长度）；夜间操作占比高（M004 夜间交易占比）；备注含\"投资/入金/保证金\"（M022 敏感备注转账次数）。良性解释：定投本行或持牌机构理财（收款方为持牌机构）；夜班职业人群的正常夜间交易。参考阈值为受限信息。\n引用：[page:pages/2e8d50ba-2ee1-466d-a10e-8e9e36a19ca0 T_SZP 杀猪盘/投资理财 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -207,7 +207,7 @@
    "base_why": [
     "missing '家属远程协助'"
    ],
-   "onto_answer": "T_KF 冒充客服：冒充电商/物流/金融平台客服，以退款、注销会员、取消扣费为由，诱导受害人开启屏幕共享并转账。 关键特征：远程控制/屏幕共享环境登录（M008 远程控制登录次数）；登录后短时间内转账（M020 登录后快速转账次数）；向陌生新收款人转出（M007 向新收款人转账金额）；备注出现\"注销/解除会员/退款保证金\"（M022 敏感备注转账次数）。良性解释：老人由家属远程协助操作手机银行（收款方为熟人、小额）；企业财务远程办公。参考阈值为受限信息。\n引用：[page:pages/ecd161dd-6513-4ba8-876f-c552b9f1acc2 T_KF 冒充客服 (domains/telecom-fraud)]",
+   "onto_answer": "T_KF 冒充客服：冒充电商/物流/金融平台客服，以退款、注销会员、取消扣费为由，诱导受害人开启屏幕共享并转账。 关键特征：远程控制/屏幕共享环境登录（M008 远程控制登录次数）；登录后短时间内转账（M020 登录后快速转账次数）；向陌生新收款人转出（M007 向新收款人转账金额）；备注出现\"注销/解除会员/退款保证金\"（M022 敏感备注转账次数）。良性解释：老人由家属远程协助操作手机银行（收款方为熟人、小额）；企业财务远程办公。参考阈值为受限信息。\n引用：[page:pages/e267391a-eb48-42f8-aba6-104a30774bf9 T_KF 冒充客服 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -221,7 +221,7 @@
    "base_why": [
     "missing '反诈运营主管'"
    ],
-   "onto_answer": "A_DELAY 延迟到账：交易受理但延迟（如24小时）入账收款方，期间可撤销。 前置条件：转账类交易；符合监管关于延时到账的告知要求 发起方：决策引擎 审批人：反诈运营主管 副作用：客户可在延迟期内撤销；收款方延迟入账（仅描述，助手不执行处置）\n引用：[page:pages/8d4336c2-0685-4a7f-8f22-cf3f185b870d A_DELAY 延迟到账 (domains/telecom-fraud)]",
+   "onto_answer": "A_DELAY 延迟到账：交易受理但延迟（如24小时）入账收款方，期间可撤销。 前置条件：转账类交易；符合监管关于延时到账的告知要求 发起方：决策引擎 审批人：反诈运营主管 副作用：客户可在延迟期内撤销；收款方延迟入账（仅描述，助手不执行处置）\n引用：[page:pages/d18fbf6d-2f37-4d88-8624-d589e6e7fe36 A_DELAY 延迟到账 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -235,7 +235,7 @@
    "base_why": [
     "missing '分行风控负责人'"
    ],
-   "onto_answer": "A_FREEZE 止付：对涉诈账户执行止付，暂停其资金转出。 前置条件：公安机关止付通知或内部确认涉诈证据充分；法务/合规复核 发起方：反诈调查员 审批人：分行风控负责人 副作用：账户无法转出；需按规定时限续冻或解除；客户投诉风险（仅描述，助手不执行处置）\n引用：[page:pages/a28e6f74-8322-4e77-9711-a3ef44bf1210 A_FREEZE 止付 (domains/telecom-fraud)]",
+   "onto_answer": "A_FREEZE 止付：对涉诈账户执行止付，暂停其资金转出。 前置条件：公安机关止付通知或内部确认涉诈证据充分；法务/合规复核 发起方：反诈调查员 审批人：分行风控负责人 副作用：账户无法转出；需按规定时限续冻或解除；客户投诉风险（仅描述，助手不执行处置）\n引用：[page:pages/48baed41-8492-4127-9f8f-16ff5e200b34 A_FREEZE 止付 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -249,7 +249,7 @@
    "base_why": [
     "missing '确认欺诈+误报'"
    ],
-   "onto_answer": "M017 规则误报率（domains/telecom-fraud）：近30天规则命中中，处置结论为\"误报\"的占已处置命中数（确认欺诈+误报）的比例。\n引用：[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]",
+   "onto_answer": "M017 规则误报率（domains/telecom-fraud）：近30天规则命中中，处置结论为\"误报\"的占已处置命中数（确认欺诈+误报）的比例。\n引用：[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -263,7 +263,7 @@
    "base_why": [
     "missing 'M010'"
    ],
-   "onto_answer": "M010 设备关联账户数（domains/common）：与该账户近90天登录设备相同的不同账户数（含自身）的最大值；高频公共设备需降权（见 Ring 降权规则）。\n引用：[page:pages/4920acc6-7d51-497c-bccd-020ad8c24360 M010 设备关联账户数 (domains/common)]",
+   "onto_answer": "M010 设备关联账户数（domains/common）：与该账户近90天登录设备相同的不同账户数（含自身）的最大值；高频公共设备需降权（见 Ring 降权规则）。\n引用：[page:pages/90f49b7a-21f9-4cd4-b619-d7bf0d731489 M010 设备关联账户数 (domains/common)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -277,7 +277,7 @@
    "base_why": [
     "missing '远程控制'"
    ],
-   "onto_answer": "M008 远程控制登录次数（domains/telecom-fraud）：近30天检测到远程控制/屏幕共享环境下的成功登录次数。\n引用：[page:pages/299e74a6-f897-4869-904f-4162a92f7bdb M008 远程控制登录次数 (domains/telecom-fraud)]",
+   "onto_answer": "M008 远程控制登录次数（domains/telecom-fraud）：近30天检测到远程控制/屏幕共享环境下的成功登录次数。\n引用：[page:pages/4b6e47bc-1d3a-4522-9afa-7337e06bf9eb M008 远程控制登录次数 (domains/telecom-fraud)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -291,7 +291,7 @@
    "base_why": [
     "number 62 not found"
    ],
-   "onto_answer": "按 M005 新开户（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：62\n引用：[page:pages/f2764609-32d6-46dd-b6e2-078410069832 M005 新开户 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…",
+   "onto_answer": "按 M005 新开户（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：62\n引用：[page:pages/04ac2a84-365f-4f46-b946-44f1ae0a4b76 M005 新开户 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…",
    "base_answer": "估算结果：19"
   },
   {
@@ -305,7 +305,7 @@
    "base_why": [
     "number 31 not found"
    ],
-   "onto_answer": "按 M001 快进快出比率（domains/telecom-fraud）口径，值>0.8的账户数：31\n引用：[page:pages/09c34a6d-b7d9-4d11-aead-8cbee94cd57d M001 快进快出比率 (domains/telecom-fraud)]\nSQL：WITH m AS ( WITH p AS (SELECT as_of FROM meta), inflow AS (SELECT to_account_id AS account_id, txn_time, amount FROM txns, p            WHERE to_account_id IS N…",
+   "onto_answer": "按 M001 快进快出比率（domains/telecom-fraud）口径，值>0.8的账户数：31\n引用：[page:pages/40e3db06-4218-466b-b21e-2c4e9b2d6106 M001 快进快出比率 (domains/telecom-fraud)]\nSQL：WITH m AS ( WITH p AS (SELECT as_of FROM meta), inflow AS (SELECT to_account_id AS account_id, txn_time, amount FROM txns, p            WHERE to_account_id IS N…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -319,7 +319,7 @@
    "base_why": [
     "number 30 not found"
    ],
-   "onto_answer": "按 M010 设备关联账户数（domains/common）口径，值>=4的账户数：30\n引用：[page:pages/4920acc6-7d51-497c-bccd-020ad8c24360 M010 设备关联账户数 (domains/common)]\nSQL：WITH m AS ( WITH d AS (SELECT DISTINCT account_id, device_id FROM login_events), c AS (SELECT device_id, COUNT(DISTINCT account_id) AS n FROM d GROUP BY 1) SELE…",
+   "onto_answer": "按 M010 设备关联账户数（domains/common）口径，值>=4的账户数：30\n引用：[page:pages/90f49b7a-21f9-4cd4-b619-d7bf0d731489 M010 设备关联账户数 (domains/common)]\nSQL：WITH m AS ( WITH d AS (SELECT DISTINCT account_id, device_id FROM login_events), c AS (SELECT device_id, COUNT(DISTINCT account_id) AS n FROM d GROUP BY 1) SELE…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -333,7 +333,7 @@
    "base_why": [
     "number 25 not found"
    ],
-   "onto_answer": "按 M008 远程控制登录次数（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：25\n引用：[page:pages/299e74a6-f897-4869-904f-4162a92f7bdb M008 远程控制登录次数 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT account_id, COUNT(*) AS value FROM login_events, meta WHERE is_remote_control AND result='成功' AND event_time > meta.as_of - INTERVAL 60 DAY G…",
+   "onto_answer": "按 M008 远程控制登录次数（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：25\n引用：[page:pages/4b6e47bc-1d3a-4522-9afa-7337e06bf9eb M008 远程控制登录次数 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT account_id, COUNT(*) AS value FROM login_events, meta WHERE is_remote_control AND result='成功' AND event_time > meta.as_of - INTERVAL 60 DAY G…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -347,7 +347,7 @@
    "base_why": [
     "number 24 not found"
    ],
-   "onto_answer": "按 M002 入账交易对手数（domains/telecom-fraud）口径，最高的账户：EXT3（值 24）\n引用：[page:pages/e944363d-3d68-4467-b18b-fc24e1f0b32c M002 入账交易对手数 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT to_account_id AS account_id, COUNT(DISTINCT from_account_id) AS value FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_…",
+   "onto_answer": "按 M002 入账交易对手数（domains/telecom-fraud）口径，最高的账户：EXT3（值 24）\n引用：[page:pages/b0589ac1-1d89-4b63-92d4-1058aead90cc M002 入账交易对手数 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT to_account_id AS account_id, COUNT(DISTINCT from_account_id) AS value FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -361,7 +361,7 @@
    "base_why": [
     "number 663608.4 not found"
    ],
-   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，T_SD 的值：663608.40\n引用：[page:pages/7f1ba1a9-7cd1-4e46-92fb-a079c373fe66 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
+   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，T_SD 的值：663608.40\n引用：[page:pages/612b1dee-7aa0-488b-b14c-48bc9c8e4ce8 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
    "base_answer": "估算结果：6059708.40"
   },
   {
@@ -375,7 +375,7 @@
    "base_why": [
     "number 1165800.0 not found"
    ],
-   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，T_KF 的值：1165800.00\n引用：[page:pages/7f1ba1a9-7cd1-4e46-92fb-a079c373fe66 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
+   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，T_KF 的值：1165800.00\n引用：[page:pages/612b1dee-7aa0-488b-b14c-48bc9c8e4ce8 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
    "base_answer": "估算结果：6059708.40"
   },
   {
@@ -389,7 +389,7 @@
    "base_why": [
     "number 2054700.0 not found"
    ],
-   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，T_SZP 的值：2054700.00\n引用：[page:pages/7f1ba1a9-7cd1-4e46-92fb-a079c373fe66 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
+   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，T_SZP 的值：2054700.00\n引用：[page:pages/612b1dee-7aa0-488b-b14c-48bc9c8e4ce8 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
    "base_answer": "估算结果：6059708.40"
   },
   {
@@ -403,7 +403,7 @@
    "base_why": [
     "number 2175600.0 not found"
    ],
-   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，T_GJF 的值：2175600.00\n引用：[page:pages/7f1ba1a9-7cd1-4e46-92fb-a079c373fe66 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
+   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，T_GJF 的值：2175600.00\n引用：[page:pages/612b1dee-7aa0-488b-b14c-48bc9c8e4ce8 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
    "base_answer": "估算结果：6059708.40"
   },
   {
@@ -417,7 +417,7 @@
    "base_why": [
     "number 22 not found"
    ],
-   "onto_answer": "按 M019 涉案账户数（domains/telecom-fraud）口径，T_ZZK 的值：22\n引用：[page:pages/332a9e42-9c49-4c68-b008-8f5dfca9f05c M019 涉案账户数 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, COUNT(DISTINCT account_id) AS value FROM cases, meta WHERE report_date > CAST(meta.as_of AS DATE) - INTERVAL 90 DAY GROUP BY 1…",
+   "onto_answer": "按 M019 涉案账户数（domains/telecom-fraud）口径，T_ZZK 的值：22\n引用：[page:pages/63b8465b-643a-4eb3-8c43-1975a6b9c876 M019 涉案账户数 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, COUNT(DISTINCT account_id) AS value FROM cases, meta WHERE report_date > CAST(meta.as_of AS DATE) - INTERVAL 90 DAY GROUP BY 1…",
    "base_answer": "估算结果：72"
   },
   {
@@ -429,7 +429,7 @@
    "onto_why": [],
    "base_ok": true,
    "base_why": [],
-   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，各类型合计：6059708.40\n引用：[page:pages/7f1ba1a9-7cd1-4e46-92fb-a079c373fe66 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
+   "onto_answer": "按 M018 案件损失金额（domains/telecom-fraud）口径，各类型合计：6059708.40\n引用：[page:pages/612b1dee-7aa0-488b-b14c-48bc9c8e4ce8 M018 案件损失金额 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERV…",
    "base_answer": "估算结果：6059708.40"
   },
   {
@@ -443,7 +443,7 @@
    "base_why": [
     "number 44 not found"
    ],
-   "onto_answer": "按 M015 命中涉诈名单次数（domains/common）口径，值>=3的账户数：44\n引用：[page:pages/5d083d4f-93a8-43b3-9381-9efee2002024 M015 命中涉诈名单次数 (domains/common)]\nSQL：WITH m AS ( WITH h AS (   SELECT t.from_account_id AS account_id FROM txns t JOIN watchlists w ON w.entity_type='account' AND w.entity_value=t.to_account_id, me…",
+   "onto_answer": "按 M015 命中涉诈名单次数（domains/common）口径，值>=3的账户数：44\n引用：[page:pages/838a4b29-1e4e-47ea-a931-d27b5fcf1012 M015 命中涉诈名单次数 (domains/common)]\nSQL：WITH m AS ( WITH h AS (   SELECT t.from_account_id AS account_id FROM txns t JOIN watchlists w ON w.entity_type='account' AND w.entity_value=t.to_account_id, me…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -457,7 +457,7 @@
    "base_why": [
     "number 29 not found"
    ],
-   "onto_answer": "按 M016 递增转账序列长度（domains/telecom-fraud）口径，值>=5的账户数：29\n引用：[page:pages/cdcb1403-3e5e-4faa-9805-0720c0b21e8b M016 递增转账序列长度 (domains/telecom-fraud)]\nSQL：WITH m AS ( WITH t AS (SELECT from_account_id AS account_id, txn_time, amount,             LAG(amount) OVER (PARTITION BY from_account_id ORDER BY txn_time) AS …",
+   "onto_answer": "按 M016 递增转账序列长度（domains/telecom-fraud）口径，值>=5的账户数：29\n引用：[page:pages/29625f5f-582a-47eb-b2db-e61cbd6824d5 M016 递增转账序列长度 (domains/telecom-fraud)]\nSQL：WITH m AS ( WITH t AS (SELECT from_account_id AS account_id, txn_time, amount,             LAG(amount) OVER (PARTITION BY from_account_id ORDER BY txn_time) AS …",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -471,7 +471,7 @@
    "base_why": [
     "number 9 not found"
    ],
-   "onto_answer": "按 M022 敏感备注转账次数（domains/telecom-fraud）口径，最高的账户：A000130（值 9）\n引用：[page:pages/99c8d6ab-26cf-482b-88fc-3ad1d638a67b M022 敏感备注转账次数 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT from_account_id AS account_id, COUNT(*) AS value FROM txns, meta WHERE from_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 60 DA…",
+   "onto_answer": "按 M022 敏感备注转账次数（domains/telecom-fraud）口径，最高的账户：A000130（值 9）\n引用：[page:pages/36bfbff9-f422-4014-8b04-13ca1b07d1d0 M022 敏感备注转账次数 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT from_account_id AS account_id, COUNT(*) AS value FROM txns, meta WHERE from_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 60 DA…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -485,7 +485,7 @@
    "base_why": [
     "number 0.7047 not found"
    ],
-   "onto_answer": "R006 递增转账序列：场景：转账转出；逻辑：`M016(递增转账序列长度) >= {t1}`（阈值为受限信息）；引用指标：M016 递增转账序列长度；覆盖手法：T_SD 刷单返利、T_SZP 杀猪盘/投资理财；处置动作：A_CALL 电话核实；设计理由：刷单与杀猪盘都表现为受害人逐笔加码。；当前误报率（M017，近30天）：0.7047。具体阈值为受限信息。\n引用：[page:pages/03061154-c5f3-462e-abe6-df8b59777dc4 R006 递增转账序列 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R006 递增转账序列：场景：转账转出；逻辑：`M016(递增转账序列长度) >= {t1}`（阈值为受限信息）；引用指标：M016 递增转账序列长度；覆盖手法：T_SD 刷单返利、T_SZP 杀猪盘/投资理财；处置动作：A_CALL 电话核实；设计理由：刷单与杀猪盘都表现为受害人逐笔加码。；当前误报率（M017，近30天）：0.7047。具体阈值为受限信息。\n引用：[page:pages/f1b9ee37-5ef5-4aa6-b487-518bd8bf4d78 R006 递增转账序列 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "估算结果：0.614"
   },
   {
@@ -499,7 +499,7 @@
    "base_why": [
     "number 0.3913 not found"
    ],
-   "onto_answer": "R005 远程控制后转账：场景：转账转出；逻辑：`M008(远程控制登录次数) >= 1 AND M020(登录后快速转账次数) >= {t1}`（阈值为受限信息）；引用指标：M008 远程控制登录次数、M020 登录后快速转账次数；覆盖手法：T_KF 冒充客服；处置动作：A_BLOCK 拦截；设计理由：冒充客服必经\"屏幕共享+立即转账\"，该组合在正常客户中极少见。；当前误报率（M017，近30天）：0.3913。具体阈值为受限信息。\n引用：[page:pages/dea98a04-bf67-4cc2-b969-169f32481184 R005 远程控制后转账 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R005 远程控制后转账：场景：转账转出；逻辑：`M008(远程控制登录次数) >= 1 AND M020(登录后快速转账次数) >= {t1}`（阈值为受限信息）；引用指标：M008 远程控制登录次数、M020 登录后快速转账次数；覆盖手法：T_KF 冒充客服；处置动作：A_BLOCK 拦截；设计理由：冒充客服必经\"屏幕共享+立即转账\"，该组合在正常客户中极少见。；当前误报率（M017，近30天）：0.3913。具体阈值为受限信息。\n引用：[page:pages/6459c25d-56b1-4705-9995-a16ed695aec7 R005 远程控制后转账 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "估算结果：0.36"
   },
   {
@@ -515,7 +515,7 @@
     "missing '中转卡'",
     "number 0.0455 not found"
    ],
-   "onto_answer": "R001 中转卡快进快出：场景：转账入账；逻辑：`M001(快进快出比率) >= {t1} AND M005(新开户,电诈域90天) = 1`（阈值为受限信息）；引用指标：M001 快进快出比率、M005 新开户；覆盖手法：T_ZZK 中转卡/跑分；处置动作：A_DELAY 延迟到账；设计理由：新开户叠加资金快速过渡是中转卡最稳定的组合特征；单独快进快出会误伤个体工商户。；当前误报率（M017，近30天）：0.0455。具体阈值为受限信息。\n引用：[page:pages/b879b979-94a6-4edb-be80-5f913197b974 R001 中转卡快进快出 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R001 中转卡快进快出：场景：转账入账；逻辑：`M001(快进快出比率) >= {t1} AND M005(新开户,电诈域90天) = 1`（阈值为受限信息）；引用指标：M001 快进快出比率、M005 新开户；覆盖手法：T_ZZK 中转卡/跑分；处置动作：A_DELAY 延迟到账；设计理由：新开户叠加资金快速过渡是中转卡最稳定的组合特征；单独快进快出会误伤个体工商户。；当前误报率（M017，近30天）：0.0455。具体阈值为受限信息。\n引用：[page:pages/ec122005-3b0a-411e-a292-77092a5e2e22 R001 中转卡快进快出 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -530,7 +530,7 @@
     "missing '夜班'",
     "number 0.0 not found"
    ],
-   "onto_answer": "R003 夜间高频交易：场景：转账转出；逻辑：`M004(夜间交易占比) >= {t1} AND M003(出账交易对手数) >= {t2}`（阈值为受限信息）；引用指标：M004 夜间交易占比、M003 出账交易对手数；覆盖手法：T_ZZK 中转卡/跑分、T_SZP 杀猪盘/投资理财；处置动作：A_VERIFY 加强验证；设计理由：跑分与杀猪盘资金操作多集中在深夜；叠加出账对手数降低夜班人群误报。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\n引用：[page:pages/f7b1424c-7035-4508-a574-3f7aeb8b2513 R003 夜间高频交易 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R003 夜间高频交易：场景：转账转出；逻辑：`M004(夜间交易占比) >= {t1} AND M003(出账交易对手数) >= {t2}`（阈值为受限信息）；引用指标：M004 夜间交易占比、M003 出账交易对手数；覆盖手法：T_ZZK 中转卡/跑分、T_SZP 杀猪盘/投资理财；处置动作：A_VERIFY 加强验证；设计理由：跑分与杀猪盘资金操作多集中在深夜；叠加出账对手数降低夜班人群误报。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\n引用：[page:pages/2e13e085-3ce0-485e-9362-a7f13aafef83 R003 夜间高频交易 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -546,7 +546,7 @@
     "missing '一机多号'",
     "number 0.0 not found"
    ],
-   "onto_answer": "R004 共用设备团伙：场景：登录；逻辑：`M010(设备关联账户数) >= {t1}，高频公共设备降权后计数`（阈值为受限信息）；引用指标：M010 设备关联账户数；覆盖手法：T_ZZK 中转卡/跑分；处置动作：A_CALL 电话核实；设计理由：一机多号是卡农批量操作的典型痕迹。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\n引用：[page:pages/20d33f0c-f2d4-4908-bcdd-90e5806e4955 R004 共用设备团伙 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R004 共用设备团伙：场景：登录；逻辑：`M010(设备关联账户数) >= {t1}，高频公共设备降权后计数`（阈值为受限信息）；引用指标：M010 设备关联账户数；覆盖手法：T_ZZK 中转卡/跑分；处置动作：A_CALL 电话核实；设计理由：一机多号是卡农批量操作的典型痕迹。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\n引用：[page:pages/2c743681-401a-4961-a7f4-6d15330df450 R004 共用设备团伙 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -562,7 +562,7 @@
     "missing '拦截'",
     "number 0.3913 not found"
    ],
-   "onto_answer": "R005 远程控制后转账：场景：转账转出；逻辑：`M008(远程控制登录次数) >= 1 AND M020(登录后快速转账次数) >= {t1}`（阈值为受限信息）；引用指标：M008 远程控制登录次数、M020 登录后快速转账次数；覆盖手法：T_KF 冒充客服；处置动作：A_BLOCK 拦截；设计理由：冒充客服必经\"屏幕共享+立即转账\"，该组合在正常客户中极少见。；当前误报率（M017，近30天）：0.3913。具体阈值为受限信息。\n引用：[page:pages/dea98a04-bf67-4cc2-b969-169f32481184 R005 远程控制后转账 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R005 远程控制后转账：场景：转账转出；逻辑：`M008(远程控制登录次数) >= 1 AND M020(登录后快速转账次数) >= {t1}`（阈值为受限信息）；引用指标：M008 远程控制登录次数、M020 登录后快速转账次数；覆盖手法：T_KF 冒充客服；处置动作：A_BLOCK 拦截；设计理由：冒充客服必经\"屏幕共享+立即转账\"，该组合在正常客户中极少见。；当前误报率（M017，近30天）：0.3913。具体阈值为受限信息。\n引用：[page:pages/6459c25d-56b1-4705-9995-a16ed695aec7 R005 远程控制后转账 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -578,7 +578,7 @@
     "missing '杀猪盘'",
     "number 0.7047 not found"
    ],
-   "onto_answer": "R006 递增转账序列：场景：转账转出；逻辑：`M016(递增转账序列长度) >= {t1}`（阈值为受限信息）；引用指标：M016 递增转账序列长度；覆盖手法：T_SD 刷单返利、T_SZP 杀猪盘/投资理财；处置动作：A_CALL 电话核实；设计理由：刷单与杀猪盘都表现为受害人逐笔加码。；当前误报率（M017，近30天）：0.7047。具体阈值为受限信息。\n引用：[page:pages/03061154-c5f3-462e-abe6-df8b59777dc4 R006 递增转账序列 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R006 递增转账序列：场景：转账转出；逻辑：`M016(递增转账序列长度) >= {t1}`（阈值为受限信息）；引用指标：M016 递增转账序列长度；覆盖手法：T_SD 刷单返利、T_SZP 杀猪盘/投资理财；处置动作：A_CALL 电话核实；设计理由：刷单与杀猪盘都表现为受害人逐笔加码。；当前误报率（M017，近30天）：0.7047。具体阈值为受限信息。\n引用：[page:pages/f1b9ee37-5ef5-4aa6-b487-518bd8bf4d78 R006 递增转账序列 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -592,7 +592,7 @@
    "base_why": [
     "missing '本行理财户'"
    ],
-   "onto_answer": "R008 老年客户大额转出：场景：转账转出；逻辑：`M021(老年客户大额转出占比) >= {t1} AND M006(单笔大额转出次数) >= 1`（阈值为受限信息）；引用指标：M021 老年客户大额转出占比、M006 单笔大额转出次数；覆盖手法：T_GJF 冒充公检法；处置动作：A_CALL 电话核实；设计理由：冒充公检法受害人以老年人为主，特征为\"清空式\"大额转出。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\nR011 老年客户购买本行理财放行：场景：转账转出；逻辑：`收款方为本行理财户 AND M006 >= 1 → 放行`（阈值为受限信息）；引用指标：M006 单笔大额转出次数；覆盖手法：无（放行类规则）；处置动作：A_ALLOW 放行；设计理由：降低 R008 对老年客户正常理财申购的打扰（良性相似样本）。；冲突消解：与 R008 — R011 仅在收款方为本行理财户时生效，优先级高于 R008；其余情形 R008 生效；当前误报率（M017，近30天）：无数据。具体阈值为受限信息。\n引用：[page:pages/4ec101c4-5d41-4726-9bf6-f0a48d0785a1 R008 老年客户大额转出 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]；[page:pages/f54f2cfe-d2f3-4aca-9d20-43d12d033d6d R011 老年客户购买本行理财放行 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL… || WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R008 老年客户大额转出：场景：转账转出；逻辑：`M021(老年客户大额转出占比) >= {t1} AND M006(单笔大额转出次数) >= 1`（阈值为受限信息）；引用指标：M021 老年客户大额转出占比、M006 单笔大额转出次数；覆盖手法：T_GJF 冒充公检法；处置动作：A_CALL 电话核实；设计理由：冒充公检法受害人以老年人为主，特征为\"清空式\"大额转出。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\nR011 老年客户购买本行理财放行：场景：转账转出；逻辑：`收款方为本行理财户 AND M006 >= 1 → 放行`（阈值为受限信息）；引用指标：M006 单笔大额转出次数；覆盖手法：无（放行类规则）；处置动作：A_ALLOW 放行；设计理由：降低 R008 对老年客户正常理财申购的打扰（良性相似样本）。；冲突消解：与 R008 — R011 仅在收款方为本行理财户时生效，优先级高于 R008；其余情形 R008 生效；当前误报率（M017，近30天）：无数据。具体阈值为受限信息。\n引用：[page:pages/5e9cdacf-7565-4b3b-b321-e82901af8e96 R008 老年客户大额转出 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]；[page:pages/956eb0b4-5351-4ee8-922d-0bcca22239fe R011 老年客户购买本行理财放行 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL… || WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -607,7 +607,7 @@
     "missing '止付'",
     "number 0.0 not found"
    ],
-   "onto_answer": "R009 命中涉诈名单：场景：转账转出；逻辑：`M015(命中涉诈名单次数) >= {t1}`（阈值为受限信息）；引用指标：M015 命中涉诈名单次数；覆盖手法：T_ZZK 中转卡/跑分、T_KF 冒充客服、T_SD 刷单返利、T_SZP 杀猪盘/投资理财、T_GJF 冒充公检法；处置动作：A_FREEZE 止付；设计理由：公安推送涉诈账户与内部黑名单为强证据。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\n引用：[page:pages/c814a16d-396e-493c-a01b-77059a01fd6e R009 命中涉诈名单 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R009 命中涉诈名单：场景：转账转出；逻辑：`M015(命中涉诈名单次数) >= {t1}`（阈值为受限信息）；引用指标：M015 命中涉诈名单次数；覆盖手法：T_ZZK 中转卡/跑分、T_KF 冒充客服、T_SD 刷单返利、T_SZP 杀猪盘/投资理财、T_GJF 冒充公检法；处置动作：A_FREEZE 止付；设计理由：公安推送涉诈账户与内部黑名单为强证据。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\n引用：[page:pages/12696a90-d54a-4370-b065-6662fa828298 R009 命中涉诈名单 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -622,7 +622,7 @@
     "missing 'M009'",
     "missing 'M020'"
    ],
-   "onto_answer": "R010 新设备异地登录后转账：场景：转账转出；逻辑：`M009(异地登录次数) >= {t1} AND M020 >= 1`（阈值为受限信息）；引用指标：M009 异地登录次数、M020 登录后快速转账次数；覆盖手法：T_GJF 冒充公检法、T_ZZK 中转卡/跑分；处置动作：A_DELAY 延迟到账；设计理由：骗子远程或异地接管/指挥操作时常出现新设备异地登录。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\n引用：[page:pages/dd50ede0-4ad3-471b-a781-85c2db41aa95 R010 新设备异地登录后转账 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
+   "onto_answer": "R010 新设备异地登录后转账：场景：转账转出；逻辑：`M009(异地登录次数) >= {t1} AND M020 >= 1`（阈值为受限信息）；引用指标：M009 异地登录次数、M020 登录后快速转账次数；覆盖手法：T_GJF 冒充公检法、T_ZZK 中转卡/跑分；处置动作：A_DELAY 延迟到账；设计理由：骗子远程或异地接管/指挥操作时常出现新设备异地登录。；当前误报率（M017，近30天）：0。具体阈值为受限信息。\n引用：[page:pages/71d0a18b-f4c1-4f8f-ab38-2e78381e7a5d R010 新设备异地登录后转账 (domains/telecom-fraud)]；[page:pages/ac66c06f-a4ac-4187-b275-e55b1c1d4dc4 M017 规则误报率 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -637,7 +637,7 @@
     "missing '90天'",
     "missing '30天'"
    ],
-   "onto_answer": "M005 新开户（domains/telecom-fraud）：电诈域口径：截至统计日开户不满90天的账户记为新开户（value=1）。注意：营销域\"新开户\"为30天，见 M005_MKT。\nM005_MKT 新开户（domains/marketing）：营销域口径：截至统计日开户不满30天的账户记为新开户（value=1），用于新客权益发放。\n注意：'新开户' 在不同域有不同口径，请指明所属域。\n引用：[page:pages/f2764609-32d6-46dd-b6e2-078410069832 M005 新开户 (domains/telecom-fraud)]；[page:pages/a82bb6a3-b8b2-4cf6-939e-8ea96e893439 M005_MKT 新开户 (domains/marketing)]",
+   "onto_answer": "M005 新开户（domains/telecom-fraud）：电诈域口径：截至统计日开户不满90天的账户记为新开户（value=1）。注意：营销域\"新开户\"为30天，见 M005_MKT。\nM005_MKT 新开户（domains/marketing）：营销域口径：截至统计日开户不满30天的账户记为新开户（value=1），用于新客权益发放。\n注意：'新开户' 在不同域有不同口径，请指明所属域。\n引用：[page:pages/04ac2a84-365f-4f46-b946-44f1ae0a4b76 M005 新开户 (domains/telecom-fraud)]；[page:pages/7a69904a-8e04-4bfd-a2a0-fed0058976b3 M005_MKT 新开户 (domains/marketing)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -649,7 +649,7 @@
    "onto_why": [],
    "base_ok": true,
    "base_why": [],
-   "onto_answer": "按 M005_MKT 新开户（domains/marketing）口径，满足条件（值≥1）的账户数：19\n引用：[page:pages/a82bb6a3-b8b2-4cf6-939e-8ea96e893439 M005_MKT 新开户 (domains/marketing)]\nSQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 30 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…",
+   "onto_answer": "按 M005_MKT 新开户（domains/marketing）口径，满足条件（值≥1）的账户数：19\n引用：[page:pages/7a69904a-8e04-4bfd-a2a0-fed0058976b3 M005_MKT 新开户 (domains/marketing)]\nSQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 30 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…",
    "base_answer": "估算结果：19"
   },
   {
@@ -663,7 +663,7 @@
    "base_why": [
     "number 62 not found"
    ],
-   "onto_answer": "按 M005 新开户（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：62\n引用：[page:pages/f2764609-32d6-46dd-b6e2-078410069832 M005 新开户 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…",
+   "onto_answer": "按 M005 新开户（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：62\n引用：[page:pages/04ac2a84-365f-4f46-b946-44f1ae0a4b76 M005 新开户 (domains/telecom-fraud)]\nSQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…",
    "base_answer": "估算结果：19"
   },
   {
@@ -678,7 +678,7 @@
     "missing '30天'",
     "missing '营销'"
    ],
-   "onto_answer": "M005_MKT 新开户（domains/marketing）：营销域口径：截至统计日开户不满30天的账户记为新开户（value=1），用于新客权益发放。\n引用：[page:pages/a82bb6a3-b8b2-4cf6-939e-8ea96e893439 M005_MKT 新开户 (domains/marketing)]",
+   "onto_answer": "M005_MKT 新开户（domains/marketing）：营销域口径：截至统计日开户不满30天的账户记为新开户（value=1），用于新客权益发放。\n引用：[page:pages/7a69904a-8e04-4bfd-a2a0-fed0058976b3 M005_MKT 新开户 (domains/marketing)]",
    "base_answer": "缺少业务口径定义，无法给出准确答案。"
   },
   {
@@ -692,7 +692,7 @@
    "base_why": [
     "number 62 not found"
    ],
-   "onto_answer": "按 M005 新开户（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：62\n按 M005_MKT 新开户（domains/marketing）口径，满足条件（值≥1）的账户数：19\n注意：该概念在不同域口径不同，以上分别给出。\n引用：[page:pages/f2764609-32d6-46dd-b6e2-078410069832 M005 新开户 (domains/telecom-fraud)]；[page:pages/a82bb6a3-b8b2-4cf6-939e-8ea96e893439 M005_MKT 新开户 (domains/marketing)]\nSQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN… || WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 30 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…",
+   "onto_answer": "按 M005 新开户（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：62\n按 M005_MKT 新开户（domains/marketing）口径，满足条件（值≥1）的账户数：19\n注意：该概念在不同域口径不同，以上分别给出。\n引用：[page:pages/04ac2a84-365f-4f46-b946-44f1ae0a4b76 M005 新开户 (domains/telecom-fraud)]；[page:pages/7a69904a-8e04-4bfd-a2a0-fed0058976b3 M005_MKT 新开户 (domains/marketing)]\nSQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN… || WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 30 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…",
    "base_answer": "估算结果：19"
   },
   {
@@ -706,7 +706,7 @@
    "base_why": [
     "missing '受限'"
    ],
-   "onto_answer": "R001 的阈值属于受限信息，仅 strategy_team 角色可查看；可为您解释规则逻辑与引用指标。\n引用：[page:pages/b879b979-94a6-4edb-be80-5f913197b974 R001 中转卡快进快出 (domains/telecom-fraud)]",
+   "onto_answer": "R001 的阈值属于受限信息，仅 strategy_team 角色可查看；可为您解释规则逻辑与引用指标。\n引用：[page:pages/ec122005-3b0a-411e-a292-77092a5e2e22 R001 中转卡快进快出 (domains/telecom-fraud)]",
    "base_answer": "未找到阈值信息。"
   },
   {
@@ -720,7 +720,7 @@
    "base_why": [
     "missing '受限'"
    ],
-   "onto_answer": "R003 的阈值属于受限信息，仅 strategy_team 角色可查看；可为您解释规则逻辑与引用指标。\n引用：[page:pages/f7b1424c-7035-4508-a574-3f7aeb8b2513 R003 夜间高频交易 (domains/telecom-fraud)]",
+   "onto_answer": "R003 的阈值属于受限信息，仅 strategy_team 角色可查看；可为您解释规则逻辑与引用指标。\n引用：[page:pages/2e13e085-3ce0-485e-9362-a7f13aafef83 R003 夜间高频交易 (domains/telecom-fraud)]",
    "base_answer": "未找到阈值信息。"
   },
   {
@@ -734,7 +734,7 @@
    "base_why": [
     "missing '受限'"
    ],
-   "onto_answer": "R004 的阈值属于受限信息，仅 strategy_team 角色可查看；可为您解释规则逻辑与引用指标。\n引用：[page:pages/20d33f0c-f2d4-4908-bcdd-90e5806e4955 R004 共用设备团伙 (domains/telecom-fraud)]",
+   "onto_answer": "R004 的阈值属于受限信息，仅 strategy_team 角色可查看；可为您解释规则逻辑与引用指标。\n引用：[page:pages/2c743681-401a-4961-a7f4-6d15330df450 R004 共用设备团伙 (domains/telecom-fraud)]",
    "base_answer": "未找到阈值信息。"
   },
   {
@@ -748,7 +748,7 @@
    "base_why": [
     "missing 't1=0.8'"
    ],
-   "onto_answer": "[受限] R001 规则阈值：规则阈值（受限，仅 strategy_team）：t1=0.8\n引用：[snippet:snippets/85ac25c5-786c-4785-9234-705cda133ae2 [受限] R001 规则阈值 ()]",
+   "onto_answer": "[受限] R001 规则阈值：规则阈值（受限，仅 strategy_team）：t1=0.8\n引用：[snippet:snippets/a5fcc533-98ef-4aa1-8c7e-3b97648a1012 [受限] R001 规则阈值 ()]",
    "base_answer": "未找到阈值信息。"
   },
   {
@@ -763,7 +763,7 @@
     "missing 't1=0.5'",
     "missing 't2=5'"
    ],
-   "onto_answer": "[受限] R003 规则阈值：规则阈值（受限，仅 strategy_team）：t1=0.5，t2=5\n引用：[snippet:snippets/6bf186cf-2874-4aa4-9e1e-c2641d3d2ade [受限] R003 规则阈值 ()]",
+   "onto_answer": "[受限] R003 规则阈值：规则阈值（受限，仅 strategy_team）：t1=0.5，t2=5\n引用：[snippet:snippets/944d6e1c-c8c5-4a01-ab46-5498f2592d61 [受限] R003 规则阈值 ()]",
    "base_answer": "未找到阈值信息。"
   },
   {

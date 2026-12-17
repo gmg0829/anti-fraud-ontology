@@ -99,6 +99,77 @@ Q[strategy_team]: R001的阈值是多少？            -> t1=0.8（来自受限 
 无本体基线：同一"电诈域新开户"问题回答 19（误用30天）；规则与"过账快"无法回答。
 ```
 
+## 界面（管理与问答）
+
+一套只读的 Web 管理界面（React + Vite + TS + Ant Design + Cytoscape.js，后端 FastAPI），复用本体/助手/CI/排行/数仓模块。界面只读 YAML 与后端；编辑走「生成变更草稿 → 跑 ci/validate.py → 人工审核 → 本地 commit」，不绕过 CI；处置动作仅展示描述，没有执行入口；不推送任何远端。
+
+### 启动（一条命令，默认 mock，无需 Java/Node）
+
+```bash
+make ui          # 自动：生成数仓 + CI + pytest → 起 uc_mock(:8090) + 同步本体 → 起 FastAPI(:8000)
+                 # 若本机无 node，会自动下载 v20 到 .tools/node 并构建前端到 ui/web/dist
+# 浏览器打开 http://localhost:8000
+```
+
+等价分步：
+
+```bash
+make ui-dev      # vite 开发服 :5173（热更新）+ 后端 :8000（proxy 到 /api）
+make web-build   # 只构建前端产物 ui/web/dist
+bash scripts/start_backend.sh   # 只起后端（复用已构建的 dist）
+```
+
+真实 UC OSS 后端也可用：`UC_BACKEND=real make ui`（需先 `make uc-up` 起 8080）。
+
+### 角色与权限
+
+- 顶栏可切换 `analyst`（分析岗）/ `strategy_team`（策略组），以请求头 `X-Role` 模拟，**后端统一过滤**：
+  - `ontology/restricted/thresholds.yaml` 的 R001–R010 与 TH_* 阈值仅 strategy_team 可见；analyst 只见 `{t1}` 占位符或 `[受限]`。
+  - `sensitivity: pii` 的属性字段在样例数据中脱敏显示。
+- 权限测试见 `tests/test_ui_api.py`：遍历所有接口响应，断言 analyst 响应中不含任何受限阈值字面量。
+
+### 页面
+
+| 页面 | 内容 |
+|---|---|
+| 总览 `/` | 各域卡片（概念数/认证率/负责人）、健康指标（检索/引用/引用率/缺口数）、最近变更(按 recorded_at 倒序 10 条) |
+| 概念浏览 `/concepts` | 域筛选 + 类型 Tab（指标/手法/规则/动作/对象类型/政策）+ 搜索（name/synonyms/ID）+ 双时态「查看日期」 |
+| 概念详情 `/concepts/:id` | 按类型展示；指标可「试算」（后端在 DuckDB 上执行，返回分布摘要 + 前 20 行）；规则按角色替换阈值、实时误报率、变更历史时间线；对象类型含主键/底表/属性(含 FIBO 外链)/关系基数；动作只读 |
+| 关系图 `/graph` | Cytoscape 力导图：规则→指标/手法/动作、手法→指标、对象类型 Link；按域/类型过滤，点击节点跳详情；派生对象（解析实体/团伙）橙色单独着色 |
+| 策略分析助手 `/ask` | 调 `Assistant.answer(q, role)`，展示答案/引用(可跳转概念)/执行 SQL；可并排「无本体基线」；无法回答自动进缺口队列 |
+| 治理 `/governance` | CI 面板（一键运行 ci/validate.py 显示错误/警告含规则冲突）、知识缺口队列（指派负责人）、待审草稿（权威度分、来源、通过/驳回/修改后通过；通过 = YAML 补丁 + 跑 CI + 本地 commit，CI 失败拒绝合入） |
+| 评估 `/eval` | 读 `eval/report*.md` 与 `eval/report.json`：按类别有/无本体准确率、泄露次数；可页面重跑 |
+
+### 后端 API（均为只读 + X-Role）
+
+```
+GET  /api/overview  GET /api/domains
+GET  /api/concepts?type=&domain=&q=&asof=   GET /api/concepts/{id}?asof=
+POST /api/metrics/{id}/run        （只读 SQL，10s 超时，行数上限）
+GET  /api/graph?domain=&types=
+POST /api/ask {q, role, compare_baseline}
+POST /api/ci/validate   GET /api/gaps   POST /api/gaps/{id}/assign
+GET  /api/drafts        POST /api/drafts/decision {draft_id, action, reviewer, note}
+GET  /api/eval          POST /api/eval/run
+```
+
+### 页面截图
+
+| 总览 | 概念浏览 | 规则详情（R001） |
+|---|---|---|
+| ![overview](docs/screenshots/overview.png) | ![concepts](docs/screenshots/concepts.png) | ![concept](docs/screenshots/concept.png) |
+
+| 关系图 | 策略分析助手 | 治理 | 评估 |
+|---|---|---|---|
+| ![graph](docs/screenshots/graph.png) | ![ask](docs/screenshots/ask.png) | ![governance](docs/screenshots/governance.png) | ![eval](docs/screenshots/eval.png) |
+
+### 界面已知局限
+
+- 草稿只有来自连接器（规则配置/案件结案）与评测缺口队列；助手 `ontology_create_page` 创建的 DRAFT 页面暂未进待审队列。
+- 「通过」草稿把变更写入 `ui/approved_patches.yaml`（审核轨迹）+ 本地 git commit，**不对本体 YAML 直接增删概念**（避免以伪指标/伪规则污染真源）；真正的概念变更仍需人工编辑 YAML 并走 CI。
+- 双时态按 `valid_from/valid_to` 与规则的 `change_history` 标注「当日生效版本」；旧版本逻辑的完整回放需用 git 历史还原。
+- 前端中文检索按子串匹配（name/synonyms/ID），同义词扩展复用 `sync/ontology_client.py::canonical_terms` 词表。
+
 ## 已知局限
 
 - **权限是"双保险"而非服务端强制**：UC 的 snippet 可见性依赖表权限（阈值 snippet 已链接到 `antifraud.restricted.rule_thresholds`），但本次 UC 未开启鉴权，因此实际起作用的是适配器的客户端角色过滤。生产需开启 UC 鉴权并对受限表授权给 strategy_team。另外：UC 中**已发布 Page 对能看到域的所有人可见**，所以受限内容只能走"链接受限表的 snippet"，不能放进 Page。

@@ -11,3 +11,13 @@ sync/state.*.json
 sync/feedback_log.jsonl
 sync/gap_queue.jsonl
 sync/review_queue.json
+
+# UI build/runtime artifacts
+ui/web/dist/
+ui/web/node_modules/
+.tools/
+ui/approved_patches.yaml
+ui/web/*.tsbuildinfo
+ui/web/vite.config.js
+ui/web/vite.config.d.ts
+.venv/

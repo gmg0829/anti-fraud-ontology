@@ -4,7 +4,7 @@ export UC_BACKEND
 export NO_PROXY := localhost,127.0.0.1
 PY ?= python
 
-.PHONY: setup data validate test sync demo eval mock-up mock-down uc-up all clean
+.PHONY: setup data validate test sync demo eval mock-up mock-down uc-up ui ui-dev web-build all clean
 
 setup:
 	$(PY) -m pip install -q -r requirements.txt
@@ -44,6 +44,23 @@ demo:
 
 eval:
 	$(PY) eval/run_eval.py
+
+# ---------------------------------------------------------------- UI
+# One command up: mock backend + built frontend hosted by FastAPI on :8000. No Java required.
+ui:
+	bash scripts/ui_up.sh
+
+# vite dev server (5173) + FastAPI backend (8000) with hot reload
+ui-dev:
+	bash scripts/node_install.sh
+	cd ui/web && npm install --no-audit --no-fund
+	bash scripts/dev_frontend.sh
+	bash scripts/start_backend.sh
+
+# build the vite bundle into ui/web/dist (hosted by the backend)
+web-build:
+	bash scripts/node_install.sh
+	cd ui/web && npm install --no-audit --no-fund && npm run build
 
 all: data validate sync demo eval
 
