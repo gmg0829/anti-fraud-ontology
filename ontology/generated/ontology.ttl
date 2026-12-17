@@ -1,0 +1,681 @@
+@prefix af: <https://example.org/antifraud#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+af:A_ALLOW a skos:Concept ;
+    skos:altLabel "免打扰"@zh,
+        "白名单放行"@zh ;
+    skos:definition "不施加任何干预，交易正常处理。"@zh ;
+    skos:inScheme af:actions ;
+    skos:prefLabel "放行"@zh .
+
+af:A_BLOCK a skos:Concept ;
+    skos:altLabel "交易拦截"@zh,
+        "拒绝交易"@zh,
+        "阻断"@zh ;
+    skos:definition "实时拒绝本笔交易，资金不出账。"@zh ;
+    skos:inScheme af:actions ;
+    skos:prefLabel "拦截"@zh .
+
+af:A_CALL a skos:Concept ;
+    skos:altLabel "人工核实"@zh,
+        "回访"@zh,
+        "外呼核实"@zh ;
+    skos:definition "由坐席外呼客户核实交易真实性并进行反诈劝阻。"@zh ;
+    skos:inScheme af:actions ;
+    skos:prefLabel "电话核实"@zh .
+
+af:A_DELAY a skos:Concept ;
+    skos:altLabel "延时到账"@zh,
+        "延迟转账"@zh,
+        "暂缓入账"@zh ;
+    skos:definition "交易受理但延迟（如24小时）入账收款方，期间可撤销。"@zh ;
+    skos:inScheme af:actions ;
+    skos:prefLabel "延迟到账"@zh .
+
+af:A_FREEZE a skos:Concept ;
+    skos:altLabel "冻结"@zh,
+        "紧急止付"@zh,
+        "账户止付"@zh ;
+    skos:definition "对涉诈账户执行止付，暂停其资金转出。"@zh ;
+    skos:inScheme af:actions ;
+    skos:prefLabel "止付"@zh .
+
+af:A_VERIFY a skos:Concept ;
+    skos:altLabel "二次验证"@zh,
+        "人脸验证"@zh,
+        "加验"@zh,
+        "增强认证"@zh ;
+    skos:definition "要求客户完成人脸识别或短信+交易密码等增强认证后放行。"@zh ;
+    skos:inScheme af:actions ;
+    skos:prefLabel "加强验证"@zh .
+
+af:Account_account_id a owl:DatatypeProperty ;
+    rdfs:label "账号"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range xsd:string .
+
+af:Account_account_type a owl:DatatypeProperty ;
+    rdfs:label "账户类型"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range xsd:string .
+
+af:Account_open_channel a owl:DatatypeProperty ;
+    rdfs:label "开户渠道"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range xsd:string .
+
+af:Account_open_date a owl:DatatypeProperty ;
+    rdfs:label "开户日期"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range xsd:date .
+
+af:Card_card_id a owl:DatatypeProperty ;
+    rdfs:label "卡号(脱敏)"@zh ;
+    rdfs:domain af:Card ;
+    rdfs:range xsd:string .
+
+af:Card_card_type a owl:DatatypeProperty ;
+    rdfs:label "卡类型"@zh ;
+    rdfs:domain af:Card ;
+    rdfs:range xsd:string .
+
+af:Case_case_id a owl:DatatypeProperty ;
+    rdfs:label "案件号"@zh ;
+    rdfs:domain af:Case ;
+    rdfs:range xsd:string .
+
+af:Case_case_role a owl:DatatypeProperty ;
+    rdfs:label "案件角色"@zh ;
+    rdfs:domain af:Case ;
+    rdfs:range xsd:string .
+
+af:Case_loss_amount a owl:DatatypeProperty ;
+    rdfs:label "损失金额"@zh ;
+    rdfs:domain af:Case ;
+    rdfs:range xsd:decimal .
+
+af:Case_typology_code a owl:DatatypeProperty ;
+    rdfs:label "诈骗类型"@zh ;
+    rdfs:domain af:Case ;
+    rdfs:range xsd:string .
+
+af:Customer_age a owl:DatatypeProperty ;
+    rdfs:label "年龄"@zh ;
+    rdfs:domain af:Customer ;
+    rdfs:range xsd:integer .
+
+af:Customer_city a owl:DatatypeProperty ;
+    rdfs:label "常住城市"@zh ;
+    rdfs:domain af:Customer ;
+    rdfs:range xsd:string .
+
+af:Customer_customer_id a owl:DatatypeProperty ;
+    rdfs:label "客户号"@zh ;
+    rdfs:domain af:Customer ;
+    rdfs:range xsd:string .
+
+af:Customer_name a owl:DatatypeProperty ;
+    rdfs:label "姓名"@zh ;
+    rdfs:domain af:Customer ;
+    rdfs:range xsd:string .
+
+af:Customer_occupation a owl:DatatypeProperty ;
+    rdfs:label "职业"@zh ;
+    rdfs:domain af:Customer ;
+    rdfs:range xsd:string .
+
+af:Customer_risk_level a owl:DatatypeProperty ;
+    rdfs:label "风险等级"@zh ;
+    rdfs:domain af:Customer ;
+    rdfs:range xsd:string .
+
+af:Device_device_id a owl:DatatypeProperty ;
+    rdfs:label "设备指纹"@zh ;
+    rdfs:domain af:Device ;
+    rdfs:range xsd:string .
+
+af:Device_device_model a owl:DatatypeProperty ;
+    rdfs:label "设备型号"@zh ;
+    rdfs:domain af:Device ;
+    rdfs:range xsd:string .
+
+af:Device_is_emulator a owl:DatatypeProperty ;
+    rdfs:label "是否模拟器"@zh ;
+    rdfs:domain af:Device ;
+    rdfs:range xsd:boolean .
+
+af:IP_ip a owl:DatatypeProperty ;
+    rdfs:label "IP地址"@zh ;
+    rdfs:domain af:IP ;
+    rdfs:range xsd:string .
+
+af:IP_ip_city a owl:DatatypeProperty ;
+    rdfs:label "IP归属城市"@zh ;
+    rdfs:domain af:IP ;
+    rdfs:range xsd:string .
+
+af:LoginEvent_event_id a owl:DatatypeProperty ;
+    rdfs:label "事件ID"@zh ;
+    rdfs:domain af:LoginEvent ;
+    rdfs:range xsd:string .
+
+af:LoginEvent_event_time a owl:DatatypeProperty ;
+    rdfs:label "登录时间"@zh ;
+    rdfs:domain af:LoginEvent ;
+    rdfs:range xsd:dateTime .
+
+af:LoginEvent_is_new_device a owl:DatatypeProperty ;
+    rdfs:label "新设备"@zh ;
+    rdfs:domain af:LoginEvent ;
+    rdfs:range xsd:boolean .
+
+af:LoginEvent_is_remote_control a owl:DatatypeProperty ;
+    rdfs:label "远程控制环境"@zh ;
+    rdfs:domain af:LoginEvent ;
+    rdfs:range xsd:boolean .
+
+af:M005_MKT a skos:Concept ;
+    skos:altLabel "新客"@zh,
+        "新开账户"@zh,
+        "新户"@zh ;
+    skos:definition "营销域口径：截至统计日开户不满30天的账户记为新开户（value=1），用于新客权益发放。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "新开户"@zh .
+
+af:M011 a skos:Concept ;
+    skos:altLabel "IP聚集度"@zh,
+        "共用IP账户数"@zh,
+        "同IP账户数"@zh ;
+    skos:definition "与该账户近90天登录IP相同的不同账户数的最大值。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "IP关联账户数"@zh .
+
+af:M012 a skos:Concept ;
+    skos:altLabel "整百整千转账"@zh,
+        "整额转账占比"@zh ;
+    skos:definition "近30天转出交易中金额为100整数倍的笔数占比。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "整数金额转账占比"@zh .
+
+af:M013 a skos:Concept ;
+    skos:altLabel "小额试探"@zh,
+        "测卡交易"@zh,
+        "试探性交易"@zh ;
+    skos:definition "近7天单笔金额小于10元的转账入账次数（常见于测卡）。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "小额试探交易次数"@zh .
+
+af:M017 a skos:Concept ;
+    skos:altLabel "FP率"@zh,
+        "假阳性率"@zh,
+        "规则误杀率"@zh,
+        "误报率"@zh ;
+    skos:definition "近30天规则命中中，处置结论为\"误报\"的占已处置命中数（确认欺诈+误报）的比例。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "规则误报率"@zh .
+
+af:M018 a skos:Concept ;
+    skos:altLabel "损失金额"@zh,
+        "涉案损失"@zh,
+        "被骗金额"@zh ;
+    skos:definition "按诈骗类型统计近90天报案的受害人损失金额合计（元）。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "案件损失金额"@zh .
+
+af:M019 a skos:Concept ;
+    skos:altLabel "案件账户数"@zh,
+        "涉案户数"@zh,
+        "涉诈账户数"@zh ;
+    skos:definition "按诈骗类型统计近90天案件关联的不同账户数（含受害人与涉案账户）。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "涉案账户数"@zh .
+
+af:Merchant_mcc a owl:DatatypeProperty ;
+    rdfs:label "MCC"@zh ;
+    rdfs:domain af:Merchant ;
+    rdfs:range xsd:string .
+
+af:Merchant_merchant_id a owl:DatatypeProperty ;
+    rdfs:label "商户号"@zh ;
+    rdfs:domain af:Merchant ;
+    rdfs:range xsd:string .
+
+af:P001 a skos:Concept ;
+    skos:altLabel "反诈制度"@zh,
+        "电诈管理办法"@zh,
+        "防控办法"@zh ;
+    skos:inScheme af:policies ;
+    skos:prefLabel "电信网络诈骗风险防控管理办法（虚构）"@zh .
+
+af:Phone_phone a owl:DatatypeProperty ;
+    rdfs:label "手机号(脱敏)"@zh ;
+    rdfs:domain af:Phone ;
+    rdfs:range xsd:string .
+
+af:R001 a skos:Concept ;
+    skos:definition "新开户叠加资金快速过渡是中转卡最稳定的组合特征；单独快进快出会误伤个体工商户。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "中转卡快进快出"@zh ;
+    skos:related af:M001,
+        af:M005 .
+
+af:R002 a skos:Concept ;
+    skos:definition "跑分卡会在短期内接收大量不同受害人转入。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "多对手入账聚集"@zh ;
+    skos:related af:M002,
+        af:M005 .
+
+af:R003 a skos:Concept ;
+    skos:definition "跑分与杀猪盘资金操作多集中在深夜；叠加出账对手数降低夜班人群误报。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "夜间高频交易"@zh ;
+    skos:related af:M003,
+        af:M004 .
+
+af:R004 a skos:Concept ;
+    skos:definition "一机多号是卡农批量操作的典型痕迹。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "共用设备团伙"@zh ;
+    skos:related af:M010 .
+
+af:R005 a skos:Concept ;
+    skos:definition "冒充客服必经\"屏幕共享+立即转账\"，该组合在正常客户中极少见。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "远程控制后转账"@zh ;
+    skos:related af:M008,
+        af:M020 .
+
+af:R006 a skos:Concept ;
+    skos:definition "刷单与杀猪盘都表现为受害人逐笔加码。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "递增转账序列"@zh ;
+    skos:related af:M016 .
+
+af:R007 a skos:Concept ;
+    skos:definition "受害人常按骗子指示填写备注；单独使用误报偏高，故仅加强验证。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "敏感备注转账"@zh ;
+    skos:related af:M022 .
+
+af:R008 a skos:Concept ;
+    skos:definition "冒充公检法受害人以老年人为主，特征为\"清空式\"大额转出。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "老年客户大额转出"@zh ;
+    skos:related af:M006,
+        af:M021 .
+
+af:R009 a skos:Concept ;
+    skos:definition "公安推送涉诈账户与内部黑名单为强证据。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "命中涉诈名单"@zh ;
+    skos:related af:M015 .
+
+af:R010 a skos:Concept ;
+    skos:definition "骗子远程或异地接管/指挥操作时常出现新设备异地登录。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "新设备异地登录后转账"@zh ;
+    skos:related af:M009,
+        af:M020 .
+
+af:R011 a skos:Concept ;
+    skos:definition "降低 R008 对老年客户正常理财申购的打扰（良性相似样本）。"@zh ;
+    skos:inScheme af:rules ;
+    skos:prefLabel "老年客户购买本行理财放行"@zh ;
+    skos:related af:M006 .
+
+af:T_GJF a skos:Concept ;
+    skos:altLabel "冒充公安"@zh,
+        "冒充警察"@zh,
+        "安全账户诈骗"@zh,
+        "涉嫌洗钱恐吓"@zh ;
+    skos:definition "冒充公安/检察院/法院，以涉嫌洗钱等为由恐吓受害人，将资金转入所谓\"安全账户\"。"@zh ;
+    skos:inScheme af:typologies ;
+    skos:prefLabel "冒充公检法"@zh ;
+    skos:related af:M006,
+        af:M009,
+        af:M021,
+        af:M022 .
+
+af:T_KF a skos:Concept ;
+    skos:altLabel "假客服"@zh,
+        "冒充电商客服"@zh,
+        "注销会员诈骗"@zh,
+        "退款诈骗"@zh ;
+    skos:definition "冒充电商/物流/金融平台客服，以退款、注销会员、取消扣费为由，诱导受害人开启屏幕共享并转账。"@zh ;
+    skos:inScheme af:typologies ;
+    skos:prefLabel "冒充客服"@zh ;
+    skos:related af:M007,
+        af:M008,
+        af:M020,
+        af:M022 .
+
+af:T_SD a skos:Concept ;
+    skos:altLabel "做任务返利"@zh,
+        "兼职刷单"@zh,
+        "刷单"@zh,
+        "点赞返利"@zh ;
+    skos:definition "以兼职刷单、做任务为饵，先小额返利取信，再诱导受害人逐笔加大转账后拒绝提现。"@zh ;
+    skos:inScheme af:typologies ;
+    skos:prefLabel "刷单返利"@zh ;
+    skos:related af:M002,
+        af:M003,
+        af:M016,
+        af:M022 .
+
+af:T_SZP a skos:Concept ;
+    skos:altLabel "婚恋交友投资"@zh,
+        "投资理财诈骗"@zh,
+        "杀猪盘"@zh,
+        "虚假投资"@zh ;
+    skos:definition "经婚恋/社交建立信任后，引导受害人在虚假平台投资，前期小额获利，后持续加码直至平台关闭。"@zh ;
+    skos:inScheme af:typologies ;
+    skos:prefLabel "杀猪盘/投资理财"@zh ;
+    skos:related af:M004,
+        af:M016,
+        af:M022 .
+
+af:T_ZZK a skos:Concept ;
+    skos:altLabel "两卡"@zh,
+        "中转卡"@zh,
+        "出租出借银行卡"@zh,
+        "卡农"@zh,
+        "资金过渡账户"@zh,
+        "跑分"@zh ;
+    skos:definition "不法分子收购/租用新开账户作为资金过渡通道，多名受害人资金汇入后迅速分散转出，常伴随共用设备、模拟器与夜间交易。"@zh ;
+    skos:inScheme af:typologies ;
+    skos:prefLabel "中转卡/跑分"@zh ;
+    skos:related af:M001,
+        af:M002,
+        af:M005,
+        af:M010,
+        af:M014 .
+
+af:Transaction_amount a owl:DatatypeProperty ;
+    rdfs:label "金额(元)"@zh ;
+    rdfs:domain af:Transaction ;
+    rdfs:range xsd:decimal .
+
+af:Transaction_remark a owl:DatatypeProperty ;
+    rdfs:label "交易备注"@zh ;
+    rdfs:domain af:Transaction ;
+    rdfs:range xsd:string .
+
+af:Transaction_txn_id a owl:DatatypeProperty ;
+    rdfs:label "交易流水号"@zh ;
+    rdfs:domain af:Transaction ;
+    rdfs:range xsd:string .
+
+af:Transaction_txn_time a owl:DatatypeProperty ;
+    rdfs:label "交易时间"@zh ;
+    rdfs:domain af:Transaction ;
+    rdfs:range xsd:dateTime .
+
+af:Transaction_txn_type a owl:DatatypeProperty ;
+    rdfs:label "交易类型"@zh ;
+    rdfs:domain af:Transaction ;
+    rdfs:range xsd:string .
+
+af:Watchlist_entity_type a owl:DatatypeProperty ;
+    rdfs:label "名单对象类型"@zh ;
+    rdfs:domain af:Watchlist ;
+    rdfs:range xsd:string .
+
+af:Watchlist_entity_value a owl:DatatypeProperty ;
+    rdfs:label "名单对象值"@zh ;
+    rdfs:domain af:Watchlist ;
+    rdfs:range xsd:string .
+
+af:Watchlist_list_type a owl:DatatypeProperty ;
+    rdfs:label "名单类型"@zh ;
+    rdfs:domain af:Watchlist ;
+    rdfs:range xsd:string .
+
+af:belongs_to_case a owl:ObjectProperty ;
+    rdfs:label "归属案件"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range af:Case .
+
+af:hits_watchlist a owl:ObjectProperty ;
+    rdfs:label "命中名单"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range af:Watchlist .
+
+af:holds a owl:ObjectProperty ;
+    rdfs:label "持有"@zh ;
+    rdfs:domain af:Customer ;
+    rdfs:range af:Account .
+
+af:holds_card a owl:ObjectProperty ;
+    rdfs:label "持有卡"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range af:Card .
+
+af:logged_in_from_ip a owl:ObjectProperty ;
+    rdfs:label "登录IP"@zh ;
+    rdfs:domain af:LoginEvent ;
+    rdfs:range af:IP .
+
+af:logged_in_on a owl:ObjectProperty ;
+    rdfs:label "登录于"@zh ;
+    rdfs:domain af:LoginEvent ;
+    rdfs:range af:Device .
+
+af:member_of_ring a owl:ObjectProperty ;
+    rdfs:label "属于团伙"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range af:Ring .
+
+af:resolves_to a owl:ObjectProperty ;
+    rdfs:label "解析为"@zh ;
+    rdfs:domain af:Customer ;
+    rdfs:range af:ResolvedPerson .
+
+af:shares_device a owl:ObjectProperty ;
+    rdfs:label "共用设备"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range af:Account .
+
+af:shares_ip a owl:ObjectProperty ;
+    rdfs:label "共用IP"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range af:Account .
+
+af:transfers_to a owl:ObjectProperty ;
+    rdfs:label "转账给"@zh ;
+    rdfs:domain af:Account ;
+    rdfs:range af:Account .
+
+af:M007 a skos:Concept ;
+    skos:altLabel "新收款人转账金额"@zh,
+        "陌生收款人转账"@zh,
+        "首次收款人金额"@zh ;
+    skos:definition "近30天向此前90天内从未转账过的收款方转出的金额合计。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "向新收款人转账金额"@zh .
+
+af:M014 a skos:Concept ;
+    skos:altLabel "资金停留时间"@zh,
+        "资金沉淀时长"@zh,
+        "过夜率"@zh ;
+    skos:definition "近30天每笔入账到其后第一笔转出之间的分钟数的中位数；越短越像过渡户。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "资金停留时长中位数"@zh .
+
+af:M015 a skos:Concept ;
+    skos:altLabel "名单命中"@zh,
+        "命中名单"@zh,
+        "涉诈名单命中"@zh,
+        "黑名单命中"@zh ;
+    skos:definition "近30天账户向名单内账户转账、或使用名单内设备/IP登录的次数。名单内容属受限数据。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "命中涉诈名单次数"@zh .
+
+af:Phone a owl:Class ;
+    rdfs:label "手机号"@zh ;
+    rdfs:comment "客户预留手机号（脱敏）。"@zh .
+
+af:ResolvedPerson a owl:Class ;
+    rdfs:label "解析实体"@zh ;
+    rdfs:comment "实体解析得到的同一自然人：把同一人名下多客户号/多账户/多设备/多手机号归并为一个实体。"@zh .
+
+af:Ring a owl:Class ;
+    rdfs:label "团伙"@zh ;
+    rdfs:comment "通过共用设备/IP/资金往来连通的账户社区，用于发现中转卡/跑分网络。"@zh .
+
+af:M001 a skos:Concept ;
+    skos:altLabel "即进即出"@zh,
+        "快进快出"@zh,
+        "资金快速过渡"@zh,
+        "资金过渡比率"@zh,
+        "过账快"@zh ;
+    skos:definition "近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "快进快出比率"@zh .
+
+af:M003 a skos:Concept ;
+    skos:altLabel "一对多转出"@zh,
+        "出账对手数"@zh,
+        "资金分散对手数"@zh ;
+    skos:definition "近7天内该账户转出资金的不同收款方数量（仅转账类交易）。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "出账交易对手数"@zh .
+
+af:M004 a skos:Concept ;
+    skos:altLabel "凌晨交易占比"@zh,
+        "夜间交易比例"@zh,
+        "深夜交易占比"@zh ;
+    skos:definition "近30天账户作为付款方或收款方的交易中，发生在 22:00 至次日 05:59 的笔数占比（电诈域口径；夜间=22:00-06:00）。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "夜间交易占比"@zh .
+
+af:M008 a skos:Concept ;
+    skos:altLabel "共享屏幕"@zh,
+        "屏幕共享登录"@zh,
+        "远控登录"@zh,
+        "远程协助登录"@zh,
+        "远程控制登录"@zh ;
+    skos:definition "近30天检测到远程控制/屏幕共享环境下的成功登录次数。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "远程控制登录次数"@zh .
+
+af:M009 a skos:Concept ;
+    skos:altLabel "境外登录"@zh,
+        "异地登录"@zh,
+        "跨城登录"@zh ;
+    skos:definition "近30天登录IP所在城市与客户常住城市不一致的登录次数。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "异地登录次数"@zh .
+
+af:M010 a skos:Concept ;
+    skos:altLabel "一机多号"@zh,
+        "共用设备账户数"@zh,
+        "设备聚集度"@zh ;
+    skos:definition "与该账户近90天登录设备相同的不同账户数（含自身）的最大值；高频公共设备需降权（见 Ring 降权规则）。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "设备关联账户数"@zh .
+
+af:M021 a skos:Concept ;
+    skos:altLabel "老人大额转出"@zh,
+        "老年人大额转账"@zh ;
+    skos:definition "年龄≥60岁客户，近30天最大单笔转出金额占其近90天入账总额的比例；非老年客户为0。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "老年客户大额转出占比"@zh .
+
+af:Merchant a owl:Class ;
+    rdfs:label "商户"@zh ;
+    rdfs:comment "消费交易的收单商户。"@zh .
+
+af:Card a owl:Class ;
+    rdfs:label "卡"@zh ;
+    rdfs:comment "账户下的借记卡/信用卡介质。"@zh ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Account> .
+
+af:IP a owl:Class ;
+    rdfs:label "IP"@zh ;
+    rdfs:comment "登录事件中出现的IP地址（以登录事件表承载）。"@zh .
+
+af:M002 a skos:Concept ;
+    skos:altLabel "入账对手数"@zh,
+        "多对一入账"@zh,
+        "收款来源数"@zh,
+        "资金归集对手数"@zh ;
+    skos:definition "近7天内向该账户转入资金的不同交易对手（付款方账户）数量。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "入账交易对手数"@zh .
+
+af:M005 a skos:Concept ;
+    skos:altLabel "开户时间短"@zh,
+        "新开卡"@zh,
+        "新开账户"@zh,
+        "新户"@zh ;
+    skos:definition "电诈域口径：截至统计日开户不满90天的账户记为新开户（value=1）。注意：营销域\"新开户\"为30天，见 M005_MKT。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "新开户"@zh .
+
+af:M006 a skos:Concept ;
+    skos:altLabel "大额转出笔数"@zh,
+        "大额转账次数"@zh ;
+    skos:definition "近30天单笔金额不低于5万元的转账转出笔数。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "单笔大额转出次数"@zh .
+
+af:M016 a skos:Concept ;
+    skos:altLabel "加码转账"@zh,
+        "逐笔加码"@zh,
+        "递增投入"@zh,
+        "金额递增转账"@zh ;
+    skos:definition "近60天账户向任一收款方连续转账中，金额严格递增的最长序列长度。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "递增转账序列长度"@zh .
+
+af:M020 a skos:Concept ;
+    skos:altLabel "快速转账"@zh,
+        "登录即转账"@zh,
+        "登录后10分钟转账"@zh ;
+    skos:definition "近60天在一次远程控制或新设备登录后10分钟内发生的转账转出笔数。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "登录后快速转账次数"@zh .
+
+af:Device a owl:Class ;
+    rdfs:label "设备"@zh ;
+    rdfs:comment "登录或交易使用的终端设备指纹。"@zh .
+
+af:Watchlist a owl:Class ;
+    rdfs:label "名单"@zh ;
+    rdfs:comment "黑/灰名单与涉诈账户名单。名单内容(entity_value)为受限数据，仅 strategy_team 可读。"@zh .
+
+af:Case a owl:Class ;
+    rdfs:label "案件"@zh ;
+    rdfs:comment "报案/调查案件，记录诈骗类型、角色与损失。"@zh .
+
+af:M022 a skos:Concept ;
+    skos:altLabel "备注敏感词"@zh,
+        "敏感附言"@zh,
+        "转账备注命中"@zh ;
+    skos:definition "近60天转出交易备注命中诈骗敏感词（投资/充值/保证金/安全账户/刷单/任务/返利/注销/解除会员）的笔数。"@zh ;
+    skos:inScheme af:metrics ;
+    skos:prefLabel "敏感备注转账次数"@zh .
+
+af:Transaction a owl:Class ;
+    rdfs:label "交易"@zh ;
+    rdfs:comment "账户间的资金流水（转账、消费、代发等）。"@zh ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/Transaction> .
+
+af:LoginEvent a owl:Class ;
+    rdfs:label "登录事件"@zh ;
+    rdfs:comment "手机银行/网银登录行为。"@zh .
+
+af:Customer a owl:Class ;
+    rdfs:label "客户"@zh ;
+    rdfs:comment "在本行开立账户的自然人客户（合成数据）。"@zh ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/Party> .
+
+af:Account a owl:Class ;
+    rdfs:label "账户"@zh ;
+    rdfs:comment "客户在本行开立的结算账户（I/II类户）。"@zh ;
+    rdfs:seeAlso <https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Account> .
+

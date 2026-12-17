@@ -1,0 +1,79 @@
+# 诈骗手法 (Typology): features -> metric refs -> reference thresholds (RESTRICTED, by ref) -> benign explanations
+kind: Typology
+domain: telecom-fraud
+items:
+- id: T_KF
+  name: 冒充客服
+  synonyms: [冒充电商客服, 假客服, 注销会员诈骗, 退款诈骗]
+  description: 冒充电商/物流/金融平台客服，以退款、注销会员、取消扣费为由，诱导受害人开启屏幕共享并转账。
+  features:
+  - {feature: 远程控制/屏幕共享环境登录, metric: M008, threshold_ref: TH_KF_1}
+  - {feature: 登录后短时间内转账, metric: M020, threshold_ref: TH_KF_2}
+  - {feature: 向陌生新收款人转出, metric: M007, threshold_ref: TH_KF_3}
+  - {feature: 备注出现"注销/解除会员/退款保证金", metric: M022, threshold_ref: TH_KF_4}
+  benign_explanations: [老人由家属远程协助操作手机银行（收款方为熟人、小额）, 企业财务远程办公]
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: T_SD
+  name: 刷单返利
+  synonyms: [刷单, 兼职刷单, 做任务返利, 点赞返利]
+  description: 以兼职刷单、做任务为饵，先小额返利取信，再诱导受害人逐笔加大转账后拒绝提现。
+  features:
+  - {feature: 先有小额入账返利, metric: M002, threshold_ref: TH_SD_1}
+  - {feature: 转账金额逐笔递增, metric: M016, threshold_ref: TH_SD_2}
+  - {feature: 收款方分散且为新收款人, metric: M003, threshold_ref: TH_SD_3}
+  - {feature: 备注含"刷单/任务/充值", metric: M022, threshold_ref: TH_SD_4}
+  benign_explanations: [学生AA分账、发红包（金额小且不递增）, 电商卖家正常补单退款]
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: T_SZP
+  name: 杀猪盘/投资理财
+  synonyms: [杀猪盘, 虚假投资, 投资理财诈骗, 婚恋交友投资]
+  description: 经婚恋/社交建立信任后，引导受害人在虚假平台投资，前期小额获利，后持续加码直至平台关闭。
+  features:
+  - {feature: 数周内向同一收款方多次递增转账, metric: M016, threshold_ref: TH_SZP_1}
+  - {feature: 夜间操作占比高, metric: M004, threshold_ref: TH_SZP_2}
+  - {feature: 备注含"投资/入金/保证金", metric: M022, threshold_ref: TH_SZP_3}
+  benign_explanations: [定投本行或持牌机构理财（收款方为持牌机构）, 夜班职业人群的正常夜间交易]
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: T_GJF
+  name: 冒充公检法
+  synonyms: [冒充公安, 冒充警察, 安全账户诈骗, 涉嫌洗钱恐吓]
+  description: 冒充公安/检察院/法院，以涉嫌洗钱等为由恐吓受害人，将资金转入所谓"安全账户"。
+  features:
+  - {feature: 老年客户一次性大额转出, metric: M021, threshold_ref: TH_GJF_1}
+  - {feature: 单笔大额转出, metric: M006, threshold_ref: TH_GJF_2}
+  - {feature: 转账前新设备/异地登录, metric: M009, threshold_ref: TH_GJF_3}
+  - {feature: 备注含"安全账户", metric: M022, threshold_ref: TH_GJF_4}
+  benign_explanations: [老年客户购买本行理财（收款方为本行理财户）, 子女购房资助（收款方为直系亲属）]
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: T_ZZK
+  name: 中转卡/跑分
+  synonyms: [中转卡, 跑分, 卡农, 出租出借银行卡, 资金过渡账户, 两卡]
+  description: 不法分子收购/租用新开账户作为资金过渡通道，多名受害人资金汇入后迅速分散转出，常伴随共用设备、模拟器与夜间交易。
+  features:
+  - {feature: 快进快出, metric: M001, threshold_ref: TH_ZZK_1}
+  - {feature: 入账对手多, metric: M002, threshold_ref: TH_ZZK_2}
+  - {feature: 新开户（电诈域90天口径）, metric: M005, threshold_ref: TH_ZZK_3}
+  - {feature: 共用设备/IP形成团伙, metric: M010, threshold_ref: TH_ZZK_4}
+  - {feature: 资金停留时间短, metric: M014, threshold_ref: TH_ZZK_5}
+  benign_explanations: [个体工商户收货款后立即进货（开户久、收款方为固定供应商）, 网吧/公共WiFi导致的共用IP（应降权）]
+  owner: 策略团队-张策略(虚构)
+  version: 1.1.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-10-10T10:00:00+08:00

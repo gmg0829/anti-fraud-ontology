@@ -1,0 +1,94 @@
+# Action Types (Palantir-style). DESCRIPTIVE ONLY — nothing in this repo executes them.
+kind: ActionType
+domain: telecom-fraud
+items:
+- id: A_BLOCK
+  name: 拦截
+  synonyms: [交易拦截, 阻断, 拒绝交易]
+  meaning: 实时拒绝本笔交易，资金不出账。
+  polarity: restrictive
+  parameters: [{name: txn_id, type: STRING}, {name: reason_code, type: STRING}]
+  preconditions: [交易处于实时决策环节, 命中拦截级规则（如 R005）]
+  roles: {proposer: 决策引擎, approver: 无需审批（规则预授权）, reviewer: 反诈运营}
+  side_effects: [客户收到拦截提示短信, 生成待核实工单]
+  audit_fields: [txn_id, rule_id, decision_time, operator, reason_code]
+  owner: 反诈运营-孙运营(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: A_VERIFY
+  name: 加强验证
+  synonyms: [加验, 二次验证, 人脸验证, 增强认证]
+  meaning: 要求客户完成人脸识别或短信+交易密码等增强认证后放行。
+  polarity: friction
+  parameters: [{name: txn_id, type: STRING}, {name: method, type: "ENUM(人脸,短信,U盾)"}]
+  preconditions: [客户具备可用的增强认证方式]
+  roles: {proposer: 决策引擎, approver: 无需审批, reviewer: 反诈运营}
+  side_effects: [交易延迟至验证完成]
+  audit_fields: [txn_id, rule_id, method, verify_result, decision_time]
+  owner: 反诈运营-孙运营(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: A_DELAY
+  name: 延迟到账
+  synonyms: [延时到账, 暂缓入账, 延迟转账]
+  meaning: 交易受理但延迟（如24小时）入账收款方，期间可撤销。
+  polarity: friction
+  parameters: [{name: txn_id, type: STRING}, {name: delay_hours, type: INTEGER}]
+  preconditions: [转账类交易, 符合监管关于延时到账的告知要求]
+  roles: {proposer: 决策引擎, approver: 反诈运营主管, reviewer: 合规}
+  side_effects: [客户可在延迟期内撤销, 收款方延迟入账]
+  audit_fields: [txn_id, rule_id, delay_hours, approver, decision_time]
+  owner: 反诈运营-孙运营(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: A_FREEZE
+  name: 止付
+  synonyms: [紧急止付, 冻结, 账户止付]
+  meaning: 对涉诈账户执行止付，暂停其资金转出。
+  polarity: restrictive
+  parameters: [{name: account_id, type: STRING}, {name: legal_basis, type: STRING}]
+  preconditions: [公安机关止付通知或内部确认涉诈证据充分, 法务/合规复核]
+  roles: {proposer: 反诈调查员, approver: 分行风控负责人, reviewer: 法务合规}
+  side_effects: [账户无法转出, 需按规定时限续冻或解除, 客户投诉风险]
+  audit_fields: [account_id, legal_basis, approver, start_time, end_time]
+  owner: 反诈运营-孙运营(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: A_CALL
+  name: 电话核实
+  synonyms: [外呼核实, 回访, 人工核实]
+  meaning: 由坐席外呼客户核实交易真实性并进行反诈劝阻。
+  polarity: friction
+  parameters: [{name: account_id, type: STRING}, {name: script_id, type: STRING}]
+  preconditions: [客户预留手机号有效, 坐席在岗时段]
+  roles: {proposer: 决策引擎或分析员, approver: 无需审批, reviewer: 坐席质检}
+  side_effects: [可能引发客户不满]
+  audit_fields: [account_id, call_time, agent, outcome, recording_id]
+  owner: 反诈运营-孙运营(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+- id: A_ALLOW
+  name: 放行
+  synonyms: [白名单放行, 免打扰]
+  meaning: 不施加任何干预，交易正常处理。
+  polarity: permissive
+  parameters: [{name: txn_id, type: STRING}]
+  preconditions: [命中放行白名单规则]
+  roles: {proposer: 决策引擎, approver: 策略团队负责人（白名单规则上线时审批）, reviewer: 合规}
+  side_effects: [无]
+  audit_fields: [txn_id, rule_id, decision_time]
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  valid_from: 2026-10-15
+  valid_to: null
+  recorded_at: 2026-10-15T10:00:00+08:00

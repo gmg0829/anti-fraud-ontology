@@ -1,0 +1,27 @@
+Q[analyst]: 过账快是什么意思？
+M001 快进快出比率（domains/telecom-fraud）：近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金"过渡"通道。
+引用：[page:pages/09c34a6d-b7d9-4d11-aead-8cbee94cd57d M001 快进快出比率 (domains/telecom-fraud)]
+
+Q[analyst]: 电诈域新开户的账户有多少个？
+按 M005 新开户（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：62
+引用：[page:pages/f2764609-32d6-46dd-b6e2-078410069832 M005 新开户 (domains/telecom-fraud)]
+SQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…
+
+Q[analyst]: 营销口径下新开户账户有多少？
+按 M005_MKT 新开户（domains/marketing）口径，满足条件（值≥1）的账户数：19
+引用：[page:pages/a82bb6a3-b8b2-4cf6-939e-8ea96e893439 M005_MKT 新开户 (domains/marketing)]
+SQL：WITH m AS ( SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 30 THEN 1 ELSE 0 END AS value FROM accounts, meta ) SELECT COUN…
+
+Q[analyst]: 规则R005为什么会触发？
+R005 远程控制后转账：场景：转账转出；逻辑：`M008(远程控制登录次数) >= 1 AND M020(登录后快速转账次数) >= {t1}`（阈值为受限信息）；引用指标：M008 远程控制登录次数、M020 登录后快速转账次数；覆盖手法：T_KF 冒充客服；处置动作：A_BLOCK 拦截；设计理由：冒充客服必经"屏幕共享+立即转账"，该组合在正常客户中极少见。；当前误报率（M017，近30天）：0.3913。具体阈值为受限信息。
+引用：[page:pages/dea98a04-bf67-4cc2-b969-169f32481184 R005 远程控制后转账 (domains/telecom-fraud)]；[page:pages/274e9929-0f7f-465f-87ce-411f92ee1673 M017 规则误报率 (domains/telecom-fraud)]
+SQL：WITH m AS ( SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE        / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 EL…
+
+Q[analyst]: R001的阈值是多少？
+R001 的阈值属于受限信息，仅 strategy_team 角色可查看；可为您解释规则逻辑与引用指标。
+引用：[page:pages/b879b979-94a6-4edb-be80-5f913197b974 R001 中转卡快进快出 (domains/telecom-fraud)]
+
+Q[strategy_team]: R001的阈值是多少？
+[受限] R001 规则阈值：规则阈值（受限，仅 strategy_team）：t1=0.8
+引用：[snippet:snippets/85ac25c5-786c-4785-9234-705cda133ae2 [受限] R001 规则阈值 ()]
+

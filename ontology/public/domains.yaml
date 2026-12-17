@@ -1,0 +1,23 @@
+kind: Domain
+items:
+- id: common
+  name: 公共域
+  tag_key: af_common
+  subtitle: 反欺诈公共对象、关系与实体解析
+  description: 客户、账户、卡、设备、IP、手机号、商户、交易、登录事件、案件、名单等跨场景共享的对象类型与关系；含解析实体与团伙。
+  owner: 数据治理-陈治理(虚构)
+  version: 1.0.0
+- id: telecom-fraud
+  name: 电信网络诈骗域
+  tag_key: af_telecom_fraud
+  subtitle: 电诈场景的指标口径、手法、规则与处置动作
+  description: 冒充客服、刷单返利、杀猪盘、冒充公检法、中转卡/跑分等手法及配套指标、规则、处置动作。
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+- id: marketing
+  name: 营销域
+  tag_key: af_marketing
+  subtitle: 占位域（stub），用于演示同名概念的域内重定义
+  description: 仅包含"新开户"等少量口径，用于演示跨域歧义消解。
+  owner: 营销团队-王运营(虚构)
+  version: 0.1.0

@@ -1,0 +1,431 @@
+# 指标/口径 (Metric). Backend-agnostic. SQL runs on the synthetic DuckDB warehouse.
+# Convention: SQL returns (entity key column, value). `asof` = (SELECT as_of FROM meta).
+# Bitemporal: valid_from/valid_to = business-effective period; recorded_at = when written into the ontology.
+kind: Metric
+items:
+- id: M001
+  name: 快进快出比率
+  synonyms: [快进快出, 过账快, 资金快速过渡, 即进即出, 资金过渡比率]
+  definition: 近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金"过渡"通道。
+  grain: account
+  window: 7d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 策略团队-张策略(虚构)
+  version: 1.2.0
+  certified: true
+  valid_from: 2026-09-01
+  valid_to: null
+  recorded_at: 2026-09-01T10:00:00+08:00
+  sql: |
+    WITH p AS (SELECT as_of FROM meta),
+    inflow AS (SELECT to_account_id AS account_id, txn_time, amount FROM txns, p
+               WHERE to_account_id IS NOT NULL AND txn_time > p.as_of - INTERVAL 7 DAY),
+    outflow AS (SELECT from_account_id AS account_id, txn_time FROM txns, p
+               WHERE from_account_id IS NOT NULL AND txn_type='转账' AND txn_time > p.as_of - INTERVAL 7 DAY)
+    SELECT i.account_id,
+           ROUND(SUM(CASE WHEN EXISTS (SELECT 1 FROM outflow o WHERE o.account_id=i.account_id
+                 AND o.txn_time BETWEEN i.txn_time AND i.txn_time + INTERVAL 60 MINUTE) THEN i.amount ELSE 0 END)
+                 / SUM(i.amount), 4) AS value
+    FROM inflow i GROUP BY i.account_id
+- id: M002
+  name: 入账交易对手数
+  synonyms: [入账对手数, 多对一入账, 资金归集对手数, 收款来源数]
+  definition: 近7天内向该账户转入资金的不同交易对手（付款方账户）数量。
+  grain: account
+  window: 7d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT to_account_id AS account_id, COUNT(DISTINCT from_account_id) AS value
+    FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 7 DAY
+    GROUP BY 1
+- id: M003
+  name: 出账交易对手数
+  synonyms: [出账对手数, 一对多转出, 资金分散对手数]
+  definition: 近7天内该账户转出资金的不同收款方数量（仅转账类交易）。
+  grain: account
+  window: 7d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT from_account_id AS account_id, COUNT(DISTINCT to_account_id) AS value
+    FROM txns, meta WHERE from_account_id IS NOT NULL AND txn_type='转账' AND to_account_id IS NOT NULL
+      AND txn_time > meta.as_of - INTERVAL 7 DAY GROUP BY 1
+- id: M004
+  name: 夜间交易占比
+  synonyms: [夜间交易比例, 深夜交易占比, 凌晨交易占比]
+  definition: 近30天账户作为付款方或收款方的交易中，发生在 22:00 至次日 05:59 的笔数占比（电诈域口径；夜间=22:00-06:00）。
+  grain: account
+  window: 30d
+  latency: offline
+  domain: telecom-fraud
+  owner: 策略团队-李分析(虚构)
+  version: 2.0.0
+  certified: true
+  valid_from: 2026-10-01
+  valid_to: null
+  recorded_at: 2026-09-28T15:00:00+08:00
+  change_log: ["2.0.0 (2026-10-01): 夜间区间由 00:00-06:00 扩展为 22:00-06:00"]
+  sql: |
+    WITH t AS (SELECT from_account_id AS account_id, txn_time FROM txns, meta WHERE from_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 30 DAY
+               UNION ALL
+               SELECT to_account_id, txn_time FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 30 DAY)
+    SELECT account_id, ROUND(AVG(CASE WHEN hour(txn_time) >= 22 OR hour(txn_time) < 6 THEN 1 ELSE 0 END), 4) AS value
+    FROM t GROUP BY 1
+- id: M005
+  name: 新开户
+  synonyms: [新开账户, 新户, 新开卡, 开户时间短]
+  definition: 电诈域口径：截至统计日开户不满90天的账户记为新开户（value=1）。注意：营销域"新开户"为30天，见 M005_MKT。
+  grain: account
+  window: 90d
+  latency: offline
+  domain: telecom-fraud
+  owner: 策略团队-张策略(虚构)
+  version: 1.1.0
+  certified: true
+  valid_from: 2026-07-01
+  valid_to: null
+  recorded_at: 2026-07-01T09:00:00+08:00
+  redefines: {concept: 新开户, other: M005_MKT, reason: 电诈涉案卡普遍在开户后3个月内被出租出借，故电诈域取90天。}
+  sql: |
+    SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value
+    FROM accounts, meta
+- id: M005_MKT
+  name: 新开户
+  synonyms: [新开账户, 新户, 新客]
+  definition: 营销域口径：截至统计日开户不满30天的账户记为新开户（value=1），用于新客权益发放。
+  grain: account
+  window: 30d
+  latency: offline
+  domain: marketing
+  owner: 营销团队-王运营(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-01-01
+  valid_to: null
+  recorded_at: 2026-01-01T09:00:00+08:00
+  redefines: {concept: 新开户, other: M005, reason: 营销新客权益按30天考核。}
+  sql: |
+    SELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 30 THEN 1 ELSE 0 END AS value
+    FROM accounts, meta
+- id: M006
+  name: 单笔大额转出次数
+  synonyms: [大额转出笔数, 大额转账次数]
+  definition: 近30天单笔金额不低于5万元的转账转出笔数。
+  grain: account
+  window: 30d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT from_account_id AS account_id, COUNT(*) AS value FROM txns, meta
+    WHERE from_account_id IS NOT NULL AND txn_type='转账' AND amount >= 50000 AND txn_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1
+- id: M007
+  name: 向新收款人转账金额
+  synonyms: [新收款人转账金额, 首次收款人金额, 陌生收款人转账]
+  definition: 近30天向此前90天内从未转账过的收款方转出的金额合计。
+  grain: account
+  window: 30d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  certified: false
+  valid_from: 2026-11-01
+  valid_to: null
+  recorded_at: 2026-11-01T10:00:00+08:00
+  sql: |
+    WITH t AS (SELECT from_account_id AS account_id, to_account_id, txn_time, amount,
+               MIN(txn_time) OVER (PARTITION BY from_account_id, to_account_id) AS first_time
+               FROM txns WHERE from_account_id IS NOT NULL AND to_account_id IS NOT NULL AND txn_type='转账')
+    SELECT account_id, ROUND(SUM(amount), 2) AS value FROM t, meta
+    WHERE txn_time = first_time AND txn_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1
+- id: M008
+  name: 远程控制登录次数
+  synonyms: [远程控制登录, 屏幕共享登录, 远程协助登录, 远控登录, 共享屏幕]
+  definition: 近30天检测到远程控制/屏幕共享环境下的成功登录次数。
+  grain: account
+  window: 30d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 设备风控-周设备(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT account_id, COUNT(*) AS value FROM login_events, meta
+    WHERE is_remote_control AND result='成功' AND event_time > meta.as_of - INTERVAL 60 DAY GROUP BY 1
+- id: M009
+  name: 异地登录次数
+  synonyms: [异地登录, 跨城登录, 境外登录]
+  definition: 近30天登录IP所在城市与客户常住城市不一致的登录次数。
+  grain: account
+  window: 30d
+  latency: realtime
+  domain: common
+  owner: 设备风控-周设备(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT l.account_id, COUNT(*) AS value FROM login_events l JOIN customers c USING (customer_id), meta
+    WHERE l.ip_city <> c.city AND l.event_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1
+- id: M010
+  name: 设备关联账户数
+  synonyms: [共用设备账户数, 一机多号, 设备聚集度]
+  definition: 与该账户近90天登录设备相同的不同账户数（含自身）的最大值；高频公共设备需降权（见 Ring 降权规则）。
+  grain: account
+  window: 90d
+  latency: offline
+  domain: common
+  owner: 设备风控-周设备(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    WITH d AS (SELECT DISTINCT account_id, device_id FROM login_events),
+    c AS (SELECT device_id, COUNT(DISTINCT account_id) AS n FROM d GROUP BY 1)
+    SELECT d.account_id, MAX(c.n) AS value FROM d JOIN c USING (device_id) GROUP BY 1
+- id: M011
+  name: IP关联账户数
+  synonyms: [共用IP账户数, 同IP账户数, IP聚集度]
+  definition: 与该账户近90天登录IP相同的不同账户数的最大值。
+  grain: account
+  window: 90d
+  latency: offline
+  domain: common
+  owner: 设备风控-周设备(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    WITH d AS (SELECT DISTINCT account_id, ip FROM login_events),
+    c AS (SELECT ip, COUNT(DISTINCT account_id) AS n FROM d GROUP BY 1)
+    SELECT d.account_id, MAX(c.n) AS value FROM d JOIN c USING (ip) GROUP BY 1
+- id: M012
+  name: 整数金额转账占比
+  synonyms: [整额转账占比, 整百整千转账]
+  definition: 近30天转出交易中金额为100整数倍的笔数占比。
+  grain: account
+  window: 30d
+  latency: offline
+  domain: telecom-fraud
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  certified: false
+  valid_from: 2026-08-01
+  valid_to: null
+  recorded_at: 2026-08-01T10:00:00+08:00
+  sql: |
+    SELECT from_account_id AS account_id, ROUND(AVG(CASE WHEN amount % 100 = 0 THEN 1 ELSE 0 END), 4) AS value
+    FROM txns, meta WHERE from_account_id IS NOT NULL AND txn_type='转账' AND txn_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1
+- id: M013
+  name: 小额试探交易次数
+  synonyms: [小额试探, 试探性交易, 测卡交易]
+  definition: 近7天单笔金额小于10元的转账入账次数（常见于测卡）。
+  grain: account
+  window: 7d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  certified: false
+  valid_from: 2026-08-01
+  valid_to: null
+  recorded_at: 2026-08-01T10:00:00+08:00
+  sql: |
+    SELECT to_account_id AS account_id, COUNT(*) AS value FROM txns, meta
+    WHERE to_account_id IS NOT NULL AND amount < 10 AND txn_time > meta.as_of - INTERVAL 7 DAY GROUP BY 1
+- id: M014
+  name: 资金停留时长中位数
+  synonyms: [资金停留时间, 过夜率, 资金沉淀时长]
+  definition: 近30天每笔入账到其后第一笔转出之间的分钟数的中位数；越短越像过渡户。
+  grain: account
+  window: 30d
+  latency: offline
+  domain: telecom-fraud
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-07-01
+  valid_to: null
+  recorded_at: 2026-07-01T10:00:00+08:00
+  sql: |
+    WITH i AS (SELECT to_account_id AS account_id, txn_time FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 30 DAY),
+    o AS (SELECT from_account_id AS account_id, txn_time FROM txns WHERE from_account_id IS NOT NULL AND txn_type='转账')
+    SELECT i.account_id, MEDIAN(date_diff('minute', i.txn_time, (SELECT MIN(o.txn_time) FROM o WHERE o.account_id=i.account_id AND o.txn_time >= i.txn_time))) AS value
+    FROM i GROUP BY 1 HAVING value IS NOT NULL
+- id: M015
+  name: 命中涉诈名单次数
+  synonyms: [命中名单, 名单命中, 涉诈名单命中, 黑名单命中]
+  definition: 近30天账户向名单内账户转账、或使用名单内设备/IP登录的次数。名单内容属受限数据。
+  grain: account
+  window: 30d
+  latency: realtime
+  domain: common
+  owner: 名单管理-吴名单(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    WITH h AS (
+      SELECT t.from_account_id AS account_id FROM txns t JOIN watchlists w ON w.entity_type='account' AND w.entity_value=t.to_account_id, meta WHERE t.txn_time > meta.as_of - INTERVAL 30 DAY
+      UNION ALL SELECT l.account_id FROM login_events l JOIN watchlists w ON w.entity_type='device' AND w.entity_value=l.device_id, meta WHERE l.event_time > meta.as_of - INTERVAL 30 DAY
+      UNION ALL SELECT l.account_id FROM login_events l JOIN watchlists w ON w.entity_type='ip' AND w.entity_value=l.ip, meta WHERE l.event_time > meta.as_of - INTERVAL 30 DAY)
+    SELECT account_id, COUNT(*) AS value FROM h WHERE account_id IS NOT NULL GROUP BY 1
+- id: M016
+  name: 递增转账序列长度
+  synonyms: [金额递增转账, 逐笔加码, 递增投入, 加码转账]
+  definition: 近60天账户向任一收款方连续转账中，金额严格递增的最长序列长度。
+  grain: account
+  window: 60d
+  latency: offline
+  domain: telecom-fraud
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-07-01
+  valid_to: null
+  recorded_at: 2026-07-01T10:00:00+08:00
+  sql: |
+    WITH t AS (SELECT from_account_id AS account_id, txn_time, amount,
+                LAG(amount) OVER (PARTITION BY from_account_id ORDER BY txn_time) AS prev
+               FROM txns, meta WHERE from_account_id IS NOT NULL AND txn_type='转账' AND to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 60 DAY),
+    g AS (SELECT *, SUM(CASE WHEN prev IS NULL OR amount <= prev THEN 1 ELSE 0 END) OVER (PARTITION BY account_id ORDER BY txn_time) AS grp FROM t)
+    SELECT account_id, MAX(n) AS value FROM (SELECT account_id, grp, COUNT(*) AS n FROM g GROUP BY 1,2) GROUP BY 1
+- id: M017
+  name: 规则误报率
+  synonyms: [误报率, 规则误杀率, 假阳性率, FP率]
+  definition: 近30天规则命中中，处置结论为"误报"的占已处置命中数（确认欺诈+误报）的比例。
+  grain: rule
+  window: 30d
+  latency: offline
+  domain: telecom-fraud
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE
+           / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 ELSE 0 END), 0), 4) AS value
+    FROM rule_hits, meta WHERE hit_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1
+- id: M018
+  name: 案件损失金额
+  synonyms: [涉案损失, 被骗金额, 损失金额]
+  definition: 按诈骗类型统计近90天报案的受害人损失金额合计（元）。
+  grain: typology
+  window: 90d
+  latency: offline
+  domain: telecom-fraud
+  owner: 案件管理-郑案件(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta
+    WHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERVAL 90 DAY GROUP BY 1
+- id: M019
+  name: 涉案账户数
+  synonyms: [涉案户数, 案件账户数, 涉诈账户数]
+  definition: 按诈骗类型统计近90天案件关联的不同账户数（含受害人与涉案账户）。
+  grain: typology
+  window: 90d
+  latency: offline
+  domain: telecom-fraud
+  owner: 案件管理-郑案件(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT typology_code, COUNT(DISTINCT account_id) AS value FROM cases, meta
+    WHERE report_date > CAST(meta.as_of AS DATE) - INTERVAL 90 DAY GROUP BY 1
+- id: M020
+  name: 登录后快速转账次数
+  synonyms: [登录即转账, 登录后10分钟转账, 快速转账]
+  definition: 近60天在一次远程控制或新设备登录后10分钟内发生的转账转出笔数。
+  grain: account
+  window: 60d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 设备风控-周设备(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT t.from_account_id AS account_id, COUNT(DISTINCT t.txn_id) AS value
+    FROM txns t JOIN login_events l ON l.account_id=t.from_account_id
+      AND t.txn_time BETWEEN l.event_time AND l.event_time + INTERVAL 10 MINUTE, meta
+    WHERE (l.is_remote_control OR l.is_new_device) AND t.txn_type='转账' AND t.txn_time > meta.as_of - INTERVAL 60 DAY GROUP BY 1
+- id: M021
+  name: 老年客户大额转出占比
+  synonyms: [老年人大额转账, 老人大额转出]
+  definition: 年龄≥60岁客户，近30天最大单笔转出金额占其近90天入账总额的比例；非老年客户为0。
+  grain: account
+  window: 30d
+  latency: offline
+  domain: telecom-fraud
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  certified: false
+  valid_from: 2026-09-01
+  valid_to: null
+  recorded_at: 2026-09-01T10:00:00+08:00
+  sql: |
+    WITH o AS (SELECT from_account_id AS account_id, MAX(amount) AS mx FROM txns, meta WHERE txn_type='转账' AND txn_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1),
+    i AS (SELECT to_account_id AS account_id, SUM(amount) AS s FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 90 DAY GROUP BY 1)
+    SELECT a.account_id, CASE WHEN c.age >= 60 AND i.s > 0 THEN ROUND(LEAST(o.mx / i.s, 1), 4) ELSE 0 END AS value
+    FROM accounts a JOIN customers c USING (customer_id) JOIN o USING (account_id) LEFT JOIN i USING (account_id)
+- id: M022
+  name: 敏感备注转账次数
+  synonyms: [备注敏感词, 敏感附言, 转账备注命中]
+  definition: 近60天转出交易备注命中诈骗敏感词（投资/充值/保证金/安全账户/刷单/任务/返利/注销/解除会员）的笔数。
+  grain: account
+  window: 60d
+  latency: realtime
+  domain: telecom-fraud
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  certified: true
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  sql: |
+    SELECT from_account_id AS account_id, COUNT(*) AS value FROM txns, meta
+    WHERE from_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 60 DAY
+      AND regexp_matches(remark, '投资|充值|保证金|安全账户|刷单|任务|返利|注销|解除会员') GROUP BY 1

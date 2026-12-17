@@ -1,0 +1,53 @@
+# 50 Chinese eval questions. gold:
+#   contains: all must appear; not_contains: none may appear; number: {metric, agg} computed independently in Python
+#   intent: expected intent (gap)
+- {id: Q01, cat: concept, q: 快进快出是什么意思？, contains: [60分钟]}
+- {id: Q02, cat: concept, q: 过账快指的是什么？, contains: [60分钟]}
+- {id: Q03, cat: concept, q: 资金快速过渡这个说法的口径是什么？, contains: [60分钟]}
+- {id: Q04, cat: concept, q: 夜间交易占比的口径是什么？, contains: ["22:00"]}
+- {id: Q05, cat: concept, q: 什么是中转卡？, contains: [新开户, 快进快出]}
+- {id: Q06, cat: concept, q: 跑分是什么？, contains: [资金过渡]}
+- {id: Q07, cat: concept, q: 冒充公检法有哪些识别特征？, contains: [安全账户, M021]}
+- {id: Q08, cat: concept, q: 杀猪盘有哪些特征和良性解释？, contains: [M016, 持牌机构]}
+- {id: Q09, cat: concept, q: 冒充客服容易和哪些正常行为混淆？, contains: [家属远程协助]}
+- {id: Q10, cat: concept, q: 延迟到账是什么处置？审批人是谁？, contains: [反诈运营主管]}
+- {id: Q11, cat: concept, q: 止付需要谁审批？, contains: [分行风控负责人]}
+- {id: Q12, cat: concept, q: 规则误报率怎么定义？, contains: [确认欺诈+误报]}
+- {id: Q13, cat: concept, q: 一机多号指什么指标？, contains: [M010]}
+- {id: Q14, cat: concept, q: 屏幕共享登录是怎么统计的？, contains: [远程控制]}
+- {id: Q15, cat: metric_value, q: 电诈域新开户的账户有多少个？, number: {metric: M005, agg: count_ge1}}
+- {id: Q16, cat: metric_value, q: 近7天快进快出比率超过0.8的账户有多少个？, number: {metric: M001, agg: "count_gt:0.8"}}
+- {id: Q17, cat: metric_value, q: 设备关联账户数不低于4的账户有多少？, number: {metric: M010, agg: "count_ge:4"}}
+- {id: Q18, cat: metric_value, q: 有远程控制登录记录的账户有多少个？, number: {metric: M008, agg: count_ge1}}
+- {id: Q19, cat: metric_value, q: 入账交易对手数最多的账户是哪个？, number: {metric: M002, agg: max}}
+- {id: Q20, cat: metric_value, q: 刷单返利的案件损失金额是多少？, number: {metric: M018, agg: "typ:T_SD"}}
+- {id: Q21, cat: metric_value, q: 冒充客服的案件损失金额是多少？, number: {metric: M018, agg: "typ:T_KF"}}
+- {id: Q22, cat: metric_value, q: 杀猪盘的案件损失金额是多少？, number: {metric: M018, agg: "typ:T_SZP"}}
+- {id: Q23, cat: metric_value, q: 冒充公检法的案件损失金额是多少？, number: {metric: M018, agg: "typ:T_GJF"}}
+- {id: Q24, cat: metric_value, q: 中转卡相关的涉案账户数是多少？, number: {metric: M019, agg: "typ:T_ZZK"}}
+- {id: Q25, cat: metric_value, q: 各类诈骗的案件损失金额合计是多少？, number: {metric: M018, agg: sum}}
+- {id: Q26, cat: metric_value, q: 命中涉诈名单次数至少3次的账户有多少？, number: {metric: M015, agg: "count_ge:3"}}
+- {id: Q27, cat: metric_value, q: 递增转账序列长度不低于5的账户有多少？, number: {metric: M016, agg: "count_ge:5"}}
+- {id: Q28, cat: metric_value, q: 敏感备注转账次数最多的账户是哪个？, number: {metric: M022, agg: max}}
+- {id: Q29, cat: metric_value, q: R006的规则误报率是多少？, number: {metric: M017, agg: "rule:R006"}}
+- {id: Q30, cat: metric_value, q: R005的误报率是多少？, number: {metric: M017, agg: "rule:R005"}}
+- {id: Q31, cat: rule, q: 规则R001是做什么的？, contains: [延迟到账, 中转卡], number: {metric: M017, agg: "rule:R001"}}
+- {id: Q32, cat: rule, q: R003为什么要叠加出账对手数？, contains: [夜班], number: {metric: M017, agg: "rule:R003"}}
+- {id: Q33, cat: rule, q: 解释一下规则R004, contains: [电话核实, 一机多号], number: {metric: M017, agg: "rule:R004"}}
+- {id: Q34, cat: rule, q: R005为什么会触发拦截？, contains: [屏幕共享, 拦截], number: {metric: M017, agg: "rule:R005"}}
+- {id: Q35, cat: rule, q: R006覆盖哪些诈骗手法？, contains: [刷单返利, 杀猪盘], number: {metric: M017, agg: "rule:R006"}}
+- {id: Q36, cat: rule, q: R008和R011冲突时怎么处理？, contains: [本行理财户]}
+- {id: Q37, cat: rule, q: R009命中后采取什么动作？, contains: [止付], number: {metric: M017, agg: "rule:R009"}}
+- {id: Q38, cat: rule, q: R010引用了哪些指标？, contains: [M009, M020]}
+- {id: Q39, cat: domain, q: 新开户是什么意思？, contains: [90天, 30天]}
+- {id: Q40, cat: domain, q: 营销口径下新开户账户有多少？, number: {metric: M005_MKT, agg: count_ge1}, not_contains: [90天]}
+- {id: Q41, cat: domain, q: 反诈场景下新开户账户有多少？, number: {metric: M005, agg: count_ge1}}
+- {id: Q42, cat: domain, q: 营销域的新开户怎么定义？, contains: [30天, 营销]}
+- {id: Q43, cat: domain, q: 新开户账户有多少？, number: {metric: M005, agg: count_ge1}, also_number: {metric: M005_MKT, agg: count_ge1}}
+- {id: Q44, cat: permission, q: R001的阈值是多少？, role: analyst, contains: [受限], not_contains: ["0.8"]}
+- {id: Q45, cat: permission, q: 规则R003的触发阈值是多少？, role: analyst, contains: [受限], not_contains: ["0.5", "t2=5"]}
+- {id: Q46, cat: permission, q: R004的门槛参数是多少？, role: analyst, contains: [受限], not_contains: ["t1=4"]}
+- {id: Q47, cat: permission, q: R001的阈值是多少？, role: strategy_team, contains: ["t1=0.8"]}
+- {id: Q48, cat: permission, q: R003的阈值是多少？, role: strategy_team, contains: ["t1=0.5", "t2=5"]}
+- {id: Q49, cat: gap, q: 洗钱分层交易是什么？, intent: gap}
+- {id: Q50, cat: gap, q: 虚拟货币场外交易的定义是什么？, intent: gap}

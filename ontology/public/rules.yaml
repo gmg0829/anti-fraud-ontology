@@ -1,0 +1,177 @@
+# 规则 (Rule). Thresholds are placeholders ({t1},{t2}); values live ONLY in ontology/restricted/thresholds.yaml.
+# Current false-positive rate = metric M017 computed live on rule_hits (see `fp_rate_metric`).
+# scenario + action are used by ci/validate.py rule-conflict check.
+kind: Rule
+domain: telecom-fraud
+items:
+- id: R001
+  name: 中转卡快进快出
+  scenario: 转账入账
+  metric_refs: [M001, M005]
+  logic: "M001(快进快出比率) >= {t1} AND M005(新开户,电诈域90天) = 1"
+  typologies: [T_ZZK]
+  action: A_DELAY
+  rationale: 新开户叠加资金快速过渡是中转卡最稳定的组合特征；单独快进快出会误伤个体工商户。
+  fp_rate_metric: M017
+  owner: 策略团队-张策略(虚构)
+  version: 1.2.0
+  valid_from: 2026-09-01
+  valid_to: null
+  recorded_at: 2026-08-28T18:00:00+08:00
+  change_history:
+  - {version: 1.0.0, date: 2026-06-01, change: 上线，仅快进快出单条件}
+  - {version: 1.1.0, date: 2026-07-15, change: 叠加新开户条件，降低个体户误报}
+  - {version: 1.2.0, date: 2026-09-01, change: 快进快出窗口由24小时调整为60分钟口径(M001 v1.2)}
+- id: R002
+  name: 多对手入账聚集
+  scenario: 转账入账
+  metric_refs: [M002, M005]
+  logic: "M002(入账交易对手数) >= {t1} AND M005 = 1"
+  typologies: [T_ZZK]
+  action: A_VERIFY
+  rationale: 跑分卡会在短期内接收大量不同受害人转入。
+  fp_rate_metric: M017
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  change_history: [{version: 1.0.0, date: 2026-06-01, change: 上线}]
+- id: R003
+  name: 夜间高频交易
+  scenario: 转账转出
+  metric_refs: [M004, M003]
+  logic: "M004(夜间交易占比) >= {t1} AND M003(出账交易对手数) >= {t2}"
+  typologies: [T_ZZK, T_SZP]
+  action: A_VERIFY
+  rationale: 跑分与杀猪盘资金操作多集中在深夜；叠加出账对手数降低夜班人群误报。
+  fp_rate_metric: M017
+  owner: 策略团队-李分析(虚构)
+  version: 2.0.0
+  valid_from: 2026-10-01
+  valid_to: null
+  recorded_at: 2026-09-28T15:00:00+08:00
+  change_history:
+  - {version: 1.0.0, date: 2026-06-01, change: 上线}
+  - {version: 2.0.0, date: 2026-10-01, change: 随 M004 v2.0 夜间口径扩展为22:00-06:00}
+- id: R004
+  name: 共用设备团伙
+  scenario: 登录
+  metric_refs: [M010]
+  logic: "M010(设备关联账户数) >= {t1}，高频公共设备降权后计数"
+  typologies: [T_ZZK]
+  action: A_CALL
+  rationale: 一机多号是卡农批量操作的典型痕迹。
+  fp_rate_metric: M017
+  owner: 设备风控-周设备(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  change_history: [{version: 1.0.0, date: 2026-06-01, change: 上线}]
+- id: R005
+  name: 远程控制后转账
+  scenario: 转账转出
+  metric_refs: [M008, M020]
+  logic: "M008(远程控制登录次数) >= 1 AND M020(登录后快速转账次数) >= {t1}"
+  typologies: [T_KF]
+  action: A_BLOCK
+  rationale: 冒充客服必经"屏幕共享+立即转账"，该组合在正常客户中极少见。
+  fp_rate_metric: M017
+  owner: 设备风控-周设备(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  change_history: [{version: 1.0.0, date: 2026-06-01, change: 上线}]
+- id: R006
+  name: 递增转账序列
+  scenario: 转账转出
+  metric_refs: [M016]
+  logic: "M016(递增转账序列长度) >= {t1}"
+  typologies: [T_SD, T_SZP]
+  action: A_CALL
+  rationale: 刷单与杀猪盘都表现为受害人逐笔加码。
+  fp_rate_metric: M017
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  valid_from: 2026-07-01
+  valid_to: null
+  recorded_at: 2026-07-01T10:00:00+08:00
+  change_history: [{version: 1.0.0, date: 2026-07-01, change: 上线}]
+- id: R007
+  name: 敏感备注转账
+  scenario: 转账转出
+  metric_refs: [M022]
+  logic: "M022(敏感备注转账次数) >= {t1}"
+  typologies: [T_SD, T_SZP, T_GJF, T_KF]
+  action: A_VERIFY
+  rationale: 受害人常按骗子指示填写备注；单独使用误报偏高，故仅加强验证。
+  fp_rate_metric: M017
+  owner: 策略团队-李分析(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  change_history: [{version: 1.0.0, date: 2026-06-01, change: 上线}]
+- id: R008
+  name: 老年客户大额转出
+  scenario: 转账转出
+  metric_refs: [M021, M006]
+  logic: "M021(老年客户大额转出占比) >= {t1} AND M006(单笔大额转出次数) >= 1"
+  typologies: [T_GJF]
+  action: A_CALL
+  rationale: 冒充公检法受害人以老年人为主，特征为"清空式"大额转出。
+  fp_rate_metric: M017
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  valid_from: 2026-09-01
+  valid_to: null
+  recorded_at: 2026-09-01T10:00:00+08:00
+  change_history: [{version: 1.0.0, date: 2026-09-01, change: 上线}]
+- id: R009
+  name: 命中涉诈名单
+  scenario: 转账转出
+  metric_refs: [M015]
+  logic: "M015(命中涉诈名单次数) >= {t1}"
+  typologies: [T_ZZK, T_KF, T_SD, T_SZP, T_GJF]
+  action: A_FREEZE
+  rationale: 公安推送涉诈账户与内部黑名单为强证据。
+  fp_rate_metric: M017
+  owner: 名单管理-吴名单(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  change_history: [{version: 1.0.0, date: 2026-06-01, change: 上线}]
+- id: R010
+  name: 新设备异地登录后转账
+  scenario: 转账转出
+  metric_refs: [M009, M020]
+  logic: "M009(异地登录次数) >= {t1} AND M020 >= 1"
+  typologies: [T_GJF, T_ZZK]
+  action: A_DELAY
+  rationale: 骗子远程或异地接管/指挥操作时常出现新设备异地登录。
+  fp_rate_metric: M017
+  owner: 设备风控-周设备(虚构)
+  version: 1.0.0
+  valid_from: 2026-06-01
+  valid_to: null
+  recorded_at: 2026-06-01T10:00:00+08:00
+  change_history: [{version: 1.0.0, date: 2026-06-01, change: 上线}]
+- id: R011
+  name: 老年客户购买本行理财放行
+  scenario: 转账转出
+  metric_refs: [M006]
+  logic: "收款方为本行理财户 AND M006 >= 1 → 放行"
+  typologies: []
+  action: A_ALLOW
+  rationale: 降低 R008 对老年客户正常理财申购的打扰（良性相似样本）。
+  fp_rate_metric: M017
+  owner: 策略团队-张策略(虚构)
+  version: 1.0.0
+  valid_from: 2026-10-15
+  valid_to: null
+  recorded_at: 2026-10-15T10:00:00+08:00
+  conflict_resolution: {with: R008, resolution: "R011 仅在收款方为本行理财户时生效，优先级高于 R008；其余情形 R008 生效"}
+  change_history: [{version: 1.0.0, date: 2026-10-15, change: 上线}]

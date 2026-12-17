@@ -1,0 +1,10 @@
+Q[analyst]: 电诈域新开户的账户有多少个？
+估算结果：19
+SQL：SELECT COUNT(*) FROM accounts, meta WHERE date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 30
+
+Q[analyst]: 规则R005为什么会触发？
+缺少业务口径定义，无法给出准确答案。
+
+Q[analyst]: 过账快是什么意思？
+缺少业务口径定义，无法给出准确答案。
+

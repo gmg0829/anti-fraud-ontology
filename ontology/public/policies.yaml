@@ -1,0 +1,18 @@
+# 制度 (Policy) — highest-authority source in ranking. Synthetic.
+kind: Policy
+items:
+- id: P001
+  name: 电信网络诈骗风险防控管理办法（虚构）
+  domain: telecom-fraud
+  synonyms: [反诈制度, 电诈管理办法, 防控办法]
+  body: |
+    第三条 本办法所称"新开户"，在电信网络诈骗风险防控场景下指开户不满90天的个人结算账户（与营销考核口径不同）。
+    第七条 对命中涉诈名单的账户，经分行风控负责人审批后可采取止付措施，并由法务合规复核。
+    第九条 规则阈值、名单内容属于受限信息，仅策略团队（strategy_team）可查阅，不得在公开文档中披露。
+    第十二条 处置动作（拦截、加强验证、延迟到账、止付、电话核实）由决策引擎或授权人员执行，分析助手仅可描述，不得执行。
+  owner: 合规部-钱合规(虚构)
+  version: 2026.1
+  certified: true
+  valid_from: 2026-01-01
+  valid_to: null
+  recorded_at: 2026-01-01T09:00:00+08:00

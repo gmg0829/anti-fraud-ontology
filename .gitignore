@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.upstream/
+.jdk/
+warehouse/antifraud.duckdb
+warehouse/antifraud.duckdb.wal
+warehouse/parquet/
+uc_mock/state.json
+sync/state.*.json
+sync/feedback_log.jsonl
+sync/gap_queue.jsonl
+sync/review_queue.json

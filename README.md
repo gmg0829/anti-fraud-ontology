@@ -1,0 +1,118 @@
+# 反欺诈企业本体 MVP（电信网络诈骗域优先）
+
+基于开源 Unity Catalog（UC OSS）`ontology` 分支的 Unity Ontology 原型，构建"本体即代码"的反欺诈知识层，并用一个策略分析助手演示：**问题 → 本体检索（MCP）→ 口径/规则 → SQL 计算 → 带引用的回答**。
+
+> 全部数据为合成数据（虚构姓名、账号、负责人），不含任何真实个人信息。未推送到任何远程仓库。
+
+## 设计原则（融合 Palantir Foundry / OpenSPG / FIBO / Quantexa）
+
+- **Git 中的 YAML 是唯一事实源**；UC（以及未来的 OpenSPG）只是编译目标，通过适配器写入。
+- **Palantir 风格**：Object Types（主键 + 承载表）、Link Types（基数）、Properties、Action Types（参数/前置条件/角色/副作用/审计字段，**仅描述，永不执行**），外加反欺诈专属概念 Metric / Typology / Rule。
+- **FIBO 对齐**：核心对象可选 `fibo_ref`（客户→Party，账户→Account，交易→Transaction）。
+- **Quantexa 风格实体解析**：公共域含 `解析实体(ResolvedPerson)`（匹配证据 + 置信度 + 归并策略）与 `团伙(Ring)`，高频共享媒介（公共WiFi/热门设备/营业厅终端）降权。
+- **双时态**：口径与规则带 `valid_from / valid_to`（业务生效期）+ `recorded_at`（录入时间）。
+- **适配器隔离**：`sync/ontology_client.py` 是唯一接触后端的模块；预留 `OpenSPGBackend` 桩与映射说明。
+
+## 架构
+
+```
+ontology/public/*.yaml ──┐                 ┌─> UC OSS (real, :8080)  REST + MCP
+ontology/restricted/*.yaml┤  sync/push.py   │
+                          ├─> render ──> adapter(ontology_client.py) ──┤
+connectors/ (规则配置/案件) ─> review queue ┘                 └─> uc_mock (FastAPI, :8090) 同形接口
+                                                            └─> (future) OpenSPG
+warehouse/ (DuckDB 合成数仓) <── agent/ (策略分析助手) ── ontology_search / get_asset_info / submit_feedback (MCP)
+ci/validate.py + tests/  ;  eval/ (50题对比)  ;  ranking.py (权威度)
+```
+
+| 目录 | 内容 |
+|---|---|
+| `ontology/public/` | `domains.yaml`（公共域/电信网络诈骗域/营销域stub）、`object_types.yaml`（13个对象类型、11个关系）、`metrics.yaml`（23个口径，含"新开户"90天 vs 营销域30天的域内重定义）、`typologies.yaml`（5种手法）、`rules.yaml`（11条规则，阈值仅占位符）、`actions.yaml`（6个处置动作）、`policies.yaml`（1份虚构制度） |
+| `ontology/restricted/thresholds.yaml` | 规则阈值与手法参考阈值，**仅 `strategy_team` 可见** |
+| `ontology/generated/` | `ontology.ttl`（由 YAML 生成的 OWL/SKOS Turtle）、`export_uc-real.ttl`（真实 UC 服务端导出）、`export_uc-mock.ttl` |
+| `warehouse/` | `generate.py`（seed 固定，~2000 客户、90 天、5 类手法 + 良性相似样本）、`build_rule_hits.py`（按规则回放生成命中与处置）、`sources/`（合成决策引擎规则配置 JSON、结案记录） |
+| `ci/validate.py` | 8 类检查（见下） |
+| `sync/` | `ontology_client.py`（适配器 + 中文同义词表 + 角色过滤 + 权威度重排）、`render.py`、`push.py` |
+| `connectors/` | `rule_config.py`、`case_closure.py`（上游 `Connector`/`SnippetItem` 风格），`review.py`（审核队列 CLI：extract/list/approve/reject/sync/promote） |
+| `ranking.py` | 权威度 = 来源权重(制度1.0>已发布Page0.8>规则配置0.6>草稿0.5>案件0.4>SQL日志0.2) × 认证(1.5) × 引用(1+ln(1+n)) × 新鲜度(半衰期180天) |
+| `agent/` | 策略分析助手 CLI（离线 mock-LLM 路由；数值全部由 SQL 算出） |
+| `eval/` | 50 道中文题 + 金标准，对比有本体 vs 无本体基线，输出健康度指标 |
+| `uc_mock/` | FastAPI 版 UC 子集（同路径同 JSON 形状 + MCP 5 个工具） |
+
+## 运行
+
+```bash
+make setup                      # pip 依赖 + 克隆上游 ontology 分支并安装 ai/knowledge（上游 Python 客户端/连接器框架）
+make data validate              # 生成合成数仓 + CI 校验 + pytest
+make sync demo eval             # 默认 UC_BACKEND=mock（自动启动 uc_mock :8090）
+
+# 使用真实 UC OSS：
+make uc-up                      # 需要 JDK17（脚本会自动下载 Temurin），sbt 构建 server 后启动 :8080
+UC_BACKEND=real make sync demo eval
+```
+
+注意：若环境有 HTTP 代理，适配器会自动把 `localhost` 加入 `NO_PROXY`（本次排查中发现代理会把 localhost 请求拦成 403）。
+
+## 本次实际验证的后端
+
+**真实 UC OSS 后端已跑通**（并且 mock 也跑通）：
+
+- 上游：`github.com/unitycatalog/unitycatalog` 分支 `ontology`，commit `b71d00c6`（2026-12-16），服务端版本 `0.9.0-SNAPSHOT`。
+- 环境：aarch64 沙箱，无 apt JDK，改用 Temurin 17.0.21 tarball；`build/sbt server/package` 约 86 秒成功；`bin/start-uc-server` 启动于 8080（未开启鉴权）。
+- 在真实服务端上验证了：创建 catalog/schema/外部 Parquet 表、标签驱动的 Domain、CLASS/PROPERTY/RELATIONSHIP 类型化页面（含 DATA_MAPPING 与列映射）、DEFAULT 页面（发布/草稿）、Snippet 源 + 同步（上游 `sync` 框架）、MCP `ontology_search`/`ontology_get_asset_info`/`ontology_list_domains`/`ontology_create_page`/`ontology_submit_feedback`、`/knowledge/export` Turtle 导出。
+- mock 的作用：在没有 Java 的环境下保持同一套代码可运行；它实现了上游接口的子集（无鉴权、无幂等 request_id、无 fail-safe 比例检查、无分页）。
+
+## CI 检查（`make validate`）
+
+1. 每个口径 SQL 在 DuckDB 上可执行，且返回 (key, value)
+2. 对象类型承载表、主键、属性列、关系键存在
+3. 关系端点为已定义对象类型，键列类型与端点主键类型一致
+4. 每个概念有 owner 与 version；口径/规则有双时态字段；域存在
+5. 引用可解析：规则→指标/手法/动作、手法→指标/阈值引用、规则占位符↔受限阈值
+6. 无阈值泄露：公开 YAML 与生成的 Turtle 中不得出现受限阈值表达式；规则逻辑中数值比较须用 `{tN}` 占位（仅允许 `>=1`/`=1`/`>0` 存在性判断）
+7. 规则冲突：同场景、指标重叠、动作极性相反（放行 vs 拦截/核实）须声明 `conflict_resolution`（示例：R011 放行 vs R008 电话核实）
+8. 漂移：决策引擎配置中的阈值与受限本体文件一致
+
+pytest 用注入错误的方式验证 [4][5][6][7] 能被检出（7 个用例）。
+
+## 评测结果（`make eval`，mock-LLM 路由）
+
+| 后端 | 有本体 | 无本体基线 | 阈值泄露 |
+|---|---|---|---|
+| 真实 UC OSS | 50/50 (100%) | 2/50 (4%) | 0 |
+| uc_mock | 50/50 (100%) | 2/50 (4%) | 0 |
+
+分类：概念 14、指标取数 16、规则解释 8、跨域歧义 5、权限 5、缺口 2。健康度（真实后端）：电诈域检索命中 80、被引用 29（引用率 0.36）；缺口队列收录 2 个无定义问题。详见 `eval/report_real.md`。
+
+**请谨慎解读这个 100%**：题目、金标准与助手的路由规则出自同一作者，且是在开发过程中写的，结果偏乐观；基线是规则化的"稻草人"（只看表结构、用通用默认值如"新开户=30天"），不代表真实 LLM 无本体时的水平。有价值的是**可复现的对比框架**和**零泄露**，不是绝对分数。未配置 LLM key，LLM 模式未被评测。
+
+## 演示（真实 UC 后端，节选，完整见 `eval/demo_transcript_real.txt`）
+
+```
+Q[analyst]: 电诈域新开户的账户有多少个？
+按 M005 新开户（domains/telecom-fraud）口径，满足条件（值≥1）的账户数：62
+引用：[page:pages/f2764609-… M005 新开户 (domains/telecom-fraud)]
+Q[analyst]: 营销口径下新开户账户有多少？        -> 19（M005_MKT，30天口径）
+Q[analyst]: 规则R005为什么会触发？              -> 逻辑/指标/手法/动作/理由 + 误报率 0.3913（M017 SQL 计算）
+Q[analyst]: R001的阈值是多少？                  -> 受限信息，仅 strategy_team 可查看
+Q[strategy_team]: R001的阈值是多少？            -> t1=0.8（来自受限 snippet）
+无本体基线：同一"电诈域新开户"问题回答 19（误用30天）；规则与"过账快"无法回答。
+```
+
+## 已知局限
+
+- **权限是"双保险"而非服务端强制**：UC 的 snippet 可见性依赖表权限（阈值 snippet 已链接到 `antifraud.restricted.rule_thresholds`），但本次 UC 未开启鉴权，因此实际起作用的是适配器的客户端角色过滤。生产需开启 UC 鉴权并对受限表授权给 strategy_team。另外：UC 中**已发布 Page 对能看到域的所有人可见**，所以受限内容只能走"链接受限表的 snippet"，不能放进 Page。
+- 真实 UC 中 snippet 的 `domains` 返回为空（尽管所链接表已打域标签），未深究原因；mock 会按标签推导域。
+- 助手是关键词/模板路由（mock-LLM），对未见过的问法泛化有限；LLM 模式只预留了接口。
+- `IP`、`手机号` 对象类型以 `login_events` / `customers` 列承载，未建独立维表；`解析实体`/`团伙` 为派生对象，只有定义没有物化计算。
+- mock 不实现鉴权、分页、幂等、fail-safe；`/knowledge/export` 只输出极简 Turtle。
+- 合成数据中部分规则误报率为 0（如 R003/R004），不够真实。
+- OpenSPG 适配器仅为桩（未安装 OpenSPG）。
+
+## 下一步
+
+1. 开启 UC 鉴权，建 analyst / strategy_team 两个主体并授权受限表，验证服务端强制的 snippet 过滤。
+2. 接入真实 LLM（OpenAI 兼容）做问题理解与回答措辞，数值仍由 SQL 注入；用独立作者编写的盲测题集重测。
+3. 实现 ResolvedPerson / Ring 的物化计算（实体解析 + 社区发现 + 高频媒介降权），并作为新口径接入。
+4. 实现 OpenSPG 适配器（Object Type→EntityType，Rule→KGDSL 规则，Snippet→KAG chunk）。
+5. 规则冲突检查扩展到条件区间重叠的形式化判断；口径变更自动影响分析（哪些规则/看板受影响）。

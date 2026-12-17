@@ -1,0 +1,39 @@
+# RESTRICTED — visible only to role `strategy_team`. Never copy values into ontology/public/.
+# In UC: synced as snippets linked to table antifraud.restricted.rule_thresholds (snippet visibility follows table grants).
+kind: RestrictedThresholds
+visible_to: [strategy_team]
+owner: 策略团队-张策略(虚构)
+version: 1.0.0
+recorded_at: 2026-11-20T10:00:00+08:00
+rule_thresholds:
+  R001: {t1: 0.8}
+  R002: {t1: 8}
+  R003: {t1: 0.5, t2: 5}
+  R004: {t1: 4}
+  R005: {t1: 1}
+  R006: {t1: 3}
+  R007: {t1: 1}
+  R008: {t1: 0.6}
+  R009: {t1: 1}
+  R010: {t1: 1}
+typology_thresholds:
+  TH_KF_1: "M008 >= 1"
+  TH_KF_2: "M020 >= 1"
+  TH_KF_3: "M007 >= 20000"
+  TH_KF_4: "M022 >= 1"
+  TH_SD_1: "M002 >= 2"
+  TH_SD_2: "M016 >= 3"
+  TH_SD_3: "M003 >= 3"
+  TH_SD_4: "M022 >= 2"
+  TH_SZP_1: "M016 >= 4"
+  TH_SZP_2: "M004 >= 0.5"
+  TH_SZP_3: "M022 >= 3"
+  TH_GJF_1: "M021 >= 0.6"
+  TH_GJF_2: "M006 >= 1"
+  TH_GJF_3: "M009 >= 1"
+  TH_GJF_4: "M022 >= 1"
+  TH_ZZK_1: "M001 >= 0.8"
+  TH_ZZK_2: "M002 >= 8"
+  TH_ZZK_3: "M005 = 1"
+  TH_ZZK_4: "M010 >= 4"
+  TH_ZZK_5: "M014 <= 30"

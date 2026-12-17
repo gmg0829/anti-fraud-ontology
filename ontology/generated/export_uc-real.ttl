@@ -1,0 +1,1562 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix uc: <https://unitycatalog.io/ns/knowledge#> .
+
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> a skos:ConceptScheme, uc:Domain ;
+  skos:prefLabel "af_common" ;
+  uc:tagKey "af_common" ;
+  dcterms:description "客户、账户、卡、设备、IP、手机号、商户、交易、登录事件、案件、名单等跨场景共享的对象类型与关系；含解析实体与团伙。" ;
+  uc:subtitle "反欺诈公共对象、关系与实体解析" ;
+  uc:draft false ;
+  dcterms:created "2026-12-17T09:23:39.275Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:23:39.275Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/marketing> a skos:ConceptScheme, uc:Domain ;
+  skos:prefLabel "af_marketing" ;
+  uc:tagKey "af_marketing" ;
+  dcterms:description "仅包含\"新开户\"等少量口径，用于演示跨域歧义消解。" ;
+  uc:subtitle "占位域（stub），用于演示同名概念的域内重定义" ;
+  uc:draft false ;
+  dcterms:created "2026-12-17T09:23:39.299Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:23:39.299Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> a skos:ConceptScheme, uc:Domain ;
+  skos:prefLabel "af_telecom_fraud" ;
+  uc:tagKey "af_telecom_fraud" ;
+  dcterms:description "冒充客服、刷单返利、杀猪盘、冒充公检法、中转卡/跑分等手法及配套指标、规则、处置动作。" ;
+  uc:subtitle "电诈场景的指标口径、手法、规则与处置动作" ;
+  uc:draft false ;
+  dcterms:created "2026-12-17T09:23:39.290Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:23:39.290Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/022fd12d-45f4-4bb6-b36c-d469665ce05e> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "商户号" ;
+  skos:definition "商户.商户号" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/3407ef1f-685b-49cb-b8c1-a0249374f080> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d08d5db3-532e-4023-80bf-e0fb5372d9f3> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d08d5db3-532e-4023-80bf-e0fb5372d9f3/columns/merchant_id> ;
+  rdfs:label "商户号" ;
+  rdfs:comment "商户.商户号" ;
+  dcterms:created "2026-12-17T09:23:40.939Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.549Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0249b224-a9f9-4f61-ae49-6f19387218c9> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "交易类型" ;
+  skos:definition "交易.交易类型" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cbcb7981-6e4e-4733-9930-d8387f2844c7> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72/columns/txn_type> ;
+  rdfs:label "交易类型" ;
+  rdfs:comment "交易.交易类型" ;
+  dcterms:created "2026-12-17T09:23:41.175Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.695Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/03061154-c5f3-462e-abe6-df8b59777dc4> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R006 递增转账序列" ;
+  skos:altLabel "递增转账序列" ;
+  skos:definition "规则 R006：递增转账序列" ;
+  skos:scopeNote "- 场景：转账转出\n- 逻辑：`M016(递增转账序列长度) >= {t1}`（阈值为受限信息）\n- 引用指标：M016 递增转账序列长度\n- 覆盖手法：T_SD 刷单返利、T_SZP 杀猪盘/投资理财\n- 处置动作：A_CALL 电话核实\n- 设计理由：刷单与杀猪盘都表现为受害人逐笔加码。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-07-01): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-07-01 |\n| valid_to | None |\n| recorded_at | 2026-07-01 10:00:00+08:00 |\n\n<!-- concept_id: R006 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.937Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.068Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/03d5ada0-5ea6-494f-804a-23bfe16fda87> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "交易备注" ;
+  skos:definition "交易.交易备注" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cbcb7981-6e4e-4733-9930-d8387f2844c7> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72/columns/remark> ;
+  rdfs:label "交易备注" ;
+  rdfs:comment "交易.交易备注" ;
+  dcterms:created "2026-12-17T09:23:41.197Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.721Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0467e79c-3e9f-43a5-aa36-615badf44fa3> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "名单 (Watchlist)" ;
+  skos:altLabel "Watchlist" ;
+  skos:definition "黑/灰名单与涉诈账户名单。名单内容(entity_value)为受限数据，仅 strategy_team 可读。" ;
+  skos:scopeNote "黑/灰名单与涉诈账户名单。名单内容(entity_value)为受限数据，仅 strategy_team 可读。\n\n```yaml\nprimary_key: list_id\nbacking_table: watchlists\nsensitivity: restricted\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Watchlist kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "名单 (Watchlist)" ;
+  rdfs:comment "黑/灰名单与涉诈账户名单。名单内容(entity_value)为受限数据，仅 strategy_team 可读。" ;
+  dcterms:created "2026-12-17T09:23:41.53Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.959Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0467e79c-3e9f-43a5-aa36-615badf44fa3> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0467e79c-3e9f-43a5-aa36-615badf44fa3> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/09c34a6d-b7d9-4d11-aead-8cbee94cd57d> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M001 快进快出比率" ;
+  skos:altLabel "即进即出" ;
+  skos:altLabel "快进快出" ;
+  skos:altLabel "资金快速过渡" ;
+  skos:altLabel "资金过渡比率" ;
+  skos:altLabel "过账快" ;
+  skos:definition "近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。" ;
+  skos:scopeNote "**口径定义**：近7天内，账户入账后60分钟内被转出的金额占同期入账总金额的比例。衡量账户是否被用作资金\"过渡\"通道。\n\n- 粒度：account\n- 窗口：7d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nWITH p AS (SELECT as_of FROM meta),\ninflow AS (SELECT to_account_id AS account_id, txn_time, amount FROM txns, p\n           WHERE to_account_id IS NOT NULL AND txn_time > p.as_of - INTERVAL 7 DAY),\noutflow AS (SELECT from_account_id AS account_id, txn_time FROM txns, p\n           WHERE from_account_id IS NOT NULL AND txn_type='转账' AND txn_time > p.as_of - INTERVAL 7 DAY)\nSELECT i.account_id,\n       ROUND(SUM(CASE WHEN EXISTS (SELECT 1 FROM outflow o WHERE o.account_id=i.account_id\n             AND o.txn_time BETWEEN i.txn_time AND i.txn_time + INTERVAL 60 MINUTE) THEN i.amount ELSE 0 END)\n             / SUM(i.amount), 4) AS value\nFROM inflow i GROUP BY i.account_id\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.2.0 |\n| valid_from | 2026-09-01 |\n| valid_to | None |\n| recorded_at | 2026-09-01 10:00:00+08:00 |\n\n<!-- concept_id: M001 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.114Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.267Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/09c34a6d-b7d9-4d11-aead-8cbee94cd57d> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/09c34a6d-b7d9-4d11-aead-8cbee94cd57d> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0e5eeca5-a9e7-4f86-b0ef-3b23fd34d200> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "开户日期" ;
+  skos:definition "账户.开户日期" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range xsd:date ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039/columns/open_date> ;
+  rdfs:label "开户日期" ;
+  rdfs:comment "账户.开户日期" ;
+  dcterms:created "2026-12-17T09:23:40.017Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.207Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0f942cad-b4c8-406b-8d09-44de0a4ab8b9> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "设备 (Device)" ;
+  skos:altLabel "Device" ;
+  skos:definition "登录或交易使用的终端设备指纹。" ;
+  skos:scopeNote "登录或交易使用的终端设备指纹。\n\n```yaml\nprimary_key: device_id\nbacking_table: devices\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Device kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "设备 (Device)" ;
+  rdfs:comment "登录或交易使用的终端设备指纹。" ;
+  dcterms:created "2026-12-17T09:23:40.413Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.327Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0f942cad-b4c8-406b-8d09-44de0a4ab8b9> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0f942cad-b4c8-406b-8d09-44de0a4ab8b9> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/10b0c7f4-2c1f-41b4-8dc1-759a69242f3b> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "常住城市" ;
+  skos:definition "客户.常住城市" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6/columns/city> ;
+  rdfs:label "常住城市" ;
+  rdfs:comment "客户.常住城市" ;
+  dcterms:created "2026-12-17T09:23:39.7Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.102Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f0e778a-7c5e-4fab-9468-6dc9e31872ee> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M021 老年客户大额转出占比" ;
+  skos:altLabel "老人大额转出" ;
+  skos:altLabel "老年人大额转账" ;
+  skos:definition "年龄≥60岁客户，近30天最大单笔转出金额占其近90天入账总额的比例；非老年客户为0。" ;
+  skos:scopeNote "**口径定义**：年龄≥60岁客户，近30天最大单笔转出金额占其近90天入账总额的比例；非老年客户为0。\n\n- 粒度：account\n- 窗口：30d\n- 时效：offline\n- 认证：未认证\n\n```sql\nWITH o AS (SELECT from_account_id AS account_id, MAX(amount) AS mx FROM txns, meta WHERE txn_type='转账' AND txn_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1),\ni AS (SELECT to_account_id AS account_id, SUM(amount) AS s FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 90 DAY GROUP BY 1)\nSELECT a.account_id, CASE WHEN c.age >= 60 AND i.s > 0 THEN ROUND(LEAST(o.mx / i.s, 1), 4) ELSE 0 END AS value\nFROM accounts a JOIN customers c USING (customer_id) JOIN o USING (account_id) LEFT JOIN i USING (account_id)\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-09-01 |\n| valid_to | None |\n| recorded_at | 2026-09-01 10:00:00+08:00 |\n\n<!-- concept_id: M021 kind: Metric -->" ;
+  uc:state uc:DraftState ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.412Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.818Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f0e778a-7c5e-4fab-9468-6dc9e31872ee> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f0e778a-7c5e-4fab-9468-6dc9e31872ee> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f0e778a-7c5e-4fab-9468-6dc9e31872ee> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f0e778a-7c5e-4fab-9468-6dc9e31872ee> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f0e778a-7c5e-4fab-9468-6dc9e31872ee> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f0e778a-7c5e-4fab-9468-6dc9e31872ee> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "客户 (Customer)" ;
+  skos:altLabel "Customer" ;
+  skos:definition "在本行开立账户的自然人客户（合成数据）。" ;
+  skos:scopeNote "在本行开立账户的自然人客户（合成数据）。\n\n```yaml\nprimary_key: customer_id\nbacking_table: customers\nfibo_ref: https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/Party\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Customer kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "客户 (Customer)" ;
+  rdfs:comment "在本行开立账户的自然人客户（合成数据）。" ;
+  dcterms:created "2026-12-17T09:23:39.328Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.006Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/20d33f0c-f2d4-4908-bcdd-90e5806e4955> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R004 共用设备团伙" ;
+  skos:altLabel "共用设备团伙" ;
+  skos:definition "规则 R004：共用设备团伙" ;
+  skos:scopeNote "- 场景：登录\n- 逻辑：`M010(设备关联账户数) >= {t1}，高频公共设备降权后计数`（阈值为受限信息）\n- 引用指标：M010 设备关联账户数\n- 覆盖手法：T_ZZK 中转卡/跑分\n- 处置动作：A_CALL 电话核实\n- 设计理由：一机多号是卡农批量操作的典型痕迹。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-06-01): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 设备风控-周设备(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: R004 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.893Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.031Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/229a1f3e-8280-405b-aa38-6ce20185d8ec> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "交易流水号" ;
+  skos:definition "交易.交易流水号" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cbcb7981-6e4e-4733-9930-d8387f2844c7> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72/columns/txn_id> ;
+  rdfs:label "交易流水号" ;
+  rdfs:comment "交易.交易流水号" ;
+  dcterms:created "2026-12-17T09:23:41.088Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.635Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/239f0f95-31ed-4802-8031-564a4526c463> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "命中名单" ;
+  skos:definition "Account —命中名单→ Watchlist" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0467e79c-3e9f-43a5-aa36-615badf44fa3> ;
+  uc:cardinality uc:ManyToMany ;
+  rdfs:label "命中名单" ;
+  rdfs:comment "Account —命中名单→ Watchlist" ;
+  dcterms:created "2026-12-17T09:23:41.922Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.196Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/23d4b72b-da3f-42ab-9bc7-e7eecfe3db2d> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "T_SD 刷单返利" ;
+  skos:altLabel "做任务返利" ;
+  skos:altLabel "兼职刷单" ;
+  skos:altLabel "刷单" ;
+  skos:altLabel "点赞返利" ;
+  skos:definition "以兼职刷单、做任务为饵，先小额返利取信，再诱导受害人逐笔加大转账后拒绝提现。" ;
+  skos:scopeNote "以兼职刷单、做任务为饵，先小额返利取信，再诱导受害人逐笔加大转账后拒绝提现。\n\n| 特征 | 指标 | 参考阈值 |\n|---|---|---|\n| 先有小额入账返利 | M002 入账交易对手数 | 受限（TH_SD_1） |\n| 转账金额逐笔递增 | M016 递增转账序列长度 | 受限（TH_SD_2） |\n| 收款方分散且为新收款人 | M003 出账交易对手数 | 受限（TH_SD_3） |\n| 备注含\"刷单/任务/充值\" | M022 敏感备注转账次数 | 受限（TH_SD_4） |\n\n**良性解释（易混淆正常行为）**：\n- 学生AA分账、发红包（金额小且不递增）\n- 电商卖家正常补单退款\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: T_SD kind: Typology -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.597Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.89Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/24c70c9d-867d-442f-a95a-c1f25134b789> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "卡 (Card)" ;
+  skos:altLabel "Card" ;
+  skos:definition "账户下的借记卡/信用卡介质。" ;
+  skos:scopeNote "账户下的借记卡/信用卡介质。\n\n```yaml\nprimary_key: card_id\nbacking_table: cards\nfibo_ref: https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Account\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Card kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "卡 (Card)" ;
+  rdfs:comment "账户下的借记卡/信用卡介质。" ;
+  dcterms:created "2026-12-17T09:23:40.166Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.261Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/24c70c9d-867d-442f-a95a-c1f25134b789> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/94c03b8a-f5df-4657-a042-59aa648b0918> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/24c70c9d-867d-442f-a95a-c1f25134b789> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/94c03b8a-f5df-4657-a042-59aa648b0918> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/25b08e5f-2d7f-454e-9592-4979d0d0f722> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M013 小额试探交易次数" ;
+  skos:altLabel "小额试探" ;
+  skos:altLabel "测卡交易" ;
+  skos:altLabel "试探性交易" ;
+  skos:definition "近7天单笔金额小于10元的转账入账次数（常见于测卡）。" ;
+  skos:scopeNote "**口径定义**：近7天单笔金额小于10元的转账入账次数（常见于测卡）。\n\n- 粒度：account\n- 窗口：7d\n- 时效：realtime\n- 认证：未认证\n\n```sql\nSELECT to_account_id AS account_id, COUNT(*) AS value FROM txns, meta\nWHERE to_account_id IS NOT NULL AND amount < 10 AND txn_time > meta.as_of - INTERVAL 7 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-08-01 |\n| valid_to | None |\n| recorded_at | 2026-08-01 10:00:00+08:00 |\n\n<!-- concept_id: M013 kind: Metric -->" ;
+  uc:state uc:DraftState ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.936Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.624Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/25b08e5f-2d7f-454e-9592-4979d0d0f722> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/25b08e5f-2d7f-454e-9592-4979d0d0f722> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/26068c24-3312-4117-80af-85f5dea6bf64> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "损失金额" ;
+  skos:definition "案件.损失金额" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4df83e85-4d37-48e0-9ae4-d43165db568e> ;
+  rdfs:range xsd:decimal ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b/columns/loss_amount> ;
+  rdfs:label "损失金额" ;
+  rdfs:comment "案件.损失金额" ;
+  dcterms:created "2026-12-17T09:23:41.497Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.937Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/274e9929-0f7f-465f-87ce-411f92ee1673> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M017 规则误报率" ;
+  skos:altLabel "FP率" ;
+  skos:altLabel "假阳性率" ;
+  skos:altLabel "规则误杀率" ;
+  skos:altLabel "误报率" ;
+  skos:definition "近30天规则命中中，处置结论为\"误报\"的占已处置命中数（确认欺诈+误报）的比例。" ;
+  skos:scopeNote "**口径定义**：近30天规则命中中，处置结论为\"误报\"的占已处置命中数（确认欺诈+误报）的比例。\n\n- 粒度：rule\n- 窗口：30d\n- 时效：offline\n- 认证：已认证\n\n```sql\nSELECT rule_id, ROUND(SUM(CASE WHEN disposition='误报' THEN 1 ELSE 0 END)::DOUBLE\n       / NULLIF(SUM(CASE WHEN disposition IN ('误报','确认欺诈') THEN 1 ELSE 0 END), 0), 4) AS value\nFROM rule_hits, meta WHERE hit_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M017 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.185Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.733Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/274e9929-0f7f-465f-87ce-411f92ee1673> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d8d47c7b-57cd-4d2b-84c3-83be06fe5d0e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/274e9929-0f7f-465f-87ce-411f92ee1673> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d8d47c7b-57cd-4d2b-84c3-83be06fe5d0e> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/29092175-99c5-401a-9164-c50b450fb11b> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M014 资金停留时长中位数" ;
+  skos:altLabel "资金停留时间" ;
+  skos:altLabel "资金沉淀时长" ;
+  skos:altLabel "过夜率" ;
+  skos:definition "近30天每笔入账到其后第一笔转出之间的分钟数的中位数；越短越像过渡户。" ;
+  skos:scopeNote "**口径定义**：近30天每笔入账到其后第一笔转出之间的分钟数的中位数；越短越像过渡户。\n\n- 粒度：account\n- 窗口：30d\n- 时效：offline\n- 认证：已认证\n\n```sql\nWITH i AS (SELECT to_account_id AS account_id, txn_time FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 30 DAY),\no AS (SELECT from_account_id AS account_id, txn_time FROM txns WHERE from_account_id IS NOT NULL AND txn_type='转账')\nSELECT i.account_id, MEDIAN(date_diff('minute', i.txn_time, (SELECT MIN(o.txn_time) FROM o WHERE o.account_id=i.account_id AND o.txn_time >= i.txn_time))) AS value\nFROM i GROUP BY 1 HAVING value IS NOT NULL\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-07-01 |\n| valid_to | None |\n| recorded_at | 2026-07-01 10:00:00+08:00 |\n\n<!-- concept_id: M014 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.998Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.646Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/29092175-99c5-401a-9164-c50b450fb11b> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/29092175-99c5-401a-9164-c50b450fb11b> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/299e74a6-f897-4869-904f-4162a92f7bdb> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M008 远程控制登录次数" ;
+  skos:altLabel "共享屏幕" ;
+  skos:altLabel "屏幕共享登录" ;
+  skos:altLabel "远控登录" ;
+  skos:altLabel "远程协助登录" ;
+  skos:altLabel "远程控制登录" ;
+  skos:definition "近30天检测到远程控制/屏幕共享环境下的成功登录次数。" ;
+  skos:scopeNote "**口径定义**：近30天检测到远程控制/屏幕共享环境下的成功登录次数。\n\n- 粒度：account\n- 窗口：30d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nSELECT account_id, COUNT(*) AS value FROM login_events, meta\nWHERE is_remote_control AND result='成功' AND event_time > meta.as_of - INTERVAL 60 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 设备风控-周设备(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M008 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.586Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.485Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/299e74a6-f897-4869-904f-4162a92f7bdb> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/299e74a6-f897-4869-904f-4162a92f7bdb> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/29f10f2b-2542-4b5e-802a-816b5cbba495> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "登录时间" ;
+  skos:definition "登录事件.登录时间" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> ;
+  rdfs:range xsd:dateTime ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e/columns/event_time> ;
+  rdfs:label "登录时间" ;
+  rdfs:comment "登录事件.登录时间" ;
+  dcterms:created "2026-12-17T09:23:41.298Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.782Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/2b94b260-c377-4a73-b742-e6ae301a7e69> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "归属案件" ;
+  skos:definition "Account —归属案件→ Case" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4df83e85-4d37-48e0-9ae4-d43165db568e> ;
+  uc:cardinality uc:ManyToMany ;
+  rdfs:label "归属案件" ;
+  rdfs:comment "Account —归属案件→ Case" ;
+  dcterms:created "2026-12-17T09:23:41.941Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.219Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/2ceb4de7-4414-47ca-b02c-14ec9e0dd57a> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "是否模拟器" ;
+  skos:definition "设备.是否模拟器" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0f942cad-b4c8-406b-8d09-44de0a4ab8b9> ;
+  rdfs:range xsd:boolean ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d/columns/is_emulator> ;
+  rdfs:label "是否模拟器" ;
+  rdfs:comment "设备.是否模拟器" ;
+  dcterms:created "2026-12-17T09:23:40.548Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.393Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/2d941cc6-fb34-471e-be75-f134c0c4204b> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "案件角色" ;
+  skos:definition "案件.案件角色" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4df83e85-4d37-48e0-9ae4-d43165db568e> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b/columns/case_role> ;
+  rdfs:label "案件角色" ;
+  rdfs:comment "案件.案件角色" ;
+  dcterms:created "2026-12-17T09:23:41.472Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.917Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/315812bb-8a15-46c0-9984-c013c7b48c5f> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "M011 IP关联账户数" ;
+  skos:altLabel "IP聚集度" ;
+  skos:altLabel "共用IP账户数" ;
+  skos:altLabel "同IP账户数" ;
+  skos:definition "与该账户近90天登录IP相同的不同账户数的最大值。" ;
+  skos:scopeNote "**口径定义**：与该账户近90天登录IP相同的不同账户数的最大值。\n\n- 粒度：account\n- 窗口：90d\n- 时效：offline\n- 认证：已认证\n\n```sql\nWITH d AS (SELECT DISTINCT account_id, ip FROM login_events),\nc AS (SELECT ip, COUNT(DISTINCT account_id) AS n FROM d GROUP BY 1)\nSELECT d.account_id, MAX(c.n) AS value FROM d JOIN c USING (ip) GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 设备风控-周设备(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M011 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.825Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.568Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/315812bb-8a15-46c0-9984-c013c7b48c5f> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/315812bb-8a15-46c0-9984-c013c7b48c5f> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/315cf4ab-c26b-4bde-9898-6563d9dcc2a6> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "M009 异地登录次数" ;
+  skos:altLabel "境外登录" ;
+  skos:altLabel "异地登录" ;
+  skos:altLabel "跨城登录" ;
+  skos:definition "近30天登录IP所在城市与客户常住城市不一致的登录次数。" ;
+  skos:scopeNote "**口径定义**：近30天登录IP所在城市与客户常住城市不一致的登录次数。\n\n- 粒度：account\n- 窗口：30d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nSELECT l.account_id, COUNT(*) AS value FROM login_events l JOIN customers c USING (customer_id), meta\nWHERE l.ip_city <> c.city AND l.event_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 设备风控-周设备(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M009 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.634Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.511Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/315cf4ab-c26b-4bde-9898-6563d9dcc2a6> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/315cf4ab-c26b-4bde-9898-6563d9dcc2a6> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/315cf4ab-c26b-4bde-9898-6563d9dcc2a6> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/315cf4ab-c26b-4bde-9898-6563d9dcc2a6> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/3204b3ef-9df2-4261-b083-ab1fa53c28c7> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "名单对象类型" ;
+  skos:definition "名单.名单对象类型" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0467e79c-3e9f-43a5-aa36-615badf44fa3> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028/columns/entity_type> ;
+  rdfs:label "名单对象类型" ;
+  rdfs:comment "名单.名单对象类型" ;
+  dcterms:created "2026-12-17T09:23:41.64Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.006Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/332a9e42-9c49-4c68-b008-8f5dfca9f05c> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M019 涉案账户数" ;
+  skos:altLabel "案件账户数" ;
+  skos:altLabel "涉案户数" ;
+  skos:altLabel "涉诈账户数" ;
+  skos:definition "按诈骗类型统计近90天案件关联的不同账户数（含受害人与涉案账户）。" ;
+  skos:scopeNote "**口径定义**：按诈骗类型统计近90天案件关联的不同账户数（含受害人与涉案账户）。\n\n- 粒度：typology\n- 窗口：90d\n- 时效：offline\n- 认证：已认证\n\n```sql\nSELECT typology_code, COUNT(DISTINCT account_id) AS value FROM cases, meta\nWHERE report_date > CAST(meta.as_of AS DATE) - INTERVAL 90 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 案件管理-郑案件(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M019 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.274Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.779Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/332a9e42-9c49-4c68-b008-8f5dfca9f05c> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/332a9e42-9c49-4c68-b008-8f5dfca9f05c> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/3407ef1f-685b-49cb-b8c1-a0249374f080> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "商户 (Merchant)" ;
+  skos:altLabel "Merchant" ;
+  skos:definition "消费交易的收单商户。" ;
+  skos:scopeNote "消费交易的收单商户。\n\n```yaml\nprimary_key: merchant_id\nbacking_table: merchants\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Merchant kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "商户 (Merchant)" ;
+  rdfs:comment "消费交易的收单商户。" ;
+  dcterms:created "2026-12-17T09:23:40.851Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.525Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/3407ef1f-685b-49cb-b8c1-a0249374f080> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d08d5db3-532e-4023-80bf-e0fb5372d9f3> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/3407ef1f-685b-49cb-b8c1-a0249374f080> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d08d5db3-532e-4023-80bf-e0fb5372d9f3> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/368c62f4-58bf-4a55-a6f7-c8a4bc7a3c18> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "手机号 (Phone)" ;
+  skos:altLabel "Phone" ;
+  skos:definition "客户预留手机号（脱敏）。" ;
+  skos:scopeNote "客户预留手机号（脱敏）。\n\n```yaml\nprimary_key: phone\nbacking_table: customers\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Phone kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "手机号 (Phone)" ;
+  rdfs:comment "客户预留手机号（脱敏）。" ;
+  dcterms:created "2026-12-17T09:23:40.725Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.481Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/368c62f4-58bf-4a55-a6f7-c8a4bc7a3c18> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/368c62f4-58bf-4a55-a6f7-c8a4bc7a3c18> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/3c6a06fa-4e4f-434c-b913-57bc8735ae2a> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "案件号" ;
+  skos:definition "案件.案件号" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4df83e85-4d37-48e0-9ae4-d43165db568e> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b/columns/case_id> ;
+  rdfs:label "案件号" ;
+  rdfs:comment "案件.案件号" ;
+  dcterms:created "2026-12-17T09:23:41.421Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.884Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/3cccdaf2-5d2a-4507-8f18-4cee0f88729d> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "T_SZP 杀猪盘/投资理财" ;
+  skos:altLabel "婚恋交友投资" ;
+  skos:altLabel "投资理财诈骗" ;
+  skos:altLabel "杀猪盘" ;
+  skos:altLabel "虚假投资" ;
+  skos:definition "经婚恋/社交建立信任后，引导受害人在虚假平台投资，前期小额获利，后持续加码直至平台关闭。" ;
+  skos:scopeNote "经婚恋/社交建立信任后，引导受害人在虚假平台投资，前期小额获利，后持续加码直至平台关闭。\n\n| 特征 | 指标 | 参考阈值 |\n|---|---|---|\n| 数周内向同一收款方多次递增转账 | M016 递增转账序列长度 | 受限（TH_SZP_1） |\n| 夜间操作占比高 | M004 夜间交易占比 | 受限（TH_SZP_2） |\n| 备注含\"投资/入金/保证金\" | M022 敏感备注转账次数 | 受限（TH_SZP_3） |\n\n**良性解释（易混淆正常行为）**：\n- 定投本行或持牌机构理财（收款方为持牌机构）\n- 夜班职业人群的正常夜间交易\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: T_SZP kind: Typology -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.623Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.91Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/408d33f5-b393-4867-8f97-4853e1f123cc> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "金额(元)" ;
+  skos:definition "交易.金额(元)" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cbcb7981-6e4e-4733-9930-d8387f2844c7> ;
+  rdfs:range xsd:decimal ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72/columns/amount> ;
+  rdfs:label "金额(元)" ;
+  rdfs:comment "交易.金额(元)" ;
+  dcterms:created "2026-12-17T09:23:41.149Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.68Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/41bd13ab-aea7-4db5-af7c-d9bededdc662> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "风险等级" ;
+  skos:definition "客户.风险等级" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6/columns/risk_level> ;
+  rdfs:label "风险等级" ;
+  rdfs:comment "客户.风险等级" ;
+  dcterms:created "2026-12-17T09:23:39.779Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.137Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/449c6031-71c3-4a77-b2b6-b0577698df33> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "登录IP" ;
+  skos:definition "LoginEvent —登录IP→ IP" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d2e33f0d-8629-4b40-8883-31fa4574d07f> ;
+  a owl:FunctionalProperty ;
+  uc:cardinality uc:ManyToOne ;
+  rdfs:label "登录IP" ;
+  rdfs:comment "LoginEvent —登录IP→ IP" ;
+  dcterms:created "2026-12-17T09:23:41.844Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.137Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/45225e23-296e-4209-bbc6-d39f0e117ef7> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "手机号(脱敏)" ;
+  skos:definition "手机号.手机号(脱敏)" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/368c62f4-58bf-4a55-a6f7-c8a4bc7a3c18> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6/columns/phone> ;
+  rdfs:label "手机号(脱敏)" ;
+  rdfs:comment "手机号.手机号(脱敏)" ;
+  dcterms:created "2026-12-17T09:23:40.808Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.505Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4920acc6-7d51-497c-bccd-020ad8c24360> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "M010 设备关联账户数" ;
+  skos:altLabel "一机多号" ;
+  skos:altLabel "共用设备账户数" ;
+  skos:altLabel "设备聚集度" ;
+  skos:definition "与该账户近90天登录设备相同的不同账户数（含自身）的最大值；高频公共设备需降权（见 Ring 降权规则）。" ;
+  skos:scopeNote "**口径定义**：与该账户近90天登录设备相同的不同账户数（含自身）的最大值；高频公共设备需降权（见 Ring 降权规则）。\n\n- 粒度：account\n- 窗口：90d\n- 时效：offline\n- 认证：已认证\n\n```sql\nWITH d AS (SELECT DISTINCT account_id, device_id FROM login_events),\nc AS (SELECT device_id, COUNT(DISTINCT account_id) AS n FROM d GROUP BY 1)\nSELECT d.account_id, MAX(c.n) AS value FROM d JOIN c USING (device_id) GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 设备风控-周设备(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M010 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.731Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.541Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4920acc6-7d51-497c-bccd-020ad8c24360> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4920acc6-7d51-497c-bccd-020ad8c24360> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4b411b7a-ff92-484c-85a0-e097d5aa2238> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "账号" ;
+  skos:definition "账户.账号" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039/columns/account_id> ;
+  rdfs:label "账号" ;
+  rdfs:comment "账户.账号" ;
+  dcterms:created "2026-12-17T09:23:39.965Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.187Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4df83e85-4d37-48e0-9ae4-d43165db568e> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "案件 (Case)" ;
+  skos:altLabel "Case" ;
+  skos:definition "报案/调查案件，记录诈骗类型、角色与损失。" ;
+  skos:scopeNote "报案/调查案件，记录诈骗类型、角色与损失。\n\n```yaml\nprimary_key: case_id\nbacking_table: cases\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Case kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "案件 (Case)" ;
+  rdfs:comment "报案/调查案件，记录诈骗类型、角色与损失。" ;
+  dcterms:created "2026-12-17T09:23:41.371Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.849Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4df83e85-4d37-48e0-9ae4-d43165db568e> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4df83e85-4d37-48e0-9ae4-d43165db568e> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4dfc2ff5-231b-45d0-9e6c-7ac42837ff6c> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "账户类型" ;
+  skos:definition "账户.账户类型" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039/columns/account_type> ;
+  rdfs:label "账户类型" ;
+  rdfs:comment "账户.账户类型" ;
+  dcterms:created "2026-12-17T09:23:40.066Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.23Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4ec101c4-5d41-4726-9bf6-f0a48d0785a1> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R008 老年客户大额转出" ;
+  skos:altLabel "老年客户大额转出" ;
+  skos:definition "规则 R008：老年客户大额转出" ;
+  skos:scopeNote "- 场景：转账转出\n- 逻辑：`M021(老年客户大额转出占比) >= {t1} AND M006(单笔大额转出次数) >= 1`（阈值为受限信息）\n- 引用指标：M021 老年客户大额转出占比、M006 单笔大额转出次数\n- 覆盖手法：T_GJF 冒充公检法\n- 处置动作：A_CALL 电话核实\n- 设计理由：冒充公检法受害人以老年人为主，特征为\"清空式\"大额转出。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-09-01): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-09-01 |\n| valid_to | None |\n| recorded_at | 2026-09-01 10:00:00+08:00 |\n\n<!-- concept_id: R008 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.986Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.125Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/515dec8f-218d-4f3c-b6cd-bef36da898e8> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "团伙 (Ring)" ;
+  skos:altLabel "Ring" ;
+  skos:definition "通过共用设备/IP/资金往来连通的账户社区，用于发现中转卡/跑分网络。" ;
+  skos:scopeNote "通过共用设备/IP/资金往来连通的账户社区，用于发现中转卡/跑分网络。\n\n```yaml\nprimary_key: ring_id\nbacking_table: null\nderived: true\ndownweight:\n  rule: 高频共享媒介降权——连接账户数超过该城市P99的设备/IP（如公共WiFi出口IP、网吧/营业厅公用设备、热门机型默认指纹）在团伙边权重中×0.1，避免把无关客户连成团伙。\n  flags:\n  - 公共WiFi\n  - 热门设备\n  - 营业厅公用终端\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Ring kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "团伙 (Ring)" ;
+  rdfs:comment "通过共用设备/IP/资金往来连通的账户社区，用于发现中转卡/跑分网络。" ;
+  dcterms:created "2026-12-17T09:23:41.737Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.06Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/57896613-d6f5-4967-952f-d17175beef8f> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "A_CALL 电话核实" ;
+  skos:altLabel "人工核实" ;
+  skos:altLabel "回访" ;
+  skos:altLabel "外呼核实" ;
+  skos:definition "由坐席外呼客户核实交易真实性并进行反诈劝阻。" ;
+  skos:scopeNote "**含义**：由坐席外呼客户核实交易真实性并进行反诈劝阻。\n\n> 仅描述，不执行。\n\n- 参数：account_id(STRING)、script_id(STRING)\n- 前置条件：客户预留手机号有效；坐席在岗时段\n- 发起方：决策引擎或分析员\n- 审批人：无需审批\n- 复核：坐席质检\n- 副作用：可能引发客户不满\n- 审计字段：account_id、call_time、agent、outcome、recording_id\n\n| 字段 | 值 |\n|---|---|\n| owner | 反诈运营-孙运营(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: A_CALL kind: ActionType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.173Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.284Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5795052e-a403-4cc5-9632-bbb3577a6639> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "持有卡" ;
+  skos:definition "Account —持有卡→ Card" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/24c70c9d-867d-442f-a95a-c1f25134b789> ;
+  a owl:InverseFunctionalProperty ;
+  uc:cardinality uc:OneToMany ;
+  rdfs:label "持有卡" ;
+  rdfs:comment "Account —持有卡→ Card" ;
+  dcterms:created "2026-12-17T09:23:41.798Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.104Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5a2b73ac-08d9-4e59-ad69-8705045baf68> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "解析实体 (ResolvedPerson)" ;
+  skos:altLabel "ResolvedPerson" ;
+  skos:definition "实体解析得到的同一自然人：把同一人名下多客户号/多账户/多设备/多手机号归并为一个实体。" ;
+  skos:scopeNote "实体解析得到的同一自然人：把同一人名下多客户号/多账户/多设备/多手机号归并为一个实体。\n\n```yaml\nprimary_key: resolved_id\nbacking_table: null\nderived: true\nresolution:\n  match_evidence:\n  - 证件号一致\n  - 手机号一致\n  - 设备指纹一致且非高频公共设备\n  - 姓名+出生日期一致\n  confidence: 0-1；强证据(证件号)=0.95，单一设备=0.5，多弱证据按 1-Π(1-p_i) 合成\n  policy: confidence ≥ 0.8 自动归并；0.5-0.8 进人工复核；高频共享媒介不作为单独归并证据\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: ResolvedPerson kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "解析实体 (ResolvedPerson)" ;
+  rdfs:comment "实体解析得到的同一自然人：把同一人名下多客户号/多账户/多设备/多手机号归并为一个实体。" ;
+  dcterms:created "2026-12-17T09:23:41.708Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.037Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5d083d4f-93a8-43b3-9381-9efee2002024> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "M015 命中涉诈名单次数" ;
+  skos:altLabel "名单命中" ;
+  skos:altLabel "命中名单" ;
+  skos:altLabel "涉诈名单命中" ;
+  skos:altLabel "黑名单命中" ;
+  skos:definition "近30天账户向名单内账户转账、或使用名单内设备/IP登录的次数。名单内容属受限数据。" ;
+  skos:scopeNote "**口径定义**：近30天账户向名单内账户转账、或使用名单内设备/IP登录的次数。名单内容属受限数据。\n\n- 粒度：account\n- 窗口：30d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nWITH h AS (\n  SELECT t.from_account_id AS account_id FROM txns t JOIN watchlists w ON w.entity_type='account' AND w.entity_value=t.to_account_id, meta WHERE t.txn_time > meta.as_of - INTERVAL 30 DAY\n  UNION ALL SELECT l.account_id FROM login_events l JOIN watchlists w ON w.entity_type='device' AND w.entity_value=l.device_id, meta WHERE l.event_time > meta.as_of - INTERVAL 30 DAY\n  UNION ALL SELECT l.account_id FROM login_events l JOIN watchlists w ON w.entity_type='ip' AND w.entity_value=l.ip, meta WHERE l.event_time > meta.as_of - INTERVAL 30 DAY)\nSELECT account_id, COUNT(*) AS value FROM h WHERE account_id IS NOT NULL GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 名单管理-吴名单(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M015 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.049Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.674Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5d083d4f-93a8-43b3-9381-9efee2002024> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5d083d4f-93a8-43b3-9381-9efee2002024> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5d083d4f-93a8-43b3-9381-9efee2002024> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5d083d4f-93a8-43b3-9381-9efee2002024> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5f315bdf-42fb-421a-906a-5ef7e95f87e0> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "设备型号" ;
+  skos:definition "设备.设备型号" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0f942cad-b4c8-406b-8d09-44de0a4ab8b9> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d/columns/device_model> ;
+  rdfs:label "设备型号" ;
+  rdfs:comment "设备.设备型号" ;
+  dcterms:created "2026-12-17T09:23:40.514Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.376Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/60fed1a9-5900-4ea5-99cb-2930d8f2a8c7> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M004 夜间交易占比" ;
+  skos:altLabel "凌晨交易占比" ;
+  skos:altLabel "夜间交易比例" ;
+  skos:altLabel "深夜交易占比" ;
+  skos:definition "近30天账户作为付款方或收款方的交易中，发生在 22:00 至次日 05:59 的笔数占比（电诈域口径；夜间=22:00-06:00）。" ;
+  skos:scopeNote "**口径定义**：近30天账户作为付款方或收款方的交易中，发生在 22:00 至次日 05:59 的笔数占比（电诈域口径；夜间=22:00-06:00）。\n\n- 粒度：account\n- 窗口：30d\n- 时效：offline\n- 认证：已认证\n- 变更：2.0.0 (2026-10-01): 夜间区间由 00:00-06:00 扩展为 22:00-06:00\n\n```sql\nWITH t AS (SELECT from_account_id AS account_id, txn_time FROM txns, meta WHERE from_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 30 DAY\n           UNION ALL\n           SELECT to_account_id, txn_time FROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 30 DAY)\nSELECT account_id, ROUND(AVG(CASE WHEN hour(txn_time) >= 22 OR hour(txn_time) < 6 THEN 1 ELSE 0 END), 4) AS value\nFROM t GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 2.0.0 |\n| valid_from | 2026-10-01 |\n| valid_to | None |\n| recorded_at | 2026-09-28 15:00:00+08:00 |\n\n<!-- concept_id: M004 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.267Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.346Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/60fed1a9-5900-4ea5-99cb-2930d8f2a8c7> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/60fed1a9-5900-4ea5-99cb-2930d8f2a8c7> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/632e12ab-ca57-40f8-abaf-d7fee393a786> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R007 敏感备注转账" ;
+  skos:altLabel "敏感备注转账" ;
+  skos:definition "规则 R007：敏感备注转账" ;
+  skos:scopeNote "- 场景：转账转出\n- 逻辑：`M022(敏感备注转账次数) >= {t1}`（阈值为受限信息）\n- 引用指标：M022 敏感备注转账次数\n- 覆盖手法：T_SD 刷单返利、T_SZP 杀猪盘/投资理财、T_GJF 冒充公检法、T_KF 冒充客服\n- 处置动作：A_VERIFY 加强验证\n- 设计理由：受害人常按骗子指示填写备注；单独使用误报偏高，故仅加强验证。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-06-01): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: R007 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.962Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.101Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/6c008e30-6ba2-42ff-b25f-347b9b1ebc02> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "案件经验 CASE0031 冒充客服" ;
+  skos:altLabel "冒充客服" ;
+  skos:scopeNote "结案经验（冒充客服）：受害人接到自称电商平台客服电话，称会员需注销否则扣费，被诱导下载屏幕共享软件，登录手机银行后4笔转账至陌生账户A001908，合计59400元，首笔转账距登录不足10分钟。\n\n- 抽取手法：T_KF\n- 关联指标：M007, M008, M020\n- 抽取方式：rule-based\n" ;
+  uc:state uc:DraftState ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:26:43.931Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:26:43.931Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/73810039-9cdb-4712-bb99-3aff8deb736c> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "属于团伙" ;
+  skos:definition "Account —属于团伙→ Ring" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/515dec8f-218d-4f3c-b6cd-bef36da898e8> ;
+  a owl:FunctionalProperty ;
+  uc:cardinality uc:ManyToOne ;
+  rdfs:label "属于团伙" ;
+  rdfs:comment "Account —属于团伙→ Ring" ;
+  dcterms:created "2026-12-17T09:23:42.093Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.249Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/7510d6df-65a8-41b2-bf48-e5f2d94be83c> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "姓名" ;
+  skos:definition "客户.姓名" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6/columns/name> ;
+  rdfs:label "姓名" ;
+  rdfs:comment "客户.姓名" ;
+  dcterms:created "2026-12-17T09:23:39.612Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.062Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/7614fc73-65e7-4ac4-a7cf-490efa30ae45> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M012 整数金额转账占比" ;
+  skos:altLabel "整百整千转账" ;
+  skos:altLabel "整额转账占比" ;
+  skos:definition "近30天转出交易中金额为100整数倍的笔数占比。" ;
+  skos:scopeNote "**口径定义**：近30天转出交易中金额为100整数倍的笔数占比。\n\n- 粒度：account\n- 窗口：30d\n- 时效：offline\n- 认证：未认证\n\n```sql\nSELECT from_account_id AS account_id, ROUND(AVG(CASE WHEN amount % 100 = 0 THEN 1 ELSE 0 END), 4) AS value\nFROM txns, meta WHERE from_account_id IS NOT NULL AND txn_type='转账' AND txn_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-08-01 |\n| valid_to | None |\n| recorded_at | 2026-08-01 10:00:00+08:00 |\n\n<!-- concept_id: M012 kind: Metric -->" ;
+  uc:state uc:DraftState ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.874Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.597Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/7614fc73-65e7-4ac4-a7cf-490efa30ae45> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/7614fc73-65e7-4ac4-a7cf-490efa30ae45> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/77c77643-e088-4764-89be-9601ad704a3b> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M003 出账交易对手数" ;
+  skos:altLabel "一对多转出" ;
+  skos:altLabel "出账对手数" ;
+  skos:altLabel "资金分散对手数" ;
+  skos:definition "近7天内该账户转出资金的不同收款方数量（仅转账类交易）。" ;
+  skos:scopeNote "**口径定义**：近7天内该账户转出资金的不同收款方数量（仅转账类交易）。\n\n- 粒度：account\n- 窗口：7d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nSELECT from_account_id AS account_id, COUNT(DISTINCT to_account_id) AS value\nFROM txns, meta WHERE from_account_id IS NOT NULL AND txn_type='转账' AND to_account_id IS NOT NULL\n  AND txn_time > meta.as_of - INTERVAL 7 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M003 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.22Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.318Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/77c77643-e088-4764-89be-9601ad704a3b> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/77c77643-e088-4764-89be-9601ad704a3b> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/7979461f-1d0c-4cc5-9ac0-0b8b4a40d39d> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "设备指纹" ;
+  skos:definition "设备.设备指纹" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0f942cad-b4c8-406b-8d09-44de0a4ab8b9> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d/columns/device_id> ;
+  rdfs:label "设备指纹" ;
+  rdfs:comment "设备.设备指纹" ;
+  dcterms:created "2026-12-17T09:23:40.47Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.353Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/7f1ba1a9-7cd1-4e46-92fb-a079c373fe66> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M018 案件损失金额" ;
+  skos:altLabel "损失金额" ;
+  skos:altLabel "涉案损失" ;
+  skos:altLabel "被骗金额" ;
+  skos:definition "按诈骗类型统计近90天报案的受害人损失金额合计（元）。" ;
+  skos:scopeNote "**口径定义**：按诈骗类型统计近90天报案的受害人损失金额合计（元）。\n\n- 粒度：typology\n- 窗口：90d\n- 时效：offline\n- 认证：已认证\n\n```sql\nSELECT typology_code, ROUND(SUM(loss_amount), 2) AS value FROM cases, meta\nWHERE case_role='受害人' AND report_date > CAST(meta.as_of AS DATE) - INTERVAL 90 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 案件管理-郑案件(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M018 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.23Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.758Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/7f1ba1a9-7cd1-4e46-92fb-a079c373fe66> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/7f1ba1a9-7cd1-4e46-92fb-a079c373fe66> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/83510551-cd88-4c3c-a315-da982487f26f> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R002 多对手入账聚集" ;
+  skos:altLabel "多对手入账聚集" ;
+  skos:definition "规则 R002：多对手入账聚集" ;
+  skos:scopeNote "- 场景：转账入账\n- 逻辑：`M002(入账交易对手数) >= {t1} AND M005 = 1`（阈值为受限信息）\n- 引用指标：M002 入账交易对手数、M005 新开户\n- 覆盖手法：T_ZZK 中转卡/跑分\n- 处置动作：A_VERIFY 加强验证\n- 设计理由：跑分卡会在短期内接收大量不同受害人转入。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-06-01): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: R002 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.836Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.991Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "登录事件 (LoginEvent)" ;
+  skos:altLabel "LoginEvent" ;
+  skos:definition "手机银行/网银登录行为。" ;
+  skos:scopeNote "手机银行/网银登录行为。\n\n```yaml\nprimary_key: event_id\nbacking_table: login_events\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: LoginEvent kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "登录事件 (LoginEvent)" ;
+  rdfs:comment "手机银行/网银登录行为。" ;
+  dcterms:created "2026-12-17T09:23:41.221Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.74Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/8898e291-6516-48a7-a254-61c8c1f19b19> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "A_ALLOW 放行" ;
+  skos:altLabel "免打扰" ;
+  skos:altLabel "白名单放行" ;
+  skos:definition "不施加任何干预，交易正常处理。" ;
+  skos:scopeNote "**含义**：不施加任何干预，交易正常处理。\n\n> 仅描述，不执行。\n\n- 参数：txn_id(STRING)\n- 前置条件：命中放行白名单规则\n- 发起方：决策引擎\n- 审批人：策略团队负责人（白名单规则上线时审批）\n- 复核：合规\n- 副作用：无\n- 审计字段：txn_id、rule_id、decision_time\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-10-15 |\n| valid_to | None |\n| recorded_at | 2026-10-15 10:00:00+08:00 |\n\n<!-- concept_id: A_ALLOW kind: ActionType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.207Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.302Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/88f06d09-fce3-4332-91e6-6b83656b279e> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "诈骗类型" ;
+  skos:definition "案件.诈骗类型" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/4df83e85-4d37-48e0-9ae4-d43165db568e> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b/columns/typology_code> ;
+  rdfs:label "诈骗类型" ;
+  rdfs:comment "案件.诈骗类型" ;
+  dcterms:created "2026-12-17T09:23:41.447Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.903Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/8d4336c2-0685-4a7f-8f22-cf3f185b870d> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "A_DELAY 延迟到账" ;
+  skos:altLabel "延时到账" ;
+  skos:altLabel "延迟转账" ;
+  skos:altLabel "暂缓入账" ;
+  skos:definition "交易受理但延迟（如24小时）入账收款方，期间可撤销。" ;
+  skos:scopeNote "**含义**：交易受理但延迟（如24小时）入账收款方，期间可撤销。\n\n> 仅描述，不执行。\n\n- 参数：txn_id(STRING)、delay_hours(INTEGER)\n- 前置条件：转账类交易；符合监管关于延时到账的告知要求\n- 发起方：决策引擎\n- 审批人：反诈运营主管\n- 复核：合规\n- 副作用：客户可在延迟期内撤销；收款方延迟入账\n- 审计字段：txn_id、rule_id、delay_hours、approver、decision_time\n\n| 字段 | 值 |\n|---|---|\n| owner | 反诈运营-孙运营(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: A_DELAY kind: ActionType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.124Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.245Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/969223e4-98d4-4c62-b5da-9ce2d5bcfdac> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M020 登录后快速转账次数" ;
+  skos:altLabel "快速转账" ;
+  skos:altLabel "登录即转账" ;
+  skos:altLabel "登录后10分钟转账" ;
+  skos:definition "近60天在一次远程控制或新设备登录后10分钟内发生的转账转出笔数。" ;
+  skos:scopeNote "**口径定义**：近60天在一次远程控制或新设备登录后10分钟内发生的转账转出笔数。\n\n- 粒度：account\n- 窗口：60d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nSELECT t.from_account_id AS account_id, COUNT(DISTINCT t.txn_id) AS value\nFROM txns t JOIN login_events l ON l.account_id=t.from_account_id\n  AND t.txn_time BETWEEN l.event_time AND l.event_time + INTERVAL 10 MINUTE, meta\nWHERE (l.is_remote_control OR l.is_new_device) AND t.txn_type='转账' AND t.txn_time > meta.as_of - INTERVAL 60 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 设备风控-周设备(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M020 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.33Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.798Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/969223e4-98d4-4c62-b5da-9ce2d5bcfdac> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/969223e4-98d4-4c62-b5da-9ce2d5bcfdac> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/969223e4-98d4-4c62-b5da-9ce2d5bcfdac> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/969223e4-98d4-4c62-b5da-9ce2d5bcfdac> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/990c9b7c-1562-490d-8bbd-4e6f0183a210> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "IP地址" ;
+  skos:definition "IP.IP地址" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d2e33f0d-8629-4b40-8883-31fa4574d07f> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e/columns/ip> ;
+  rdfs:label "IP地址" ;
+  rdfs:comment "IP.IP地址" ;
+  dcterms:created "2026-12-17T09:23:40.638Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.44Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/99c8d6ab-26cf-482b-88fc-3ad1d638a67b> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M022 敏感备注转账次数" ;
+  skos:altLabel "备注敏感词" ;
+  skos:altLabel "敏感附言" ;
+  skos:altLabel "转账备注命中" ;
+  skos:definition "近60天转出交易备注命中诈骗敏感词（投资/充值/保证金/安全账户/刷单/任务/返利/注销/解除会员）的笔数。" ;
+  skos:scopeNote "**口径定义**：近60天转出交易备注命中诈骗敏感词（投资/充值/保证金/安全账户/刷单/任务/返利/注销/解除会员）的笔数。\n\n- 粒度：account\n- 窗口：60d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nSELECT from_account_id AS account_id, COUNT(*) AS value FROM txns, meta\nWHERE from_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 60 DAY\n  AND regexp_matches(remark, '投资|充值|保证金|安全账户|刷单|任务|返利|注销|解除会员') GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M022 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.518Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.85Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/99c8d6ab-26cf-482b-88fc-3ad1d638a67b> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/99c8d6ab-26cf-482b-88fc-3ad1d638a67b> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/9dd6f628-d843-4150-8f29-6898219720b2> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "共用设备" ;
+  skos:definition "Account —共用设备→ Account" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  uc:cardinality uc:ManyToMany ;
+  rdfs:label "共用设备" ;
+  rdfs:comment "Account —共用设备→ Account" ;
+  dcterms:created "2026-12-17T09:23:41.884Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.17Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/a28e6f74-8322-4e77-9711-a3ef44bf1210> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "A_FREEZE 止付" ;
+  skos:altLabel "冻结" ;
+  skos:altLabel "紧急止付" ;
+  skos:altLabel "账户止付" ;
+  skos:definition "对涉诈账户执行止付，暂停其资金转出。" ;
+  skos:scopeNote "**含义**：对涉诈账户执行止付，暂停其资金转出。\n\n> 仅描述，不执行。\n\n- 参数：account_id(STRING)、legal_basis(STRING)\n- 前置条件：公安机关止付通知或内部确认涉诈证据充分；法务/合规复核\n- 发起方：反诈调查员\n- 审批人：分行风控负责人\n- 复核：法务合规\n- 副作用：账户无法转出；需按规定时限续冻或解除；客户投诉风险\n- 审计字段：account_id、legal_basis、approver、start_time、end_time\n\n| 字段 | 值 |\n|---|---|\n| owner | 反诈运营-孙运营(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: A_FREEZE kind: ActionType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.149Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.266Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/a791a2da-fa82-4c4d-997a-b59d7dfee527> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "T_ZZK 中转卡/跑分" ;
+  skos:altLabel "两卡" ;
+  skos:altLabel "中转卡" ;
+  skos:altLabel "出租出借银行卡" ;
+  skos:altLabel "卡农" ;
+  skos:altLabel "资金过渡账户" ;
+  skos:altLabel "跑分" ;
+  skos:definition "不法分子收购/租用新开账户作为资金过渡通道，多名受害人资金汇入后迅速分散转出，常伴随共用设备、模拟器与夜间交易。" ;
+  skos:scopeNote "不法分子收购/租用新开账户作为资金过渡通道，多名受害人资金汇入后迅速分散转出，常伴随共用设备、模拟器与夜间交易。\n\n| 特征 | 指标 | 参考阈值 |\n|---|---|---|\n| 快进快出 | M001 快进快出比率 | 受限（TH_ZZK_1） |\n| 入账对手多 | M002 入账交易对手数 | 受限（TH_ZZK_2） |\n| 新开户（电诈域90天口径） | M005 新开户 | 受限（TH_ZZK_3） |\n| 共用设备/IP形成团伙 | M010 设备关联账户数 | 受限（TH_ZZK_4） |\n| 资金停留时间短 | M014 资金停留时长中位数 | 受限（TH_ZZK_5） |\n\n**良性解释（易混淆正常行为）**：\n- 个体工商户收货款后立即进货（开户久、收款方为固定供应商）\n- 网吧/公共WiFi导致的共用IP（应降权）\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.1.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-10-10 10:00:00+08:00 |\n\n<!-- concept_id: T_ZZK kind: Typology -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.685Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.951Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/a81dcef0-31a4-4c29-b8bc-c45588988fc7> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "远程控制环境" ;
+  skos:definition "登录事件.远程控制环境" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> ;
+  rdfs:range xsd:boolean ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e/columns/is_remote_control> ;
+  rdfs:label "远程控制环境" ;
+  rdfs:comment "登录事件.远程控制环境" ;
+  dcterms:created "2026-12-17T09:23:41.324Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.805Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/a82bb6a3-b8b2-4cf6-939e-8ea96e893439> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/marketing> ;
+  skos:prefLabel "M005_MKT 新开户" ;
+  skos:altLabel "新客" ;
+  skos:altLabel "新开账户" ;
+  skos:altLabel "新户" ;
+  skos:definition "营销域口径：截至统计日开户不满30天的账户记为新开户（value=1），用于新客权益发放。" ;
+  skos:scopeNote "**口径定义**：营销域口径：截至统计日开户不满30天的账户记为新开户（value=1），用于新客权益发放。\n\n- 粒度：account\n- 窗口：30d\n- 时效：offline\n- 认证：已认证\n- 域内重定义：本口径与 M005 同名（新开户），原因：营销新客权益按30天考核。\n\n```sql\nSELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 30 THEN 1 ELSE 0 END AS value\nFROM accounts, meta\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 营销团队-王运营(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-01-01 |\n| valid_to | None |\n| recorded_at | 2026-01-01 09:00:00+08:00 |\n\n<!-- concept_id: M005_MKT kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.413Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.406Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/a82bb6a3-b8b2-4cf6-939e-8ea96e893439> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/a82bb6a3-b8b2-4cf6-939e-8ea96e893439> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/a90e23c4-e745-4e07-967d-708e6f448eb6> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "卡号(脱敏)" ;
+  skos:definition "卡.卡号(脱敏)" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/24c70c9d-867d-442f-a95a-c1f25134b789> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/94c03b8a-f5df-4657-a042-59aa648b0918> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/94c03b8a-f5df-4657-a042-59aa648b0918/columns/card_id> ;
+  rdfs:label "卡号(脱敏)" ;
+  rdfs:comment "卡.卡号(脱敏)" ;
+  dcterms:created "2026-12-17T09:23:40.346Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.287Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/b2a50c65-fb20-4780-974c-5e61bedba4ac> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "P001 电信网络诈骗风险防控管理办法（虚构）" ;
+  skos:altLabel "反诈制度" ;
+  skos:altLabel "电诈管理办法" ;
+  skos:altLabel "防控办法" ;
+  skos:definition "电信网络诈骗风险防控管理办法（虚构）" ;
+  skos:scopeNote "第三条 本办法所称\"新开户\"，在电信网络诈骗风险防控场景下指开户不满90天的个人结算账户（与营销考核口径不同）。\n第七条 对命中涉诈名单的账户，经分行风控负责人审批后可采取止付措施，并由法务合规复核。\n第九条 规则阈值、名单内容属于受限信息，仅策略团队（strategy_team）可查阅，不得在公开文档中披露。\n第十二条 处置动作（拦截、加强验证、延迟到账、止付、电话核实）由决策引擎或授权人员执行，分析助手仅可描述，不得执行。\n\n\n| 字段 | 值 |\n|---|---|\n| owner | 合规部-钱合规(虚构) |\n| version | 2026.1 |\n| valid_from | 2026-01-01 |\n| valid_to | None |\n| recorded_at | 2026-01-01 09:00:00+08:00 |\n\n<!-- concept_id: P001 kind: Policy -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.229Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.322Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/b3caefe0-658c-4d34-9c8e-1714ee23fdf9> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "MCC" ;
+  skos:definition "商户.MCC" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/3407ef1f-685b-49cb-b8c1-a0249374f080> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d08d5db3-532e-4023-80bf-e0fb5372d9f3> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d08d5db3-532e-4023-80bf-e0fb5372d9f3/columns/mcc> ;
+  rdfs:label "MCC" ;
+  rdfs:comment "商户.MCC" ;
+  dcterms:created "2026-12-17T09:23:40.982Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.572Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/b86caddd-0300-4a8c-9762-95d5515e0575> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "客户号" ;
+  skos:definition "客户.客户号" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6/columns/customer_id> ;
+  rdfs:label "客户号" ;
+  rdfs:comment "客户.客户号" ;
+  dcterms:created "2026-12-17T09:23:39.562Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.042Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/b879b979-94a6-4edb-be80-5f913197b974> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R001 中转卡快进快出" ;
+  skos:altLabel "中转卡快进快出" ;
+  skos:definition "规则 R001：中转卡快进快出" ;
+  skos:scopeNote "- 场景：转账入账\n- 逻辑：`M001(快进快出比率) >= {t1} AND M005(新开户,电诈域90天) = 1`（阈值为受限信息）\n- 引用指标：M001 快进快出比率、M005 新开户\n- 覆盖手法：T_ZZK 中转卡/跑分\n- 处置动作：A_DELAY 延迟到账\n- 设计理由：新开户叠加资金快速过渡是中转卡最稳定的组合特征；单独快进快出会误伤个体工商户。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-06-01): 上线，仅快进快出单条件\n- 1.1.0 (2026-07-15): 叠加新开户条件，降低个体户误报\n- 1.2.0 (2026-09-01): 快进快出窗口由24小时调整为60分钟口径(M001 v1.2)\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.2.0 |\n| valid_from | 2026-09-01 |\n| valid_to | None |\n| recorded_at | 2026-08-28 18:00:00+08:00 |\n\n<!-- concept_id: R001 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.711Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.97Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/bd41b0a3-034c-402d-9eec-50c7e1b235d2> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "解析为" ;
+  skos:definition "Customer —解析为→ ResolvedPerson" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/5a2b73ac-08d9-4e59-ad69-8705045baf68> ;
+  a owl:FunctionalProperty ;
+  uc:cardinality uc:ManyToOne ;
+  rdfs:label "解析为" ;
+  rdfs:comment "Customer —解析为→ ResolvedPerson" ;
+  dcterms:created "2026-12-17T09:23:41.964Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.232Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "账户 (Account)" ;
+  skos:altLabel "Account" ;
+  skos:definition "客户在本行开立的结算账户（I/II类户）。" ;
+  skos:scopeNote "客户在本行开立的结算账户（I/II类户）。\n\n```yaml\nprimary_key: account_id\nbacking_table: accounts\nfibo_ref: https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Account\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Account kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "账户 (Account)" ;
+  rdfs:comment "客户在本行开立的结算账户（I/II类户）。" ;
+  dcterms:created "2026-12-17T09:23:39.821Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.16Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c6d052e1-1915-486c-8b9b-7bda2a46f90d> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "登录于" ;
+  skos:definition "LoginEvent —登录于→ Device" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0f942cad-b4c8-406b-8d09-44de0a4ab8b9> ;
+  a owl:FunctionalProperty ;
+  uc:cardinality uc:ManyToOne ;
+  rdfs:label "登录于" ;
+  rdfs:comment "LoginEvent —登录于→ Device" ;
+  dcterms:created "2026-12-17T09:23:41.82Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.119Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c814a16d-396e-493c-a01b-77059a01fd6e> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R009 命中涉诈名单" ;
+  skos:altLabel "命中涉诈名单" ;
+  skos:definition "规则 R009：命中涉诈名单" ;
+  skos:scopeNote "- 场景：转账转出\n- 逻辑：`M015(命中涉诈名单次数) >= {t1}`（阈值为受限信息）\n- 引用指标：M015 命中涉诈名单次数\n- 覆盖手法：T_ZZK 中转卡/跑分、T_KF 冒充客服、T_SD 刷单返利、T_SZP 杀猪盘/投资理财、T_GJF 冒充公检法\n- 处置动作：A_FREEZE 止付\n- 设计理由：公安推送涉诈账户与内部黑名单为强证据。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-06-01): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 名单管理-吴名单(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: R009 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.008Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.149Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cbcb7981-6e4e-4733-9930-d8387f2844c7> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "交易 (Transaction)" ;
+  skos:altLabel "Transaction" ;
+  skos:definition "账户间的资金流水（转账、消费、代发等）。" ;
+  skos:scopeNote "账户间的资金流水（转账、消费、代发等）。\n\n```yaml\nprimary_key: txn_id\nbacking_table: txns\nfibo_ref: https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/Transaction\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: Transaction kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "交易 (Transaction)" ;
+  rdfs:comment "账户间的资金流水（转账、消费、代发等）。" ;
+  dcterms:created "2026-12-17T09:23:41.012Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.59Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cbcb7981-6e4e-4733-9930-d8387f2844c7> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cbcb7981-6e4e-4733-9930-d8387f2844c7> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cd3376ff-59fa-42cd-af6e-90f7535a9ff4> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "卡类型" ;
+  skos:definition "卡.卡类型" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/24c70c9d-867d-442f-a95a-c1f25134b789> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/94c03b8a-f5df-4657-a042-59aa648b0918> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/94c03b8a-f5df-4657-a042-59aa648b0918/columns/card_type> ;
+  rdfs:label "卡类型" ;
+  rdfs:comment "卡.卡类型" ;
+  dcterms:created "2026-12-17T09:23:40.38Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.306Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cdcb1403-3e5e-4faa-9805-0720c0b21e8b> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M016 递增转账序列长度" ;
+  skos:altLabel "加码转账" ;
+  skos:altLabel "逐笔加码" ;
+  skos:altLabel "递增投入" ;
+  skos:altLabel "金额递增转账" ;
+  skos:definition "近60天账户向任一收款方连续转账中，金额严格递增的最长序列长度。" ;
+  skos:scopeNote "**口径定义**：近60天账户向任一收款方连续转账中，金额严格递增的最长序列长度。\n\n- 粒度：account\n- 窗口：60d\n- 时效：offline\n- 认证：已认证\n\n```sql\nWITH t AS (SELECT from_account_id AS account_id, txn_time, amount,\n            LAG(amount) OVER (PARTITION BY from_account_id ORDER BY txn_time) AS prev\n           FROM txns, meta WHERE from_account_id IS NOT NULL AND txn_type='转账' AND to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 60 DAY),\ng AS (SELECT *, SUM(CASE WHEN prev IS NULL OR amount <= prev THEN 1 ELSE 0 END) OVER (PARTITION BY account_id ORDER BY txn_time) AS grp FROM t)\nSELECT account_id, MAX(n) AS value FROM (SELECT account_id, grp, COUNT(*) AS n FROM g GROUP BY 1,2) GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-07-01 |\n| valid_to | None |\n| recorded_at | 2026-07-01 10:00:00+08:00 |\n\n<!-- concept_id: M016 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.141Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.708Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cdcb1403-3e5e-4faa-9805-0720c0b21e8b> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cdcb1403-3e5e-4faa-9805-0720c0b21e8b> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d21a3a5a-9f18-4e27-a933-bbadee82a184> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "IP归属城市" ;
+  skos:definition "IP.IP归属城市" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d2e33f0d-8629-4b40-8883-31fa4574d07f> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e/columns/ip_city> ;
+  rdfs:label "IP归属城市" ;
+  rdfs:comment "IP.IP归属城市" ;
+  dcterms:created "2026-12-17T09:23:40.677Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.456Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d2e33f0d-8629-4b40-8883-31fa4574d07f> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "IP (IP)" ;
+  skos:altLabel "IP" ;
+  skos:definition "登录事件中出现的IP地址（以登录事件表承载）。" ;
+  skos:scopeNote "登录事件中出现的IP地址（以登录事件表承载）。\n\n```yaml\nprimary_key: ip\nbacking_table: login_events\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 数据治理-陈治理(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 09:00:00+08:00 |\n\n<!-- concept_id: IP kind: ObjectType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:ClassPage ;
+  a owl:Class ;
+  rdfs:label "IP (IP)" ;
+  rdfs:comment "登录事件中出现的IP地址（以登录事件表承载）。" ;
+  dcterms:created "2026-12-17T09:23:40.578Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.417Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d2e33f0d-8629-4b40-8883-31fa4574d07f> uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d2e33f0d-8629-4b40-8883-31fa4574d07f> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ; uc:category uc:DataMapping ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d45a1304-2801-4e5a-ad17-3214ad8d9223> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "交易时间" ;
+  skos:definition "交易.交易时间" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/cbcb7981-6e4e-4733-9930-d8387f2844c7> ;
+  rdfs:range xsd:dateTime ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72/columns/txn_time> ;
+  rdfs:label "交易时间" ;
+  rdfs:comment "交易.交易时间" ;
+  dcterms:created "2026-12-17T09:23:41.115Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.657Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d6c76b87-8093-4692-af90-ec70ef139007> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "新设备" ;
+  skos:definition "登录事件.新设备" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> ;
+  rdfs:range xsd:boolean ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e/columns/is_new_device> ;
+  rdfs:label "新设备" ;
+  rdfs:comment "登录事件.新设备" ;
+  dcterms:created "2026-12-17T09:23:41.348Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.826Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d78d9e43-2b5c-43b4-bca7-33c3fe8533e0> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "开户渠道" ;
+  skos:definition "账户.开户渠道" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039/columns/open_channel> ;
+  rdfs:label "开户渠道" ;
+  rdfs:comment "账户.开户渠道" ;
+  dcterms:created "2026-12-17T09:23:40.115Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.246Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d796f082-2fa0-4736-a172-895bf7b5fdab> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "共用IP" ;
+  skos:definition "Account —共用IP→ Account" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  uc:cardinality uc:ManyToMany ;
+  rdfs:label "共用IP" ;
+  rdfs:comment "Account —共用IP→ Account" ;
+  dcterms:created "2026-12-17T09:23:41.904Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.183Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/d8b736de-2cd2-4733-8656-f5e97af2758d> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "转账给" ;
+  skos:definition "Account —转账给→ Account" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  uc:cardinality uc:ManyToMany ;
+  rdfs:label "转账给" ;
+  rdfs:comment "Account —转账给→ Account" ;
+  dcterms:created "2026-12-17T09:23:41.866Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.153Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/dac56b41-310a-408c-8456-69759f0bcaa2> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "T_GJF 冒充公检法" ;
+  skos:altLabel "冒充公安" ;
+  skos:altLabel "冒充警察" ;
+  skos:altLabel "安全账户诈骗" ;
+  skos:altLabel "涉嫌洗钱恐吓" ;
+  skos:definition "冒充公安/检察院/法院，以涉嫌洗钱等为由恐吓受害人，将资金转入所谓\"安全账户\"。" ;
+  skos:scopeNote "冒充公安/检察院/法院，以涉嫌洗钱等为由恐吓受害人，将资金转入所谓\"安全账户\"。\n\n| 特征 | 指标 | 参考阈值 |\n|---|---|---|\n| 老年客户一次性大额转出 | M021 老年客户大额转出占比 | 受限（TH_GJF_1） |\n| 单笔大额转出 | M006 单笔大额转出次数 | 受限（TH_GJF_2） |\n| 转账前新设备/异地登录 | M009 异地登录次数 | 受限（TH_GJF_3） |\n| 备注含\"安全账户\" | M022 敏感备注转账次数 | 受限（TH_GJF_4） |\n\n**良性解释（易混淆正常行为）**：\n- 老年客户购买本行理财（收款方为本行理财户）\n- 子女购房资助（收款方为直系亲属）\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: T_GJF kind: Typology -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.656Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.929Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/dd50ede0-4ad3-471b-a781-85c2db41aa95> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R010 新设备异地登录后转账" ;
+  skos:altLabel "新设备异地登录后转账" ;
+  skos:definition "规则 R010：新设备异地登录后转账" ;
+  skos:scopeNote "- 场景：转账转出\n- 逻辑：`M009(异地登录次数) >= {t1} AND M020 >= 1`（阈值为受限信息）\n- 引用指标：M009 异地登录次数、M020 登录后快速转账次数\n- 覆盖手法：T_GJF 冒充公检法、T_ZZK 中转卡/跑分\n- 处置动作：A_DELAY 延迟到账\n- 设计理由：骗子远程或异地接管/指挥操作时常出现新设备异地登录。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-06-01): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 设备风控-周设备(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: R010 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.03Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.169Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/de200c0a-c623-4b75-8e48-b880cdee5b64> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "职业" ;
+  skos:definition "客户.职业" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6/columns/occupation> ;
+  rdfs:label "职业" ;
+  rdfs:comment "客户.职业" ;
+  dcterms:created "2026-12-17T09:23:39.737Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.122Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/de53ec6f-a571-4066-9c4e-f0dce375ef58> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "事件ID" ;
+  skos:definition "登录事件.事件ID" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/85683696-d3da-4889-aac8-dbb71ac5bd2c> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e/columns/event_id> ;
+  rdfs:label "事件ID" ;
+  rdfs:comment "登录事件.事件ID" ;
+  dcterms:created "2026-12-17T09:23:41.27Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.763Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/dea98a04-bf67-4cc2-b969-169f32481184> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R005 远程控制后转账" ;
+  skos:altLabel "远程控制后转账" ;
+  skos:definition "规则 R005：远程控制后转账" ;
+  skos:scopeNote "- 场景：转账转出\n- 逻辑：`M008(远程控制登录次数) >= 1 AND M020(登录后快速转账次数) >= {t1}`（阈值为受限信息）\n- 引用指标：M008 远程控制登录次数、M020 登录后快速转账次数\n- 覆盖手法：T_KF 冒充客服\n- 处置动作：A_BLOCK 拦截\n- 设计理由：冒充客服必经\"屏幕共享+立即转账\"，该组合在正常客户中极少见。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-06-01): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 设备风控-周设备(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: R005 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.916Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.05Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e2e322be-7fc7-40ab-9d1f-46f8ecba0ff8> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "A_BLOCK 拦截" ;
+  skos:altLabel "交易拦截" ;
+  skos:altLabel "拒绝交易" ;
+  skos:altLabel "阻断" ;
+  skos:definition "实时拒绝本笔交易，资金不出账。" ;
+  skos:scopeNote "**含义**：实时拒绝本笔交易，资金不出账。\n\n> 仅描述，不执行。\n\n- 参数：txn_id(STRING)、reason_code(STRING)\n- 前置条件：交易处于实时决策环节；命中拦截级规则（如 R005）\n- 发起方：决策引擎\n- 审批人：无需审批（规则预授权）\n- 复核：反诈运营\n- 副作用：客户收到拦截提示短信；生成待核实工单\n- 审计字段：txn_id、rule_id、decision_time、operator、reason_code\n\n| 字段 | 值 |\n|---|---|\n| owner | 反诈运营-孙运营(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: A_BLOCK kind: ActionType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.072Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.206Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e31cd6ea-eebe-4df0-b4e1-bfc0e1493fef> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "名单类型" ;
+  skos:definition "名单.名单类型" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0467e79c-3e9f-43a5-aa36-615badf44fa3> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028/columns/list_type> ;
+  rdfs:label "名单类型" ;
+  rdfs:comment "名单.名单类型" ;
+  dcterms:created "2026-12-17T09:23:41.598Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.987Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e5fb6102-1847-4908-a103-dc9335c6c928> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "A_VERIFY 加强验证" ;
+  skos:altLabel "二次验证" ;
+  skos:altLabel "人脸验证" ;
+  skos:altLabel "加验" ;
+  skos:altLabel "增强认证" ;
+  skos:definition "要求客户完成人脸识别或短信+交易密码等增强认证后放行。" ;
+  skos:scopeNote "**含义**：要求客户完成人脸识别或短信+交易密码等增强认证后放行。\n\n> 仅描述，不执行。\n\n- 参数：txn_id(STRING)、method(ENUM(人脸,短信,U盾))\n- 前置条件：客户具备可用的增强认证方式\n- 发起方：决策引擎\n- 审批人：无需审批\n- 复核：反诈运营\n- 副作用：交易延迟至验证完成\n- 审计字段：txn_id、rule_id、method、verify_result、decision_time\n\n| 字段 | 值 |\n|---|---|\n| owner | 反诈运营-孙运营(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: A_VERIFY kind: ActionType -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.093Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.226Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e8ee4482-e227-4257-97da-0f38792a969c> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M006 单笔大额转出次数" ;
+  skos:altLabel "大额转出笔数" ;
+  skos:altLabel "大额转账次数" ;
+  skos:definition "近30天单笔金额不低于5万元的转账转出笔数。" ;
+  skos:scopeNote "**口径定义**：近30天单笔金额不低于5万元的转账转出笔数。\n\n- 粒度：account\n- 窗口：30d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nSELECT from_account_id AS account_id, COUNT(*) AS value FROM txns, meta\nWHERE from_account_id IS NOT NULL AND txn_type='转账' AND amount >= 50000 AND txn_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M006 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.472Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.44Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e8ee4482-e227-4257-97da-0f38792a969c> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e8ee4482-e227-4257-97da-0f38792a969c> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e944363d-3d68-4467-b18b-fc24e1f0b32c> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M002 入账交易对手数" ;
+  skos:altLabel "入账对手数" ;
+  skos:altLabel "多对一入账" ;
+  skos:altLabel "收款来源数" ;
+  skos:altLabel "资金归集对手数" ;
+  skos:definition "近7天内向该账户转入资金的不同交易对手（付款方账户）数量。" ;
+  skos:scopeNote "**口径定义**：近7天内向该账户转入资金的不同交易对手（付款方账户）数量。\n\n- 粒度：account\n- 窗口：7d\n- 时效：realtime\n- 认证：已认证\n\n```sql\nSELECT to_account_id AS account_id, COUNT(DISTINCT from_account_id) AS value\nFROM txns, meta WHERE to_account_id IS NOT NULL AND txn_time > meta.as_of - INTERVAL 7 DAY\nGROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: M002 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.17Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.292Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e944363d-3d68-4467-b18b-fc24e1f0b32c> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/e944363d-3d68-4467-b18b-fc24e1f0b32c> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/ecd161dd-6513-4ba8-876f-c552b9f1acc2> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "T_KF 冒充客服" ;
+  skos:altLabel "假客服" ;
+  skos:altLabel "冒充电商客服" ;
+  skos:altLabel "注销会员诈骗" ;
+  skos:altLabel "退款诈骗" ;
+  skos:definition "冒充电商/物流/金融平台客服，以退款、注销会员、取消扣费为由，诱导受害人开启屏幕共享并转账。" ;
+  skos:scopeNote "冒充电商/物流/金融平台客服，以退款、注销会员、取消扣费为由，诱导受害人开启屏幕共享并转账。\n\n| 特征 | 指标 | 参考阈值 |\n|---|---|---|\n| 远程控制/屏幕共享环境登录 | M008 远程控制登录次数 | 受限（TH_KF_1） |\n| 登录后短时间内转账 | M020 登录后快速转账次数 | 受限（TH_KF_2） |\n| 向陌生新收款人转出 | M007 向新收款人转账金额 | 受限（TH_KF_3） |\n| 备注出现\"注销/解除会员/退款保证金\" | M022 敏感备注转账次数 | 受限（TH_KF_4） |\n\n**良性解释（易混淆正常行为）**：\n- 老人由家属远程协助操作手机银行（收款方为熟人、小额）\n- 企业财务远程办公\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-06-01 |\n| valid_to | None |\n| recorded_at | 2026-06-01 10:00:00+08:00 |\n\n<!-- concept_id: T_KF kind: Typology -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.574Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.871Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/eeafdb0c-9db0-4fcf-b28a-62e765f21923> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "名单对象值" ;
+  skos:definition "名单.名单对象值（受限字段）" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/0467e79c-3e9f-43a5-aa36-615badf44fa3> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028/columns/entity_value> ;
+  rdfs:label "名单对象值" ;
+  rdfs:comment "名单.名单对象值（受限字段）" ;
+  dcterms:created "2026-12-17T09:23:41.671Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.022Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f054bf82-dd2d-424b-bc6e-541c2bf6d453> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "持有" ;
+  skos:definition "Customer —持有→ Account" ;
+  uc:state uc:Published ;
+  uc:pageType uc:RelationshipPage ;
+  a owl:ObjectProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> ;
+  rdfs:range <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/c648a53e-8a28-47e4-ab3c-125c8cb31e8f> ;
+  a owl:InverseFunctionalProperty ;
+  uc:cardinality uc:OneToMany ;
+  rdfs:label "持有" ;
+  rdfs:comment "Customer —持有→ Account" ;
+  dcterms:created "2026-12-17T09:23:41.766Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.08Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f2764609-32d6-46dd-b6e2-078410069832> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M005 新开户" ;
+  skos:altLabel "开户时间短" ;
+  skos:altLabel "新开卡" ;
+  skos:altLabel "新开账户" ;
+  skos:altLabel "新户" ;
+  skos:definition "电诈域口径：截至统计日开户不满90天的账户记为新开户（value=1）。注意：营销域\"新开户\"为30天，见 M005_MKT。" ;
+  skos:scopeNote "**口径定义**：电诈域口径：截至统计日开户不满90天的账户记为新开户（value=1）。注意：营销域\"新开户\"为30天，见 M005_MKT。\n\n- 粒度：account\n- 窗口：90d\n- 时效：offline\n- 认证：已认证\n- 域内重定义：本口径与 M005_MKT 同名（新开户），原因：电诈涉案卡普遍在开户后3个月内被出租出借，故电诈域取90天。\n\n```sql\nSELECT account_id, CASE WHEN date_diff('day', open_date, CAST(meta.as_of AS DATE)) < 90 THEN 1 ELSE 0 END AS value\nFROM accounts, meta\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.1.0 |\n| valid_from | 2026-07-01 |\n| valid_to | None |\n| recorded_at | 2026-07-01 09:00:00+08:00 |\n\n<!-- concept_id: M005 kind: Metric -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.326Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.378Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f2764609-32d6-46dd-b6e2-078410069832> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f2764609-32d6-46dd-b6e2-078410069832> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f54f2cfe-d2f3-4aca-9d20-43d12d033d6d> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R011 老年客户购买本行理财放行" ;
+  skos:altLabel "老年客户购买本行理财放行" ;
+  skos:definition "规则 R011：老年客户购买本行理财放行" ;
+  skos:scopeNote "- 场景：转账转出\n- 逻辑：`收款方为本行理财户 AND M006 >= 1 → 放行`（阈值为受限信息）\n- 引用指标：M006 单笔大额转出次数\n- 覆盖手法：无（放行类规则）\n- 处置动作：A_ALLOW 放行\n- 设计理由：降低 R008 对老年客户正常理财申购的打扰（良性相似样本）。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n- 冲突消解：与 R008 — R011 仅在收款方为本行理财户时生效，优先级高于 R008；其余情形 R008 生效\n\n**变更历史**\n- 1.0.0 (2026-10-15): 上线\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-张策略(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-10-15 |\n| valid_to | None |\n| recorded_at | 2026-10-15 10:00:00+08:00 |\n\n<!-- concept_id: R011 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:44.052Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.188Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f7b1424c-7035-4508-a574-3f7aeb8b2513> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "R003 夜间高频交易" ;
+  skos:altLabel "夜间高频交易" ;
+  skos:definition "规则 R003：夜间高频交易" ;
+  skos:scopeNote "- 场景：转账转出\n- 逻辑：`M004(夜间交易占比) >= {t1} AND M003(出账交易对手数) >= {t2}`（阈值为受限信息）\n- 引用指标：M004 夜间交易占比、M003 出账交易对手数\n- 覆盖手法：T_ZZK 中转卡/跑分、T_SZP 杀猪盘/投资理财\n- 处置动作：A_VERIFY 加强验证\n- 设计理由：跑分与杀猪盘资金操作多集中在深夜；叠加出账对手数降低夜班人群误报。\n- 当前误报率：由指标 M017 在 rule_hits 上实时计算\n\n**变更历史**\n- 1.0.0 (2026-06-01): 上线\n- 2.0.0 (2026-10-01): 随 M004 v2.0 夜间口径扩展为22:00-06:00\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 2.0.0 |\n| valid_from | 2026-10-01 |\n| valid_to | None |\n| recorded_at | 2026-09-28 15:00:00+08:00 |\n\n<!-- concept_id: R003 kind: Rule -->" ;
+  uc:state uc:Published ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:43.868Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:06.01Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f93f5382-e00d-4539-b726-f6c521f8171c> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/telecom-fraud> ;
+  skos:prefLabel "M007 向新收款人转账金额" ;
+  skos:altLabel "新收款人转账金额" ;
+  skos:altLabel "陌生收款人转账" ;
+  skos:altLabel "首次收款人金额" ;
+  skos:definition "近30天向此前90天内从未转账过的收款方转出的金额合计。" ;
+  skos:scopeNote "**口径定义**：近30天向此前90天内从未转账过的收款方转出的金额合计。\n\n- 粒度：account\n- 窗口：30d\n- 时效：realtime\n- 认证：未认证\n\n```sql\nWITH t AS (SELECT from_account_id AS account_id, to_account_id, txn_time, amount,\n           MIN(txn_time) OVER (PARTITION BY from_account_id, to_account_id) AS first_time\n           FROM txns WHERE from_account_id IS NOT NULL AND to_account_id IS NOT NULL AND txn_type='转账')\nSELECT account_id, ROUND(SUM(amount), 2) AS value FROM t, meta\nWHERE txn_time = first_time AND txn_time > meta.as_of - INTERVAL 30 DAY GROUP BY 1\n```\n\n| 字段 | 值 |\n|---|---|\n| owner | 策略团队-李分析(虚构) |\n| version | 1.0.0 |\n| valid_from | 2026-11-01 |\n| valid_to | None |\n| recorded_at | 2026-11-01 10:00:00+08:00 |\n\n<!-- concept_id: M007 kind: Metric -->" ;
+  uc:state uc:DraftState ;
+  uc:pageType uc:DefaultPage ;
+  dcterms:created "2026-12-17T09:23:42.531Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:05.461Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f93f5382-e00d-4539-b726-f6c521f8171c> rdfs:seeAlso <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f93f5382-e00d-4539-b726-f6c521f8171c> uc:assetLink [ uc:asset <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> ; uc:category uc:RelatedAssets ; uc:assetType uc:UcTable ; uc:assetScopeId "41c080e6-7c6a-4b1d-9c5e-0e338a4f2045" ] .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/f96cf1de-977d-44ed-aca7-2274297d1300> a skos:Concept, uc:Page ;
+  skos:inScheme <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:domains/common> ;
+  skos:prefLabel "年龄" ;
+  skos:definition "客户.年龄" ;
+  uc:state uc:Published ;
+  uc:pageType uc:PropertyPage ;
+  a owl:DatatypeProperty ;
+  rdfs:domain <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:pages/1f50d5a9-763d-477c-877b-2582c44465e3> ;
+  rdfs:range xsd:integer ;
+  uc:mapsTo <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> ;
+  uc:mapsToColumn <urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6/columns/age> ;
+  rdfs:label "年龄" ;
+  rdfs:comment "客户.年龄" ;
+  dcterms:created "2026-12-17T09:23:39.645Z"^^xsd:dateTime ;
+  dcterms:modified "2026-12-17T09:30:04.08Z"^^xsd:dateTime .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d08d5db3-532e-4023-80bf-e0fb5372d9f3> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.merchants" ;
+  uc:fullName "antifraud.dw.merchants" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/a04da47c-b909-4c5f-8579-03db4e929e72> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.txns" ;
+  uc:fullName "antifraud.dw.txns" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/79f77c28-be03-4e1b-a5c7-a3cd9cbfe028> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.restricted.watchlists" ;
+  uc:fullName "antifraud.restricted.watchlists" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1acb8900-d9ec-42c7-ade4-fed97f4b4039> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.accounts" ;
+  uc:fullName "antifraud.dw.accounts" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/7c5a21e7-4b7d-4928-97ec-9ba696db1c2d> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.devices" ;
+  uc:fullName "antifraud.dw.devices" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/c173b75c-e560-4cef-9a04-d0af083e6ff6> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.customers" ;
+  uc:fullName "antifraud.dw.customers" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/94c03b8a-f5df-4657-a042-59aa648b0918> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.cards" ;
+  uc:fullName "antifraud.dw.cards" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d6856a59-529a-44e8-83a2-a13dad52d50b> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.cases" ;
+  uc:fullName "antifraud.dw.cases" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/d8d47c7b-57cd-4d2b-84c3-83be06fe5d0e> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.rule_hits" ;
+  uc:fullName "antifraud.dw.rule_hits" .
+<urn:unitycatalog:41c080e6-7c6a-4b1d-9c5e-0e338a4f2045:tables/1f12353b-9954-4846-9841-4a4b7319af3e> a uc:Table, dcat:Dataset ;
+  rdfs:label "antifraud.dw.login_events" ;
+  uc:fullName "antifraud.dw.login_events" .
+[] a uc:ExportPage .

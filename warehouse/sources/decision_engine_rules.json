@@ -1,0 +1,199 @@
+[
+  {
+    "rule_id": "R001",
+    "name": "中转卡快进快出",
+    "metrics": [
+      "M001",
+      "M005"
+    ],
+    "expression": "M001 >= {t1} AND M005 = 1",
+    "params": {
+      "t1": 0.8
+    },
+    "typologies": [
+      "T_ZZK"
+    ],
+    "action": "延迟到账",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R002",
+    "name": "多对手入账聚集",
+    "metrics": [
+      "M002",
+      "M005"
+    ],
+    "expression": "M002 >= {t1} AND M005 = 1",
+    "params": {
+      "t1": 8
+    },
+    "typologies": [
+      "T_ZZK"
+    ],
+    "action": "加强验证",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R003",
+    "name": "夜间高频交易",
+    "metrics": [
+      "M004",
+      "M003"
+    ],
+    "expression": "M004 >= {t1} AND M003 >= {t2}",
+    "params": {
+      "t1": 0.5,
+      "t2": 5
+    },
+    "typologies": [
+      "T_ZZK",
+      "T_SZP"
+    ],
+    "action": "加强验证",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R004",
+    "name": "共用设备团伙",
+    "metrics": [
+      "M010"
+    ],
+    "expression": "M010 >= {t1}",
+    "params": {
+      "t1": 4
+    },
+    "typologies": [
+      "T_ZZK"
+    ],
+    "action": "电话核实",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R005",
+    "name": "远程控制后转账",
+    "metrics": [
+      "M008",
+      "M020"
+    ],
+    "expression": "M008 >= 1 AND M020 >= {t1}",
+    "params": {
+      "t1": 1
+    },
+    "typologies": [
+      "T_KF"
+    ],
+    "action": "拦截",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R006",
+    "name": "递增转账序列",
+    "metrics": [
+      "M016"
+    ],
+    "expression": "M016 >= {t1}",
+    "params": {
+      "t1": 3
+    },
+    "typologies": [
+      "T_SD",
+      "T_SZP"
+    ],
+    "action": "电话核实",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R007",
+    "name": "敏感备注转账",
+    "metrics": [
+      "M022"
+    ],
+    "expression": "M022 >= {t1}",
+    "params": {
+      "t1": 1
+    },
+    "typologies": [
+      "T_SD",
+      "T_SZP",
+      "T_GJF",
+      "T_KF"
+    ],
+    "action": "加强验证",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R008",
+    "name": "老年客户大额转出",
+    "metrics": [
+      "M021",
+      "M006"
+    ],
+    "expression": "M021 >= {t1} AND M006 >= 1",
+    "params": {
+      "t1": 0.6
+    },
+    "typologies": [
+      "T_GJF"
+    ],
+    "action": "电话核实",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R009",
+    "name": "命中涉诈名单",
+    "metrics": [
+      "M015"
+    ],
+    "expression": "M015 >= {t1}",
+    "params": {
+      "t1": 1
+    },
+    "typologies": [
+      "T_ZZK",
+      "T_KF",
+      "T_SD",
+      "T_SZP",
+      "T_GJF"
+    ],
+    "action": "止付",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  },
+  {
+    "rule_id": "R010",
+    "name": "新设备异地登录后转账",
+    "metrics": [
+      "M009",
+      "M020"
+    ],
+    "expression": "M009 >= {t1} AND M020 >= 1",
+    "params": {
+      "t1": 1
+    },
+    "typologies": [
+      "T_GJF",
+      "T_ZZK"
+    ],
+    "action": "延迟到账",
+    "enabled": true,
+    "updated_at": "2026-11-20T10:00:00Z",
+    "owner": "策略团队-张策略(虚构)"
+  }
+]

@@ -1,0 +1,151 @@
+# Palantir-style Object Types / Link Types for 公共域. Backend-agnostic:
+# compiled to UC typed pages (CLASS/PROPERTY/RELATIONSHIP) or, later, OpenSPG SPG-Schema.
+# fibo_ref: optional alignment IRI (FIBO). backing_table: synthetic warehouse table (DuckDB `main` schema;
+# registered in UC as antifraud.dw.<table>).
+kind: ObjectType
+domain: common
+owner: 数据治理-陈治理(虚构)
+version: 1.0.0
+valid_from: 2026-06-01
+valid_to: null
+recorded_at: 2026-06-01T09:00:00+08:00
+object_types:
+- id: Customer
+  name: 客户
+  description: 在本行开立账户的自然人客户（合成数据）。
+  primary_key: customer_id
+  backing_table: customers
+  fibo_ref: https://spec.edmcouncil.org/fibo/ontology/FND/Parties/Parties/Party
+  properties:
+  - {id: customer_id, name: 客户号, datatype: STRING, column: customer_id}
+  - {id: name, name: 姓名, datatype: STRING, column: name, sensitivity: pii}
+  - {id: age, name: 年龄, datatype: INTEGER, column: age}
+  - {id: city, name: 常住城市, datatype: STRING, column: city}
+  - {id: occupation, name: 职业, datatype: STRING, column: occupation}
+  - {id: risk_level, name: 风险等级, datatype: STRING, column: risk_level}
+- id: Account
+  name: 账户
+  description: 客户在本行开立的结算账户（I/II类户）。
+  primary_key: account_id
+  backing_table: accounts
+  fibo_ref: https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Account
+  properties:
+  - {id: account_id, name: 账号, datatype: STRING, column: account_id}
+  - {id: open_date, name: 开户日期, datatype: DATE, column: open_date}
+  - {id: account_type, name: 账户类型, datatype: STRING, column: account_type}
+  - {id: open_channel, name: 开户渠道, datatype: STRING, column: open_channel}
+- id: Card
+  name: 卡
+  description: 账户下的借记卡/信用卡介质。
+  primary_key: card_id
+  backing_table: cards
+  fibo_ref: https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/ClientsAndAccounts/Account
+  properties:
+  - {id: card_id, name: 卡号(脱敏), datatype: STRING, column: card_id}
+  - {id: card_type, name: 卡类型, datatype: STRING, column: card_type}
+- id: Device
+  name: 设备
+  description: 登录或交易使用的终端设备指纹。
+  primary_key: device_id
+  backing_table: devices
+  properties:
+  - {id: device_id, name: 设备指纹, datatype: STRING, column: device_id}
+  - {id: device_model, name: 设备型号, datatype: STRING, column: device_model}
+  - {id: is_emulator, name: 是否模拟器, datatype: BOOLEAN, column: is_emulator}
+- id: IP
+  name: IP
+  description: 登录事件中出现的IP地址（以登录事件表承载）。
+  primary_key: ip
+  backing_table: login_events
+  properties:
+  - {id: ip, name: IP地址, datatype: STRING, column: ip}
+  - {id: ip_city, name: IP归属城市, datatype: STRING, column: ip_city}
+- id: Phone
+  name: 手机号
+  description: 客户预留手机号（脱敏）。
+  primary_key: phone
+  backing_table: customers
+  properties:
+  - {id: phone, name: 手机号(脱敏), datatype: STRING, column: phone, sensitivity: pii}
+- id: Merchant
+  name: 商户
+  description: 消费交易的收单商户。
+  primary_key: merchant_id
+  backing_table: merchants
+  properties:
+  - {id: merchant_id, name: 商户号, datatype: STRING, column: merchant_id}
+  - {id: mcc, name: MCC, datatype: STRING, column: mcc}
+- id: Transaction
+  name: 交易
+  description: 账户间的资金流水（转账、消费、代发等）。
+  primary_key: txn_id
+  backing_table: txns
+  fibo_ref: https://spec.edmcouncil.org/fibo/ontology/FBC/ProductsAndServices/FinancialProductsAndServices/Transaction
+  properties:
+  - {id: txn_id, name: 交易流水号, datatype: STRING, column: txn_id}
+  - {id: txn_time, name: 交易时间, datatype: TIMESTAMP, column: txn_time}
+  - {id: amount, name: 金额(元), datatype: DOUBLE, column: amount}
+  - {id: txn_type, name: 交易类型, datatype: STRING, column: txn_type}
+  - {id: remark, name: 交易备注, datatype: STRING, column: remark}
+- id: LoginEvent
+  name: 登录事件
+  description: 手机银行/网银登录行为。
+  primary_key: event_id
+  backing_table: login_events
+  properties:
+  - {id: event_id, name: 事件ID, datatype: STRING, column: event_id}
+  - {id: event_time, name: 登录时间, datatype: TIMESTAMP, column: event_time}
+  - {id: is_remote_control, name: 远程控制环境, datatype: BOOLEAN, column: is_remote_control}
+  - {id: is_new_device, name: 新设备, datatype: BOOLEAN, column: is_new_device}
+- id: Case
+  name: 案件
+  description: 报案/调查案件，记录诈骗类型、角色与损失。
+  primary_key: case_id
+  backing_table: cases
+  properties:
+  - {id: case_id, name: 案件号, datatype: STRING, column: case_id}
+  - {id: typology_code, name: 诈骗类型, datatype: STRING, column: typology_code}
+  - {id: case_role, name: 案件角色, datatype: STRING, column: case_role}
+  - {id: loss_amount, name: 损失金额, datatype: DOUBLE, column: loss_amount}
+- id: Watchlist
+  name: 名单
+  description: 黑/灰名单与涉诈账户名单。名单内容(entity_value)为受限数据，仅 strategy_team 可读。
+  primary_key: list_id
+  backing_table: watchlists
+  sensitivity: restricted
+  properties:
+  - {id: list_type, name: 名单类型, datatype: STRING, column: list_type}
+  - {id: entity_type, name: 名单对象类型, datatype: STRING, column: entity_type}
+  - {id: entity_value, name: 名单对象值, datatype: STRING, column: entity_value, sensitivity: restricted}
+# --- Entity resolution & network (Quantexa-style), derived objects, no physical backing table yet
+- id: ResolvedPerson
+  name: 解析实体
+  description: 实体解析得到的同一自然人：把同一人名下多客户号/多账户/多设备/多手机号归并为一个实体。
+  primary_key: resolved_id
+  backing_table: null
+  derived: true
+  resolution:
+    match_evidence: [证件号一致, 手机号一致, 设备指纹一致且非高频公共设备, 姓名+出生日期一致]
+    confidence: 0-1；强证据(证件号)=0.95，单一设备=0.5，多弱证据按 1-Π(1-p_i) 合成
+    policy: confidence ≥ 0.8 自动归并；0.5-0.8 进人工复核；高频共享媒介不作为单独归并证据
+- id: Ring
+  name: 团伙
+  description: 通过共用设备/IP/资金往来连通的账户社区，用于发现中转卡/跑分网络。
+  primary_key: ring_id
+  backing_table: null
+  derived: true
+  downweight:
+    rule: 高频共享媒介降权——连接账户数超过该城市P99的设备/IP（如公共WiFi出口IP、网吧/营业厅公用设备、热门机型默认指纹）在团伙边权重中×0.1，避免把无关客户连成团伙。
+    flags: [公共WiFi, 热门设备, 营业厅公用终端]
+link_types:
+- {id: holds, name: 持有, from: Customer, to: Account, cardinality: ONE_TO_MANY}
+- {id: holds_card, name: 持有卡, from: Account, to: Card, cardinality: ONE_TO_MANY}
+- {id: logged_in_on, name: 登录于, from: LoginEvent, to: Device, cardinality: MANY_TO_ONE}
+- {id: logged_in_from_ip, name: 登录IP, from: LoginEvent, to: IP, cardinality: MANY_TO_ONE}
+- {id: transfers_to, name: 转账给, from: Account, to: Account, cardinality: MANY_TO_MANY, backing_table: txns, keys: [from_account_id, to_account_id]}
+- {id: shares_device, name: 共用设备, from: Account, to: Account, cardinality: MANY_TO_MANY, derived_from: login_events.device_id}
+- {id: shares_ip, name: 共用IP, from: Account, to: Account, cardinality: MANY_TO_MANY, derived_from: login_events.ip}
+- {id: hits_watchlist, name: 命中名单, from: Account, to: Watchlist, cardinality: MANY_TO_MANY}
+- {id: belongs_to_case, name: 归属案件, from: Account, to: Case, cardinality: MANY_TO_MANY}
+- {id: resolves_to, name: 解析为, from: Customer, to: ResolvedPerson, cardinality: MANY_TO_ONE}
+- {id: member_of_ring, name: 属于团伙, from: Account, to: Ring, cardinality: MANY_TO_ONE}
