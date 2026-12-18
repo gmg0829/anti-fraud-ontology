@@ -133,11 +133,11 @@ bash scripts/start_backend.sh   # 只起后端（复用已构建的 dist）
 | 页面 | 内容 |
 |---|---|
 | 总览 `/` | 各域卡片（概念数/认证率/负责人）、健康指标（检索/引用/引用率/缺口数）、最近变更(按 recorded_at 倒序 10 条) |
-| 概念浏览 `/concepts` | 域筛选 + 类型 Tab（指标/手法/规则/动作/对象类型/政策）+ 搜索（name/synonyms/ID）+ 双时态「查看日期」 |
+| 概念浏览 `/concepts` | 域筛选 + 类型 Tab（指标/手法/规则/动作/对象类型/政策）+ 搜索（name/synonyms/ID）+ 双时态「查看日期」（所选日期会带到详情页） |
 | 概念详情 `/concepts/:id` | 按类型展示；指标可「试算」（后端在 DuckDB 上执行，返回分布摘要 + 前 20 行）；规则按角色替换阈值、实时误报率、变更历史时间线；对象类型含主键/底表/属性(含 FIBO 外链)/关系基数；动作只读 |
 | 关系图 `/graph` | Cytoscape 力导图：规则→指标/手法/动作、手法→指标、对象类型 Link；按域/类型过滤，点击节点跳详情；派生对象（解析实体/团伙）橙色单独着色 |
-| 策略分析助手 `/ask` | 调 `Assistant.answer(q, role)`，展示答案/引用(可跳转概念)/执行 SQL；可并排「无本体基线」；无法回答自动进缺口队列 |
-| 治理 `/governance` | CI 面板（一键运行 ci/validate.py 显示错误/警告含规则冲突）、知识缺口队列（指派负责人）、待审草稿（权威度分、来源、通过/驳回/修改后通过；通过 = YAML 补丁 + 跑 CI + 本地 commit，CI 失败拒绝合入） |
+| 策略分析助手 `/ask` | 调 `Assistant.answer(q, role)`，展示答案/引用（点击引用按 Page→概念映射跳转到详情页）/执行 SQL；可并排「无本体基线」；无法回答自动进缺口队列 |
+| 治理 `/governance` | CI 面板（一键运行 ci/validate.py 显示错误/警告含规则冲突）、知识缺口队列（指派负责人）、待审草稿（权威度分、来源、通过/驳回/修改后通过；通过 = YAML 补丁 + 跑 CI（把补丁合并进公开 YAML 后真实验证，泄露检出等检查生效）+ 本地 commit，commit 失败如实报错并将草稿置为 failed；「全部恢复为待审」便于演示） |
 | 评估 `/eval` | 读 `eval/report*.md` 与 `eval/report.json`：按类别有/无本体准确率、泄露次数；可页面重跑 |
 
 ### 后端 API（均为只读 + X-Role）
@@ -145,11 +145,13 @@ bash scripts/start_backend.sh   # 只起后端（复用已构建的 dist）
 ```
 GET  /api/overview  GET /api/domains
 GET  /api/concepts?type=&domain=&q=&asof=   GET /api/concepts/{id}?asof=
+GET  /api/concepts/by-page?page=pages/...   （引用跳转：Page → 概念）
 POST /api/metrics/{id}/run        （只读 SQL，10s 超时，行数上限）
 GET  /api/graph?domain=&types=
-POST /api/ask {q, role, compare_baseline}
+POST /api/ask {q, role, compare_baseline}   （本体后端不可达时返回 503 + 提示，不再 500）
 POST /api/ci/validate   GET /api/gaps   POST /api/gaps/{id}/assign
 GET  /api/drafts        POST /api/drafts/decision {draft_id, action, reviewer, note}
+POST /api/review/reset  （strategy_team；演示用：把已审条目恢复为待审）
 GET  /api/eval          POST /api/eval/run
 ```
 
@@ -166,7 +168,8 @@ GET  /api/eval          POST /api/eval/run
 ### 界面已知局限
 
 - 草稿只有来自连接器（规则配置/案件结案）与评测缺口队列；助手 `ontology_create_page` 创建的 DRAFT 页面暂未进待审队列。
-- 「通过」草稿把变更写入 `ui/approved_patches.yaml`（审核轨迹）+ 本地 git commit，**不对本体 YAML 直接增删概念**（避免以伪指标/伪规则污染真源）；真正的概念变更仍需人工编辑 YAML 并走 CI。
+- 「通过」草稿把变更写入 `ui/approved_patches.yaml`（审核轨迹，文件在 `.gitignore` 中，提交时用 `git add -f`）+ 本地 git commit，**不对本体 YAML 直接增删概念**（避免以伪指标/伪规则污染真源）；真正的概念变更仍需人工编辑 YAML 并走 CI。合入前的 CI 会把补丁合并进公开 YAML 的副本后执行 `validate(..., public_texts=...)`，因此受限阈值泄露等检查对草稿内容真实生效；commit 失败时接口返回失败、草稿状态置为 `failed`，不会假报成功。
+- 待审队列（`sync/review_queue.json`）是运行时状态，连接器来源是静态的；演示时可点「全部恢复为待审」重放审核流程。
 - 双时态按 `valid_from/valid_to` 与规则的 `change_history` 标注「当日生效版本」；旧版本逻辑的完整回放需用 git 历史还原。
 - 前端中文检索按子串匹配（name/synonyms/ID），同义词扩展复用 `sync/ontology_client.py::canonical_terms` 词表。
 

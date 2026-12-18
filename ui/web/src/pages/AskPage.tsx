@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Alert, Button, Card, Input, List, Space, Switch, Tag, Typography } from 'antd'
+import { useNavigate } from 'react-router-dom'
+import { Alert, Button, Card, Input, List, Space, Switch, Tag, Typography, message } from 'antd'
 import { RobotOutlined } from '@ant-design/icons'
 import { api, AskResult } from '../api'
 
@@ -14,6 +14,7 @@ const PRESETS = [
 ]
 
 export default function AskPage() {
+  const navigate = useNavigate()
   const [q, setQ] = useState('')
   const [result, setResult] = useState<AskResult | null>(null)
   const [loading, setLoading] = useState(false)
@@ -38,8 +39,11 @@ export default function AskPage() {
   const jumpToCitation = async (pageId: string) => {
     try {
       const m = await api.conceptByPage(pageId)
-      if (m.concept_id) window.location.hash = `#/concepts/${m.concept_id}`
-    } catch { /* ignore */ }
+      if (m.concept_id) navigate(`/concepts/${m.concept_id}`)
+      else message.info('该引用暂无对应概念，无法跳转')
+    } catch (e) {
+      message.info('无法解析该引用：' + (e instanceof Error ? e.message : String(e)))
+    }
   }
 
   return (

@@ -28,7 +28,7 @@ export default function Concepts() {
   }, [type, domain, q, asof])
 
   const columns: ColumnsType<ConceptRow> = useMemo(() => [
-    { title: 'ID', dataIndex: 'id', width: 100, render: (v) => <Link to={`/concepts/${v}`}><b>{v}</b></Link> },
+    { title: 'ID', dataIndex: 'id', width: 100, render: (v) => <Link to={`/concepts/${v}${asof ? `?asof=${asof}` : ''}`}><b>{v}</b></Link> },
     { title: '名称', dataIndex: 'name' },
     { title: '域', dataIndex: 'domain_name', width: 120, render: (v: string, r: ConceptRow) => <Tag>{v || r.domain}</Tag> },
     { title: '版本', dataIndex: 'version', width: 90 },

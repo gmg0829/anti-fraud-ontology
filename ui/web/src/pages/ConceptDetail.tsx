@@ -18,7 +18,8 @@ export default function ConceptDetailPage() {
   useEffect(() => {
     if (!cid) return
     setC(null); setRun(null)
-    api.concept(cid).then(setC).catch((e) => setErr(String(e)))
+    const asof = new URLSearchParams(window.location.search).get('asof') || undefined
+    api.concept(cid, asof).then(setC).catch((e) => setErr(String(e)))
   }, [cid])
 
   if (err) return <div className="page"><Alert type="error" message={err} /></div>

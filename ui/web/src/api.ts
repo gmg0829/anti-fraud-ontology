@@ -57,6 +57,7 @@ export const api = {
       method: 'POST', body: JSON.stringify({ owner }),
     }),
   drafts: () => request<Draft[]>('/api/drafts'),
+  reviewReset: () => request<{ ok: boolean; reset: number }>('/api/review/reset', { method: 'POST' }),
   draftDecision: (id: string, action: 'approve' | 'reject' | 'revise', reviewer: string, note = '') =>
     request<DraftDecision>('/api/drafts/decision', {
       method: 'POST', body: JSON.stringify({ draft_id: id, action, reviewer, note }),

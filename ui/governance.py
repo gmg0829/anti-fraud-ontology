@@ -68,9 +68,13 @@ def decision(draft_id: str, action: str, reviewer: str, note: str = "") -> dict:
         return {"draft_id": draft_id, "action": "approve", "ok": False,
                 "errors": errors, "message": "CI 失败，拒绝合入：" + "; ".join(errors[:5])}
     commit = _apply_and_commit(draft_id, item["title"], patch, reviewer)
+    if not commit.get("ok"):
+        service.set_draft_status(draft_id, "failed", reviewer, "本地提交失败: " + commit["message"])
+        return {"draft_id": draft_id, "action": "approve", "ok": False,
+                "errors": [commit["message"]], "message": "审核轨迹已落盘，但本地提交失败：" + commit["message"]}
     service.set_draft_status(draft_id, "approved", reviewer, note)
     return {"draft_id": draft_id, "action": "approve", "ok": True,
-            "message": f"已合入并本地提交 {commit}", "commit": commit}
+            "message": commit["message"], "commit": commit["commit"]}
 
 
 def _yaml_patch_for(item: dict) -> str:
@@ -96,9 +100,10 @@ def _yaml_patch_for(item: dict) -> str:
 
 def _validate_patch(patch_text: str) -> tuple[list[str], list[str]]:
     """Run the real CI against a temp tree containing the patch (no writes to the repo before CI)."""
+    import tempfile
     import yaml
     from ci.validate import validate
-    from core.loader import load, load_restricted
+    from core.loader import PUBLIC, load, load_restricted
 
     base = load()
     # the patch is validated for YAML well-formedness + CI rules on the *base* ontology
@@ -106,13 +111,41 @@ def _validate_patch(patch_text: str) -> tuple[list[str], list[str]]:
     if not isinstance(patch, dict) or not isinstance(patch.get("pending_drafts"), list) or not patch["pending_drafts"]:
         return ["恶意/空补丁：pending_drafts 缺失或为空"], []
     for pd_ in patch["pending_drafts"]:
-        assert pd_["title"] and pd_["body"], "draft missing title/body"
-    errors, warns = validate(base, load_restricted())
-    return errors, warns
+        if not pd_.get("title") or not pd_.get("body"):
+            return ["补丁数据不完整：每条草稿需含 title 与 body"], []
+
+    # CI (validate) runs against the *public* YAML files into which the patch would be merged.
+    # Simulate the merged tree: copy public/ + generated/ to a temp dir, merge the patch as a
+    # new top-level collection, and scan text for restricted-threshold leaks exactly like CI does
+    # for plain files (checks [1]-[7] run on the in-memory `base`; check [6]-leak needs the text).
+    with tempfile.TemporaryDirectory() as td:
+        tdir = Path(td)
+        merged: dict[str, str] = {}
+        for p in PUBLIC.glob("*.yaml"):
+            if p.name == "domains.yaml":  # patch never touches domains
+                merged[p.name] = p.read_text(encoding="utf-8")
+            else:
+                merged[p.name] = _merge_collection(p, patch)
+        errors, warns = validate(base, load_restricted(), public_texts=merged)
+        return errors, warns
 
 
-def _apply_and_commit(draft_id: str, title: str, patch_text: str, reviewer: str) -> str:
-    """Apply the patch by appending to a pending-patch log + commit it via git (local only)."""
+def _merge_collection(yaml_path: Path, patch: dict) -> str:
+    """Return the text of `yaml_path` with `patch`'s items appended under its own top-level key."""
+    import yaml
+
+    d = yaml.safe_load(yaml_path.read_text(encoding="utf-8")) or {}
+    kind = d.get("kind", yaml_path.stem)
+    items = list(d.get("items", [])) + list((patch.get("pending_drafts") or []))
+    d["items"] = items
+    return yaml.safe_dump(d, allow_unicode=True, sort_keys=False)
+
+
+def _apply_and_commit(draft_id: str, title: str, patch_text: str, reviewer: str) -> dict:
+    """Apply the patch by appending to a pending-patch log + commit it via git (local only).
+
+    Returns {"ok": bool, "commit": str, "message": str}; never raises on git problems.
+    """
     import yaml
 
     # 1) append to a tracked patch log (this is the 'editorial trail', not the ontology itself)
@@ -129,13 +162,29 @@ def _apply_and_commit(draft_id: str, title: str, patch_text: str, reviewer: str)
     })
     log.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
-    # 2) commit locally (no push)
+    # 2) commit locally (no push). The log file is gitignored (ui/approved_patches.yaml),
+    #    so use `git add -f`; if it is not a git repo or the commit fails, report it honestly
+    #    instead of returning a stale HEAD as a success (previous bug).
     if not _is_git_repo():
-        return "(no git repo)"
-    _git(["add", "ui/approved_patches.yaml"])
+        return {"ok": False, "commit": "", "message": "(no git repo in " + str(ROOT) + ")"}
     msg = f"[ui] approve draft {draft_id} — {title[:40]} (reviewer: {reviewer})"
-    _git(["commit", "-m", msg, "--no-verify"])
-    return _git(["rev-parse", "--short", "HEAD"]).strip() or "commit"
+    add = _git_rc(["add", "-f", "ui/approved_patches.yaml"])
+    if add.returncode != 0:
+        return {"ok": False, "commit": "", "message": "git add 失败: " + add.stderr.strip()}
+    cm = _git_rc(["commit", "-m", msg, "--no-verify"])
+    if cm.returncode != 0:
+        return {"ok": False, "commit": "", "message": "git commit 失败: " + cm.stderr.strip()}
+    head = _git(["rev-parse", "--short", "HEAD"]).strip()
+    return {"ok": True, "commit": head or "commit", "message": f"已合入并本地提交 {head or ''}".strip()}
+
+
+def _git(args: list[str]) -> str:
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=30)
+    return r.stdout.strip()
+
+
+def _git_rc(args: list[str]) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=30)
 
 
 def _is_git_repo() -> bool:

@@ -94,6 +94,18 @@ export default function GovernancePage() {
       </Card>
 
       <Card size="small" title={`待审草稿（${drafts.length}）`}>
+        <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text type="secondary">连接器来源的候选条目；通过 = 生成补丁 → 跑 CI → 本地 commit。</Text>
+          <Button size="small" onClick={async () => {
+            try {
+              const r = await api.reviewReset()
+              message.success(`已将 ${r.reset} 条恢复为待审（演示）`)
+              refresh()
+            } catch (e) {
+              message.error(String(e as Error).replace(/^Error:\s*/, ''))
+            }
+          }}>全部恢复为待审</Button>
+        </div>
         <Table<Draft>
           size="small" rowKey="id" dataSource={drafts} pagination={{ pageSize: 8 }}
           expandable={{ expandedRowRender: (d) => <pre className="mono" style={{ whiteSpace: 'pre-wrap' }}>{d.body}</pre> }}

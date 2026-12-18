@@ -71,16 +71,8 @@ def api_concepts(type: str | None = Query(default=None),
     return _scrub(service.list_concepts(type, domain, q, asof), role)
 
 
-@app.get("/api/concepts/{cid}")
-def api_concept(cid: str, asof: str | None = Query(default=None),
-                x_role: str | None = Header(default=None)):
-    role = _role(x_role)
-    c = service.get_concept(cid, role, asof)
-    if not c:
-        raise HTTPException(404, f"concept not found: {cid}")
-    return _scrub(c, role)
-
-
+# NOTE: /api/concepts/by-page must be declared BEFORE /api/concepts/{cid},
+# otherwise FastAPI matches "by-page" as a concept id and this endpoint 404s.
 @app.get("/api/concepts/by-page")
 def api_concept_by_page(page: str = Query(...),
                         x_role: str | None = Header(default=None)):
@@ -101,6 +93,16 @@ def api_concept_by_page(page: str = Query(...),
             return _scrub({"concept_id": cid, "kind": kind, "key": k}, role)
     # fall back: try object types / concepts by scanning ids
     return _scrub({"concept_id": None, "kind": None, "key": None}, role)
+
+
+@app.get("/api/concepts/{cid}")
+def api_concept(cid: str, asof: str | None = Query(default=None),
+                x_role: str | None = Header(default=None)):
+    role = _role(x_role)
+    c = service.get_concept(cid, role, asof)
+    if not c:
+        raise HTTPException(404, f"concept not found: {cid}")
+    return _scrub(c, role)
 
 
 @app.post("/api/metrics/{mid}/run")
@@ -142,9 +144,17 @@ def api_ask(body: AskBody, x_role: str | None = Header(default=None)):
         raise HTTPException(400, "empty question")
     from agent.assistant import Answer, Assistant
 
-    onto = Assistant(use_ontology=True)
+    try:
+        onto = Assistant(use_ontology=True)
+    except Exception as e:  # noqa: BLE001 - backend down should not 500 the page
+        raise HTTPException(503, f"本体后端不可用（{type(e).__name__}），请确认 uc_mock(:8090) 或 UC OSS(:8080) 已启动")
     baseline = Assistant(use_ontology=False) if body.compare_baseline else None
-    ans: Answer = onto.answer(q, role)
+    try:
+        ans: Answer = onto.answer(q, role)
+    except HTTPException:
+        raise
+    except Exception as e:  # noqa: BLE001 - connection errors should degrade to 503, not 500
+        raise HTTPException(503, f"本体后端调用失败，请稍后重试；详细信息：{type(e).__name__}: {e}")
     base_ans: Answer | None = baseline.answer(q, role) if baseline else None
     payload = {
         "question": q, "role": role, "intent": ans.intent, "text": ans.text,
@@ -184,6 +194,18 @@ def api_gap_assign(gid: str, body: GapAssignBody, x_role: str | None = Header(de
 def api_drafts(x_role: str | None = Header(default=None)):
     role = _role(x_role)
     return _scrub(service.list_drafts(role), role)
+
+
+@app.post("/api/review/reset")
+def api_review_reset(x_role: str | None = Header(default=None)):
+    """Demo convenience: move all reviewed queue entries back to pending so the review
+    buttons are usable again (the connector sources are static; without this the queue
+    stays fully-approved and the UI has nothing to review). strategy_team only."""
+    role = _role(x_role)
+    if role != "strategy_team":
+        raise HTTPException(403, "仅 strategy_team 可操作待审队列")
+    n = service.reset_drafts()
+    return _scrub({"ok": True, "reset": n}, role)
 
 
 class DraftDecisionBody(BaseModel):

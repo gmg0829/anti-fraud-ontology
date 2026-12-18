@@ -515,6 +515,23 @@ def set_draft_status(draft_id: str, status: str, reviewer: str, note: str = "") 
         REVIEW_QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def reset_drafts() -> int:
+    """Move every entry back to `pending` (demo helper so the review UI is usable)."""
+    if not REVIEW_QUEUE.exists():
+        return 0
+    q = json.loads(REVIEW_QUEUE.read_text(encoding="utf-8"))
+    n = 0
+    for v in q.values():
+        if v.get("status") == "pending":
+            continue
+        v["status"] = "pending"
+        v.pop("reviewed_by", None)
+        v.pop("review_note", None)
+        n += 1
+    REVIEW_QUEUE.write_text(json.dumps(q, ensure_ascii=False, indent=1), encoding="utf-8")
+    return n
+
+
 def _authority_for(item: dict) -> float:
     from ranking import authority_score
     src = "案件" if "case" in str(item.get("source") or "") else ("规则配置" if item.get("source") == "rule_config" else "已发布Page")

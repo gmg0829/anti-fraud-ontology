@@ -167,7 +167,7 @@ def test_draft_decision_approve_runs_ci_and_commits(tmp_path, monkeypatch):
     calls = {}
     def fake_apply(*a, **k):
         calls["args"] = (a, k)
-        return "deadbeef"
+        return {"ok": True, "commit": "deadbeef", "message": "已合入并本地提交 deadbeef"}
     monkeypatch.setattr(g, "_apply_and_commit", fake_apply)
     monkeypatch.setattr(g, "_validate_patch", lambda patch: ([], []))
 
@@ -192,3 +192,53 @@ def test_draft_decision_ci_failure_rejects(tmp_path, monkeypatch):
     assert r.status_code == 200
     assert r.json()["ok"] is False
     assert "CI 失败" in r.json()["message"]
+
+
+# ------------------------------------------------------------------ citation jump (by-page) must resolve before {cid}
+def test_by_page_maps_back_to_concept():
+    r = client.get("/api/concepts/by-page?page=pages/00000000-0000-4000-8000-000000000000",
+                   headers={"X-Role": "analyst"})
+    assert r.status_code == 200
+    assert r.json() == {"concept_id": None, "kind": None, "key": None}
+    # a real page id from the mock backend state must resolve to its concept
+    from sync.ontology_client import get_backend
+    be = get_backend()
+    pages = getattr(be, "state", {}).get("pages", {})
+    if pages:
+        import itertools
+        for k, v in itertools.islice(pages.items(), 1):
+            r2 = client.get(f"/api/concepts/by-page?page={v}", headers={"X-Role": "analyst"})
+            assert r2.status_code == 200
+            cid = k.split(":", 1)[1]
+            assert r2.json()["concept_id"] == cid
+            break
+
+
+# ------------------------------------------------------------------ review-queue reset (demo helper)
+def test_review_reset_forbidden_for_analyst():
+    r = client.post("/api/review/reset", headers={"X-Role": "analyst"})
+    assert r.status_code == 403
+
+
+def test_review_reset_allows_strategy_team():
+    # it may be pending already; the endpoint must still succeed (returns count reset)
+    r = client.post("/api/review/reset", headers={"X-Role": "strategy_team"})
+    assert r.status_code == 200
+    assert r.json()["ok"] is True
+    assert r.json()["reset"] >= 0
+
+
+# ------------------------------------------------------------------ patch validation actually runs CI on patch content
+def test_validate_patch_catches_threshold_leak_in_draft():
+    """A draft body containing a real restricted-threshold literal must fail check [6]."""
+    from ui import governance as g
+    bad = g._yaml_patch_for({"title": "坏补丁 阈值直写", "body": "表达式 M002 >= 8 AND M005=1", "source": "rule_config"})
+    errs, _ = g._validate_patch(bad)
+    assert any("[6]" in e for e in errs), f"leak not caught: {errs}"
+
+
+def test_validate_patch_accepts_clean_draft():
+    from ui import governance as g
+    good = g._yaml_patch_for({"title": "正常补丁", "body": "补充定义说明，不含阈值。", "source": "rule_config"})
+    errs, _ = g._validate_patch(good)
+    assert errs == []
