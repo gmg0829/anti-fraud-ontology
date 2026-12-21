@@ -299,7 +299,7 @@ def _object_detail(ot: dict, role: str, asd: date | None) -> dict:
                          "from": lt["from"], "to": lt["to"],
                          "cardinality": lt.get("cardinality"),
                          "from_name": _obj_name(lt["from"])})
-    return {
+    detail = {
         "id": ot["id"], "name": ot.get("name"), "kind": "ObjectType", "type_label": TYPE_LABEL["ObjectType"],
         "domain": ot.get("domain", "common"), "domain_name": domain_name(ot.get("domain", "common")),
         "primary_key": ot.get("primary_key"), "backing_table": ot.get("backing_table"),
@@ -310,7 +310,11 @@ def _object_detail(ot: dict, role: str, asd: date | None) -> dict:
         "valid_from": o["objects"].get("valid_from"), "valid_to": o["objects"].get("valid_to"),
         "recorded_at": o["objects"].get("recorded_at"),
         "resolution": ot.get("resolution"), "downweight": ot.get("downweight"),
+        "detection": ot.get("detection"),
     }
+    if ot["id"] in ("ResolvedPerson", "Ring"):
+        detail["materialized"] = _materialized(ot["id"])
+    return detail
 
 
 def _obj_name(oid: str) -> str:
@@ -318,6 +322,139 @@ def _obj_name(oid: str) -> str:
         if ot["id"] == oid:
             return ot.get("name", oid)
     return oid
+
+
+# ---------------------------------------------------------------- network (entity resolution + rings)
+def _rows(sql: str) -> list[dict]:
+    con = connect()
+    try:
+        cur = con.execute(sql)
+        cols = [d[0] for d in cur.description]
+        return [dict(zip(cols, r)) for r in cur.fetchall()]
+    finally:
+        con.close()
+
+
+def _network_tables_ready() -> bool:
+    return bool(_rows("SELECT table_name FROM information_schema.tables WHERE table_name IN "
+                      "('resolved_persons','customer_resolved','entity_match_candidates','rings','ring_members',"
+                      "'shared_media','account_shared_media')"))
+
+
+def network_summary() -> dict:
+    """Counts + the high-frequency media list (downweighted hubs that must not form rings)."""
+    if not _network_tables_ready():
+        return {"ready": False, "resolved_persons": 0, "auto_merged_persons": 0, "review_candidates": 0,
+                "rings": 0, "ring_accounts": 0, "high_frequency_media_count": 0, "high_frequency_media": []}
+    row = _rows(
+        "SELECT (SELECT COUNT(*) FROM resolved_persons) AS resolved_persons,"
+        " (SELECT COUNT(*) FROM resolved_persons WHERE status='auto_merged') AS auto_merged_persons,"
+        " (SELECT COUNT(*) FROM entity_match_candidates WHERE decision='manual_review') AS review_candidates,"
+        " (SELECT COUNT(*) FROM rings) AS rings,"
+        " (SELECT COUNT(*) FROM ring_members) AS ring_accounts,"
+        " (SELECT COUNT(*) FROM shared_media WHERE high_frequency) AS high_frequency_media_count")[0]
+    row["high_frequency_media"] = _rows(
+        "SELECT media_type, media_value, city, account_count, city_p99, high_frequency, weight_factor, flag_reason "
+        "FROM shared_media WHERE high_frequency ORDER BY account_count DESC, media_value LIMIT 20")
+    row["ready"] = True
+    return row
+
+
+def list_rings() -> list[dict]:
+    if not _network_tables_ready():
+        return []
+    return _rows("SELECT ring_id, name, account_count, device_count, ip_count, case_accounts, risk_score, "
+                 "status, summary, detected_at FROM rings ORDER BY risk_score DESC, ring_id")
+
+
+def get_ring(ring_id: str) -> dict | None:
+    if not _network_tables_ready():
+        return None
+    rows = _rows("SELECT ring_id, name, account_count, device_count, ip_count, case_accounts, risk_score, "
+                 "status, summary, detected_at FROM rings WHERE ring_id = '" + _lit(ring_id) + "'")
+    if not rows:
+        return None
+    ring = rows[0]
+    members = _rows("SELECT ring_id, account_id, customer_id, shared_devices, shared_ips, case_count "
+                    "FROM ring_members WHERE ring_id = '" + _lit(ring_id) + "' ORDER BY account_id")
+    media = _rows(
+        "SELECT sm.media_type, sm.media_value, sm.city, sm.account_count, sm.city_p99, sm.high_frequency, "
+        "sm.weight_factor, sm.flag_reason, COUNT(DISTINCT asm.account_id) AS member_accounts "
+        "FROM account_shared_media asm JOIN shared_media sm "
+        "ON sm.media_type = asm.media_type AND sm.media_value = asm.media_value "
+        "WHERE asm.account_id IN (SELECT account_id FROM ring_members WHERE ring_id = '" + _lit(ring_id) + "') "
+        "GROUP BY 1,2,3,4,5,6,7,8 HAVING COUNT(DISTINCT asm.account_id) >= 2 "
+        "ORDER BY sm.high_frequency, sm.media_type, sm.media_value")
+    nodes = [{"id": m["account_id"], "label": m["account_id"], "kind": "account"} for m in members]
+    edges = []
+    for m in media:
+        nid = f"{m['media_type']}:{m['media_value']}"
+        nodes.append({"id": nid, "label": m["media_value"], "kind": m["media_type"]})
+        for acc in _rows("SELECT account_id FROM account_shared_media WHERE media_type = '"
+                         + _lit(m["media_type"]) + "' AND media_value = '" + _lit(m["media_value"]) + "' "
+                         "AND account_id IN (SELECT account_id FROM ring_members WHERE ring_id = '"
+                         + _lit(ring_id) + "')"):
+            edges.append({"source": acc["account_id"], "target": nid,
+                          "label": "共用设备" if m["media_type"] == "device" else "共用IP"})
+    ring.update({"members": members, "media": media, "graph": {"nodes": nodes, "edges": edges}})
+    return ring
+
+
+def resolved_persons(limit: int = 50) -> dict:
+    if not _network_tables_ready():
+        return {"resolved": [], "review_candidates": []}
+    resolved = _rows("SELECT resolved_id, display_name, confidence, status, evidence, customer_count, "
+                     "account_count FROM resolved_persons WHERE status = 'auto_merged' "
+                     "ORDER BY confidence DESC, resolved_id LIMIT " + str(int(limit)))
+    for r in resolved:
+        r["members"] = _rows("SELECT customer_id, confidence, evidence FROM customer_resolved "
+                             "WHERE resolved_id = '" + _lit(r["resolved_id"]) + "' ORDER BY customer_id")
+    candidates = _rows("SELECT candidate_id, customer_a, customer_b, confidence, evidence, decision "
+                       "FROM entity_match_candidates WHERE decision = 'manual_review' "
+                       "ORDER BY confidence DESC, candidate_id LIMIT " + str(int(limit)))
+    return {"resolved": resolved, "review_candidates": candidates}
+
+
+def account_network(account_id: str) -> dict | None:
+    if not _network_tables_ready():
+        return None
+    acc = _rows("SELECT account_id, customer_id FROM accounts WHERE account_id = '" + _lit(account_id) + "'")
+    if not acc:
+        return None
+    out = {"account_id": account_id, "customer_id": acc[0]["customer_id"], "ring": None, "resolved": None,
+           "shared_media": _rows(
+               "SELECT sm.media_type, sm.media_value, sm.city, sm.account_count, sm.high_frequency, "
+               "sm.weight_factor, sm.flag_reason FROM account_shared_media asm JOIN shared_media sm "
+               "ON sm.media_type = asm.media_type AND sm.media_value = asm.media_value "
+               "WHERE asm.account_id = '" + _lit(account_id) + "' ORDER BY sm.media_type, sm.media_value")}
+    ring = _rows("SELECT r.ring_id, r.name, r.risk_score, r.status, r.summary, r.account_count FROM ring_members rm "
+                 "JOIN rings r ON r.ring_id = rm.ring_id WHERE rm.account_id = '" + _lit(account_id) + "'")
+    out["ring"] = ring[0] if ring else None
+    rp = _rows("SELECT rp.resolved_id, rp.display_name, rp.confidence, rp.status, rp.evidence, rp.customer_count "
+               "FROM customer_resolved cr JOIN resolved_persons rp ON rp.resolved_id = cr.resolved_id "
+               "WHERE cr.customer_id = '" + _lit(acc[0]["customer_id"]) + "'")
+    out["resolved"] = rp[0] if rp else None
+    return out
+
+
+def _lit(v: str) -> str:
+    """Escape a value used inside a single-quoted SQL literal (ids are internal, but be safe)."""
+    return str(v).replace("'", "''")
+
+
+def _materialized(ot_id: str) -> dict:
+    """Small materialized snapshot attached to the ResolvedPerson / Ring concept pages."""
+    summary = network_summary()
+    if ot_id == "ResolvedPerson":
+        data = resolved_persons(limit=5)
+        return {"type": "resolved", "total": summary.get("resolved_persons", 0),
+                "auto_merged": summary.get("auto_merged_persons", 0),
+                "review_candidates": summary.get("review_candidates", 0),
+                "samples": data["resolved"], "candidates": data["review_candidates"]}
+    return {"type": "ring", "total": summary.get("rings", 0),
+            "account_total": summary.get("ring_accounts", 0),
+            "high_frequency_media": summary.get("high_frequency_media_count", 0),
+            "samples": list_rings()[:5]}
 
 
 def _tables_in_sql(sql: str) -> list[str]:
@@ -440,6 +577,11 @@ def build_graph(domain: str | None, types: list[str]) -> dict:
                      {"derived": bool(ot.get("derived"))})
         for lt in o["objects"]["link_types"]:
             add_edge(lt["from"], lt["to"], lt.get("name", ""), "link")
+    # Drop dangling edges: a domain/type filter may exclude one endpoint
+    # (e.g. telecom-fraud rules referencing common-domain metrics, or links
+    # whose ObjectType nodes are filtered out). Cytoscape throws on dangling edges.
+    node_ids = {n["id"] for n in nodes}
+    edges = [e for e in edges if e["source"] in node_ids and e["target"] in node_ids]
     return {"nodes": nodes, "edges": edges}
 
 

@@ -23,6 +23,7 @@ export PATH="$node_bin:$PATH"
 echo "== data =="
 "$PY" warehouse/generate.py
 "$PY" warehouse/build_rule_hits.py
+"$PY" warehouse/build_network.py
 echo "== validate =="
 "$PY" ci/validate.py
 if [ -d .venv ]; then "$PY" -m pytest -q tests --no-header -q; fi

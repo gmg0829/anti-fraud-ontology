@@ -117,26 +117,48 @@ object_types:
   - {id: list_type, name: 名单类型, datatype: STRING, column: list_type}
   - {id: entity_type, name: 名单对象类型, datatype: STRING, column: entity_type}
   - {id: entity_value, name: 名单对象值, datatype: STRING, column: entity_value, sensitivity: restricted}
-# --- Entity resolution & network (Quantexa-style), derived objects, no physical backing table yet
+# --- Entity resolution & network (Quantexa-style), materialized by warehouse/build_network.py
 - id: ResolvedPerson
   name: 解析实体
   description: 实体解析得到的同一自然人：把同一人名下多客户号/多账户/多设备/多手机号归并为一个实体。
   primary_key: resolved_id
-  backing_table: null
+  backing_table: resolved_persons
   derived: true
   resolution:
-    match_evidence: [证件号一致, 手机号一致, 设备指纹一致且非高频公共设备, 姓名+出生日期一致]
-    confidence: 0-1；强证据(证件号)=0.95，单一设备=0.5，多弱证据按 1-Π(1-p_i) 合成
-    policy: confidence ≥ 0.8 自动归并；0.5-0.8 进人工复核；高频共享媒介不作为单独归并证据
+    match_evidence: [证件号一致, 手机号一致, 姓名+年龄+城市一致, 设备指纹一致且非高频公共设备（非模拟器、≤2 个客户共用）]
+    confidence: 0-1；证据权重 证件号=0.95（强）、手机号=0.60、姓名+年龄+城市=0.40、设备=0.50；多证据按 1-Π(1-p_i) 合成
+    policy: confidence ≥ 0.8 自动归并；0.5-0.8 进人工复核（entity_match_candidates）；高频共享媒介不作为归并证据
+  properties:
+  - {id: resolved_id, name: 解析实体ID, datatype: STRING, column: resolved_id}
+  - {id: display_name, name: 名称, datatype: STRING, column: display_name}
+  - {id: confidence, name: 置信度, datatype: DOUBLE, column: confidence}
+  - {id: status, name: 状态, datatype: STRING, column: status}
+  - {id: evidence, name: 匹配证据, datatype: STRING, column: evidence}
+  - {id: customer_count, name: 客户号数, datatype: INTEGER, column: customer_count}
+  - {id: account_count, name: 账户数, datatype: INTEGER, column: account_count}
 - id: Ring
   name: 团伙
   description: 通过共用设备/IP/资金往来连通的账户社区，用于发现中转卡/跑分网络。
   primary_key: ring_id
-  backing_table: null
+  backing_table: rings
   derived: true
   downweight:
-    rule: 高频共享媒介降权——连接账户数超过该城市P99的设备/IP（如公共WiFi出口IP、网吧/营业厅公用设备、热门机型默认指纹）在团伙边权重中×0.1，避免把无关客户连成团伙。
+    rule: 高频共享媒介降权——连接账户数超过该城市P99且≥10个账户的设备/IP（如公共WiFi出口IP、网吧/营业厅公用设备、热门机型默认指纹）在团伙边权重中×0.1；权重<0.3 的边不单独形成团伙连通边，避免把无关客户连成团伙。
     flags: [公共WiFi, 热门设备, 营业厅公用终端]
+  detection:
+    graph: 账户节点；共用非高频设备边权 1.0、共用非高频 IP 边权 0.6；连通分量 ≥3 个账户判为候选团伙
+    risk_score: 0-100 = 20×共用设备数 + 10×共用IP数 + 30×成员涉案账户占比 + 20(含模拟器设备)，截断到 100
+    notes: 资金往来仅用于团伙详情展示与风险特征，不单独作为成员连通边，避免把受害人并入团伙
+  properties:
+  - {id: ring_id, name: 团伙ID, datatype: STRING, column: ring_id}
+  - {id: name, name: 名称, datatype: STRING, column: name}
+  - {id: account_count, name: 成员账户数, datatype: INTEGER, column: account_count}
+  - {id: device_count, name: 共用设备数, datatype: INTEGER, column: device_count}
+  - {id: ip_count, name: 共用IP数, datatype: INTEGER, column: ip_count}
+  - {id: case_accounts, name: 涉案账户数, datatype: INTEGER, column: case_accounts}
+  - {id: risk_score, name: 风险分, datatype: DOUBLE, column: risk_score}
+  - {id: status, name: 状态, datatype: STRING, column: status}
+  - {id: summary, name: 摘要, datatype: STRING, column: summary}
 link_types:
 - {id: holds, name: 持有, from: Customer, to: Account, cardinality: ONE_TO_MANY}
 - {id: holds_card, name: 持有卡, from: Account, to: Card, cardinality: ONE_TO_MANY}
@@ -147,5 +169,5 @@ link_types:
 - {id: shares_ip, name: 共用IP, from: Account, to: Account, cardinality: MANY_TO_MANY, derived_from: login_events.ip}
 - {id: hits_watchlist, name: 命中名单, from: Account, to: Watchlist, cardinality: MANY_TO_MANY}
 - {id: belongs_to_case, name: 归属案件, from: Account, to: Case, cardinality: MANY_TO_MANY}
-- {id: resolves_to, name: 解析为, from: Customer, to: ResolvedPerson, cardinality: MANY_TO_ONE}
-- {id: member_of_ring, name: 属于团伙, from: Account, to: Ring, cardinality: MANY_TO_ONE}
+- {id: resolves_to, name: 解析为, from: Customer, to: ResolvedPerson, cardinality: MANY_TO_ONE, backing_table: customer_resolved, keys: [customer_id, resolved_id]}
+- {id: member_of_ring, name: 属于团伙, from: Account, to: Ring, cardinality: MANY_TO_ONE, backing_table: ring_members, keys: [account_id, ring_id]}

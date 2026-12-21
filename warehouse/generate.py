@@ -279,7 +279,66 @@ def build() -> W:
         t0 = daytime(rand_time(AS_OF - timedelta(days=40), AS_OF))
         w.login(t0, cid, aid, w.device_of(cid), cust_by_id[cid]["city"], remote=True)
         w.txn(t0 + timedelta(minutes=5), aid, rng.choice(normals)[1], rng.uniform(100, 2000), "转账", "生活费", w.device_of(cid))
+    plant_network_signals(w)
     return w
+
+
+def plant_network_signals(w: W) -> None:
+    """Plant deterministic identity-sharing pairs + a benign public-WiFi hub.
+
+    Runs after the baseline population is generated and uses its own RNG, so the seeded
+    baseline (row counts, metrics, rule hits) is unchanged. Only customer identity fields
+    and selected login IP/device values are mutated:
+      * masked identifiers become unique (so random 4-digit collisions are not identity matches)
+      * 6 same-ID pairs (strong evidence -> auto merged)
+      * 4 same-phone pairs (0.60 -> manual review)
+      * 2 same-device pairs (0.50 -> manual review)
+      * 30 normal customers in 杭州 share one public-WiFi IP (high-frequency media -> downweighted)
+    """
+    r2 = random.Random(20261216)
+    for i, c in enumerate(w.customers):
+        c["id_no_masked"] = f"3301**********{i + 1:04d}"
+        c["phone"] = f"1{r2.choice('3578')}{r2.randint(0, 9)}****{i + 1:04d}"
+
+    acc_of = {a["customer_id"]: a["account_id"] for a in w.accounts}
+    case_accts = {c["account_id"] for c in w.cases}
+    logins_by_cust: dict[str, list[dict]] = {}
+    for lg in w.logins:
+        logins_by_cust.setdefault(lg["customer_id"], []).append(lg)
+    eligible = [c["customer_id"] for c in w.customers
+                if c["risk_level"] == "低" and c["city"] == "杭州"
+                and acc_of.get(c["customer_id"]) not in case_accts
+                and logins_by_cust.get(c["customer_id"])]
+    r2.shuffle(eligible)
+    cust = {c["customer_id"]: c for c in w.customers}
+
+    def take(n: int) -> list[str]:
+        out = eligible[:n]
+        del eligible[:n]
+        return out
+
+    # 6 strong identity pairs: same masked ID (+ same name/phone/age/city)
+    strong = take(12)
+    for i in range(0, len(strong), 2):
+        src, dst = cust[strong[i]], cust[strong[i + 1]]
+        for f in ("id_no_masked", "phone", "name", "age", "gender", "city"):
+            dst[f] = src[f]
+    # 4 same-phone pairs only (manual review band)
+    phone_pairs = take(8)
+    for i in range(0, len(phone_pairs), 2):
+        cust[phone_pairs[i + 1]]["phone"] = cust[phone_pairs[i]]["phone"]
+    # 2 same-device pairs (non-emulator device used by exactly 2 customers -> 0.50 review)
+    dev_pairs = take(4)
+    for i in range(0, len(dev_pairs), 2):
+        a, b = dev_pairs[i], dev_pairs[i + 1]
+        a_dev = logins_by_cust[a][0]["device_id"]
+        for lg in logins_by_cust[b]:
+            lg["device_id"] = a_dev
+    # public-WiFi hub: 30 normal customers share one IP (high-frequency -> downweighted)
+    hub = take(30)
+    for cid in hub:
+        for lg in logins_by_cust[cid]:
+            lg["ip"] = "10.99.0.1"
 
 
 # --------------------------------------------------------------- rules

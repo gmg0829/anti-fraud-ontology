@@ -4,7 +4,7 @@ import {
   Alert, Button, Card, Descriptions, Divider, message, Skeleton, Space, Table, Tag, Timeline, Typography,
 } from 'antd'
 import { CodeOutlined, ExperimentOutlined, PlayCircleOutlined } from '@ant-design/icons'
-import { api, ConceptDetail, MetricRun, ObjectProperty, ObjectRelation } from '../api'
+import { api, ConceptDetail, MatchCandidate, Materialized, MetricRun, ObjectProperty, ObjectRelation, ResolvedPersonRow, RingRow } from '../api'
 
 const { Title, Text, Paragraph } = Typography
 
@@ -17,9 +17,11 @@ export default function ConceptDetailPage() {
 
   useEffect(() => {
     if (!cid) return
-    setC(null); setRun(null)
+    setC(null); setRun(null); setErr('')
+    let stale = false
     const asof = new URLSearchParams(window.location.search).get('asof') || undefined
-    api.concept(cid, asof).then(setC).catch((e) => setErr(String(e)))
+    api.concept(cid, asof).then((d) => { if (!stale) setC(d) }).catch((e) => { if (!stale) setErr(String(e)) })
+    return () => { stale = true }
   }, [cid])
 
   if (err) return <div className="page"><Alert type="error" message={err} /></div>
@@ -236,8 +238,6 @@ function ActionView({ c }: { c: ConceptDetail }) {
 function ObjectView({ c }: { c: ConceptDetail }) {
   const props = c.properties || []
   const rels = c.relations || []
-  const piiCols = (col: string) => props.find((p) => p.column === col)?.sensitivity === 'pii'
-  const piiRows: ObjectProperty[] = [{ id: 'pii-sample', name: '样例数据（脱敏）', column: '', sensitivity: 'pii', value: '[PII已脱敏]' }]
   return (
     <>
       <Card size="small" title="对象类型" style={{ marginBottom: 12 }}>
@@ -248,6 +248,11 @@ function ObjectView({ c }: { c: ConceptDetail }) {
           {c.fibo_ref && <Descriptions.Item label="FIBO 对齐" span={2}><a href={c.fibo_ref} target="_blank" rel="noreferrer">{c.fibo_ref}</a></Descriptions.Item>}
         </Descriptions>
       </Card>
+
+      <PolicyBlock title="实体解析策略（resolution）" data={c.resolution} />
+      <PolicyBlock title="高频共享媒介降权（downweight）" data={c.downweight} />
+      <PolicyBlock title="团伙检测口径（detection）" data={c.detection} />
+      {c.materialized && <MaterializedCard m={c.materialized} />}
 
       <Card size="small" title="属性" style={{ marginBottom: 12 }}>
         <Table<ObjectProperty>
@@ -263,7 +268,7 @@ function ObjectView({ c }: { c: ConceptDetail }) {
             },
           ]}
         />
-        {piiCols('') || props.some((p) => p.sensitivity === 'pii') && (
+        {props.some((p) => p.sensitivity === 'pii') && (
           <div style={{ marginTop: 8 }}>
             <Text type="secondary"><span className="pii">[PII已脱敏]</span> — 类型为 sensitivity: pii 的字段在样例数据中一律脱敏显示。</Text>
           </div>
@@ -300,6 +305,85 @@ function ChangeLog({ entries }: { entries: string[] }) {
   return (
     <Card size="small" title="变更记录" style={{ marginTop: 12 }}>
       <Timeline items={entries.map((e) => ({ color: 'gray', children: e }))} />
+    </Card>
+  )
+}
+
+// ---------------------------------------------------------------- materialized network objects
+function PolicyBlock({ title, data }: { title: string; data?: Record<string, unknown> }) {
+  if (!data || Object.keys(data).length === 0) return null
+  return (
+    <Card size="small" title={title} style={{ marginBottom: 12 }}>
+      <Descriptions column={1} size="small" bordered>
+        {Object.entries(data).map(([k, v]) => (
+          <Descriptions.Item key={k} label={k}>
+            {Array.isArray(v) ? v.join('、') : String(v)}
+          </Descriptions.Item>
+        ))}
+      </Descriptions>
+    </Card>
+  )
+}
+
+function MaterializedCard({ m }: { m: Materialized }) {
+  const isRing = m.type === 'ring'
+  return (
+    <Card size="small" title="物化结果（warehouse/build_network.py）" style={{ marginBottom: 12 }}
+      extra={<Link to="/network">查看团伙图谱 →</Link>}>
+      <Space wrap style={{ marginBottom: 8 }}>
+        {isRing ? (
+          <>
+            <Tag color="red">团伙 {m.total}</Tag>
+            <Tag>团伙账户 {m.account_total ?? 0}</Tag>
+            <Tag color="orange">高频媒介（已降权）{m.high_frequency_media ?? 0}</Tag>
+          </>
+        ) : (
+          <>
+            <Tag>解析实体 {m.total}</Tag>
+            <Tag color="blue">自动归并 {m.auto_merged ?? 0}</Tag>
+            <Tag color="gold">人工复核候选 {m.review_candidates ?? 0}</Tag>
+          </>
+        )}
+      </Space>
+      {isRing ? (
+        <Table<RingRow>
+          size="small" rowKey="ring_id" pagination={false} dataSource={(m.samples as RingRow[]) || []}
+          columns={[
+            { title: '团伙', dataIndex: 'ring_id', width: 100 },
+            { title: '账户', dataIndex: 'account_count', width: 70 },
+            { title: '涉案', dataIndex: 'case_accounts', width: 70 },
+            { title: '风险分', dataIndex: 'risk_score', width: 80, render: (v: number) => <b>{v}</b> },
+            { title: '状态', dataIndex: 'status', width: 90, render: (v: string) => <Tag color={v === '已确认' ? 'red' : 'default'}>{v}</Tag> },
+            { title: '摘要', dataIndex: 'summary' },
+          ]}
+        />
+      ) : (
+        <>
+          <Table<ResolvedPersonRow>
+            size="small" rowKey="resolved_id" pagination={false} dataSource={(m.samples as ResolvedPersonRow[]) || []}
+            columns={[
+              { title: '解析实体', dataIndex: 'resolved_id', width: 100 },
+              { title: '客户号数', dataIndex: 'customer_count', width: 90 },
+              { title: '置信度', dataIndex: 'confidence', width: 90, render: (v: number) => <b>{v}</b> },
+              { title: '证据', dataIndex: 'evidence' },
+            ]}
+          />
+          {(m.candidates || []).length > 0 && (
+            <Table<MatchCandidate>
+              size="small" rowKey="candidate_id" style={{ marginTop: 8 }} pagination={false}
+              dataSource={m.candidates || []}
+              columns={[
+                { title: '候选', dataIndex: 'candidate_id', width: 90 },
+                { title: '客户A', dataIndex: 'customer_a', width: 90 },
+                { title: '客户B', dataIndex: 'customer_b', width: 90 },
+                { title: '置信度', dataIndex: 'confidence', width: 80 },
+                { title: '证据', dataIndex: 'evidence' },
+                { title: '决策', dataIndex: 'decision', width: 110, render: (v: string) => <Tag color="gold">{v}</Tag> },
+              ]}
+            />
+          )}
+        </>
+      )}
     </Card>
   )
 }

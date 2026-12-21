@@ -8,7 +8,8 @@ import yaml
 from core.loader import load
 
 TABLES = ["customers", "accounts", "cards", "devices", "merchants", "txns", "login_events", "cases", "watchlists",
-          "rule_hits", "rule_thresholds"]
+          "rule_hits", "rule_thresholds", "shared_media", "account_shared_media", "resolved_persons",
+          "customer_resolved", "entity_match_candidates", "rings", "ring_members"]
 RESTRICTED = {"watchlists", "rule_thresholds"}
 DOMAIN_OF_TABLE = {}  # filled lazily
 

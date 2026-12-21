@@ -129,6 +129,44 @@ def api_graph(domain: str | None = Query(default=None),
     return _scrub(service.build_graph(domain, tlist), role)
 
 
+# ---------------------------------------------------------------- network (entity resolution + rings)
+@app.get("/api/network/summary")
+def api_network_summary(x_role: str | None = Header(default=None)):
+    role = _role(x_role)
+    return _scrub(service.network_summary(), role)
+
+
+@app.get("/api/network/rings")
+def api_network_rings(x_role: str | None = Header(default=None)):
+    role = _role(x_role)
+    return _scrub(service.list_rings(), role)
+
+
+@app.get("/api/network/rings/{ring_id}")
+def api_network_ring(ring_id: str, x_role: str | None = Header(default=None)):
+    role = _role(x_role)
+    ring = service.get_ring(ring_id)
+    if not ring:
+        raise HTTPException(404, f"ring not found: {ring_id}")
+    return _scrub(ring, role)
+
+
+@app.get("/api/network/resolved")
+def api_network_resolved(limit: int = Query(default=50, le=200),
+                         x_role: str | None = Header(default=None)):
+    role = _role(x_role)
+    return _scrub(service.resolved_persons(limit=limit), role)
+
+
+@app.get("/api/network/account/{account_id}")
+def api_network_account(account_id: str, x_role: str | None = Header(default=None)):
+    role = _role(x_role)
+    data = service.account_network(account_id)
+    if not data:
+        raise HTTPException(404, f"account not found: {account_id}")
+    return _scrub(data, role)
+
+
 # ---------------------------------------------------------------- ask
 class AskBody(BaseModel):
     q: str

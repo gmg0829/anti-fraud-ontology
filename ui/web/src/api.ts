@@ -64,6 +64,11 @@ export const api = {
     }),
   evalReport: () => request<EvalReport>('/api/eval'),
   evalRun: () => request<EvalReport>('/api/eval/run', { method: 'POST' }),
+  networkSummary: () => request<NetworkSummary>('/api/network/summary'),
+  networkRings: () => request<RingRow[]>('/api/network/rings'),
+  networkRing: (id: string) => request<RingDetail>('/api/network/rings/' + encodeURIComponent(id)),
+  networkResolved: (limit = 50) => request<NetworkResolved>('/api/network/resolved?limit=' + limit),
+  networkAccount: (aid: string) => request<AccountNetwork>('/api/network/account/' + encodeURIComponent(aid)),
 }
 
 function qs(p: Record<string, string | undefined>): string {
@@ -120,6 +125,8 @@ export interface ConceptDetail extends ConceptRow {
   primary_key?: string; backing_table?: string | null; fibo_ref?: string; derived?: boolean
   properties?: ObjectProperty[]; relations?: ObjectRelation[]
   resolution?: Record<string, unknown>; downweight?: Record<string, unknown>
+  detection?: Record<string, unknown>
+  materialized?: Materialized
 }
 
 export interface ObjectProperty {
@@ -186,4 +193,73 @@ export interface EvalReport {
   retrieval_vs_citation?: Record<string, { retrieved: number; cited: number; citation_rate: number | null }>
   rows?: EvalRow[]
   error?: string
+}
+
+// ---------------------------------------------------------------- network (entity resolution + rings)
+export interface SharedMedia {
+  media_type: string; media_value: string; city?: string
+  account_count: number; city_p99?: number
+  high_frequency: boolean; weight_factor: number; flag_reason?: string
+  member_accounts?: number
+}
+
+export interface NetworkSummary {
+  ready?: boolean
+  resolved_persons: number; auto_merged_persons: number; review_candidates: number
+  rings: number; ring_accounts: number; high_frequency_media_count: number
+  high_frequency_media: SharedMedia[]
+}
+
+export interface RingRow {
+  ring_id: string; name: string
+  account_count: number; device_count: number; ip_count: number
+  case_accounts: number; risk_score: number; status: string
+  summary: string; detected_at?: string
+}
+
+export interface RingMember {
+  ring_id: string; account_id: string; customer_id: string
+  shared_devices: number; shared_ips: number; case_count: number
+}
+
+export interface RingGraphNode { id: string; label: string; kind: 'account' | 'device' | 'ip' }
+export interface RingGraphEdge { source: string; target: string; label: string }
+
+export interface RingDetail extends RingRow {
+  members: RingMember[]
+  media: SharedMedia[]
+  graph: { nodes: RingGraphNode[]; edges: RingGraphEdge[] }
+}
+
+export interface ResolvedMember { customer_id: string; confidence: number; evidence: string }
+
+export interface ResolvedPersonRow {
+  resolved_id: string; display_name: string; confidence: number; status: string
+  evidence: string; customer_count: number; account_count: number
+  members: ResolvedMember[]
+}
+
+export interface MatchCandidate {
+  candidate_id: string; customer_a: string; customer_b: string
+  confidence: number; evidence: string; decision: string
+}
+
+export interface NetworkResolved {
+  resolved: ResolvedPersonRow[]
+  review_candidates: MatchCandidate[]
+}
+
+export interface AccountNetwork {
+  account_id: string; customer_id: string
+  ring: { ring_id: string; name: string; risk_score: number; status: string; summary: string; account_count: number } | null
+  resolved: { resolved_id: string; display_name: string; confidence: number; status: string; evidence: string; customer_count: number } | null
+  shared_media: SharedMedia[]
+}
+
+export interface Materialized {
+  type: 'resolved' | 'ring'
+  total: number; auto_merged?: number; review_candidates?: number
+  account_total?: number; high_frequency_media?: number
+  samples?: (ResolvedPersonRow | RingRow)[]
+  candidates?: MatchCandidate[]
 }

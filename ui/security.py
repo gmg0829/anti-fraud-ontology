@@ -10,12 +10,17 @@ restricted literals never appear for analyst.
 from __future__ import annotations
 
 import copy
+import re
 from typing import Any
 
 from core.loader import load_restricted
 
 ROLES = ("analyst", "strategy_team")
 RESTRICTED_MARK = "[受限]"
+# CI check [6] allows public rules to use `>= 1` / `= 1` existence checks; those typology
+# reference expressions are therefore NOT secrets and must not mask legitimate public logic
+# (e.g. R011 `M006 >= 1`) as "[受限]".
+EXISTENCE_CHECK_RE = re.compile(r"^M\d{3}(?:_[A-Z]+)?\s*(?:>=|=)\s*1$")
 
 
 def resolve_role(header: str | None) -> str:
@@ -26,7 +31,8 @@ def resolve_role(header: str | None) -> str:
 def restricted_literals() -> set[str]:
     """Literals that must never appear in analyst-visible responses."""
     r = load_restricted()
-    out = set(r.get("typology_thresholds", {}).values())
+    out = {v for v in r.get("typology_thresholds", {}).values()
+           if isinstance(v, str) and not EXISTENCE_CHECK_RE.match(v.strip())}
     for params in r.get("rule_thresholds", {}).values():
         for k, v in params.items():
             out.add(f"{k}={v}")
@@ -45,9 +51,11 @@ def scrub(obj: Any, role: str, literals: set[str] | None = None) -> Any:
     if isinstance(obj, list):
         return [scrub(v, role, lits) for v in obj]
     if isinstance(obj, str):
-        if any(lit in obj for lit in lits):
-            return RESTRICTED_MARK
-        return obj
+        out = obj
+        for lit in sorted(lits, key=len, reverse=True):
+            if lit and lit in out:
+                out = out.replace(lit, RESTRICTED_MARK)
+        return out
     return obj
 
 

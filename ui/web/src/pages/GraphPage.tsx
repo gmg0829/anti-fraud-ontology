@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Button, Checkbox, Empty, Select, Space, Spin } from 'antd'
+import { Button, Checkbox, Empty, Select, Space, Spin, message } from 'antd'
 import cytoscape from 'cytoscape'
 import type { Core, ElementDefinition } from 'cytoscape'
 import { api, Graph } from '../api'
@@ -24,10 +24,17 @@ export default function GraphPage() {
   const [types, setTypes] = useState<string[]>(ALL_TYPES)
 
   useEffect(() => {
+    if (types.length === 0) {
+      setData({ nodes: [], edges: [] })
+      return
+    }
+    let stale = false
     setLoading(true)
     api.graph({ domain: domain || undefined, types: types.join(',') })
-      .then(setData)
-      .finally(() => setLoading(false))
+      .then((d) => { if (!stale) setData(d) })
+      .catch((e) => { if (!stale) message.error(String(e)) })
+      .finally(() => { if (!stale) setLoading(false) })
+    return () => { stale = true }
   }, [domain, types])
 
   const elements: ElementDefinition[] = useMemo(() => {
@@ -39,18 +46,24 @@ export default function GraphPage() {
         kind: n.kind,
       },
     }))
-    const edges: ElementDefinition[] = (data.edges || []).map((e, i) => ({
-      data: { id: `e${i}`, source: e.source, target: e.target, label: e.label, etype: e.etype },
-    }))
+    const nodeIds = new Set(nodes.map((n) => String(n.data.id)))
+    // Defensive: never feed Cytoscape an edge whose endpoint was filtered out.
+    const edges: ElementDefinition[] = (data.edges || [])
+      .filter((e) => nodeIds.has(e.source) && nodeIds.has(e.target))
+      .map((e, i) => ({
+        data: { id: `e${i}`, source: e.source, target: e.target, label: e.label, etype: e.etype },
+      }))
     return [...nodes, ...edges]
   }, [data])
 
   useEffect(() => {
-    if (!ref.current || elements.length === 0) return
+    // Always tear down the previous instance first, even when the new filter
+    // yields zero elements — otherwise the stale graph stays on screen.
     if (cyRef.current) {
       cyRef.current.destroy()
       cyRef.current = null
     }
+    if (!ref.current || elements.length === 0) return
     const cy: Core = cytoscape({
       container: ref.current,
       elements,
@@ -76,7 +89,12 @@ export default function GraphPage() {
         },
       ],
     })
+    // Distinguish a real click from the mouseup that ends a node drag.
+    let dragged = false
+    cy.on('grab', 'node', () => { dragged = false })
+    cy.on('drag', 'node', () => { dragged = true })
     cy.on('tap', 'node', (evt) => {
+      if (dragged) { dragged = false; return }
       const id = evt.target.id()
       navigate(`/concepts/${id}`)
     })
@@ -111,7 +129,7 @@ export default function GraphPage() {
       <div style={{ marginTop: 8 }}>
         <Space wrap size={12}>
           {Object.entries(KIND_LABEL).map(([k, v]) => <span key={k}><span style={{ display: 'inline-block', width: 10, height: 10, background: KIND_COLOR[k], borderRadius: '50%', marginRight: 4 }} />{v}</span>)}
-          <span><span style={{ display: 'inline-block', width: 10, height: 10, background: '#e67e22', borderRadius: '50%', marginRight: 4 }} />解析实体/团伙（派生对象，仅定义）</span>
+          <span><span style={{ display: 'inline-block', width: 10, height: 10, background: '#e67e22', borderRadius: '50%', marginRight: 4 }} />解析实体/团伙（派生对象，已物化）</span>
         </Space>
       </div>
     </div>

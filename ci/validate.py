@@ -9,6 +9,8 @@ Checks
  6 no thresholds leaked into public files or generated Turtle
  7 rule conflicts: same scenario + overlapping metrics + contradictory action polarity need conflict_resolution
  8 decision-engine config thresholds == restricted ontology file (drift)
+ 9 network materialization: Customer->ResolvedPerson mapping complete, ring members/counts
+   consistent, rings backed by non-high-frequency media, high-frequency media downweighted
 """
 from __future__ import annotations
 
@@ -159,7 +161,72 @@ def validate(o=None, restricted=None, public_texts=None) -> tuple[list[str], lis
         for r in json.loads(cfgp.read_text()):
             if th.get(r["rule_id"]) != r["params"]:
                 errors.append(f"[8] drift: {r['rule_id']} engine params {r['params']} != ontology {th.get(r['rule_id'])}")
+
+    # 9 network materialization (ResolvedPerson / Ring)
+    errors.extend(network_errors(con, tables))
     return errors, warns
+
+
+NETWORK_TABLES = ("resolved_persons", "customer_resolved", "entity_match_candidates",
+                  "rings", "ring_members", "shared_media", "account_shared_media")
+
+
+def network_errors(con, tables) -> list[str]:
+    """Check [9]: entity-resolution / ring materialization is consistent with the base tables."""
+    out: list[str] = []
+    if not all(t in tables for t in NETWORK_TABLES):
+        return out
+    for cid, n in con.execute(
+            "SELECT customer_id, COUNT(*) FROM customer_resolved GROUP BY 1 HAVING COUNT(*) <> 1").fetchall():
+        out.append(f"[9] customer {cid} maps to {n} resolved persons (expected 1)")
+    orphan = con.execute(
+        "SELECT COUNT(*) FROM customer_resolved cr "
+        "LEFT JOIN customers c USING(customer_id) "
+        "LEFT JOIN resolved_persons rp ON rp.resolved_id = cr.resolved_id "
+        "WHERE c.customer_id IS NULL OR rp.resolved_id IS NULL").fetchone()[0]
+    if orphan:
+        out.append(f"[9] customer_resolved has {orphan} orphan rows")
+    bad = con.execute(
+        "SELECT COUNT(*) FROM customer_resolved WHERE confidence < 0 OR confidence > 1").fetchone()[0]
+    if bad:
+        out.append(f"[9] customer_resolved has {bad} rows with confidence outside [0,1]")
+    bad = con.execute(
+        "SELECT COUNT(*) FROM resolved_persons "
+        "WHERE confidence < 0 OR confidence > 1 OR customer_count < 1").fetchone()[0]
+    if bad:
+        out.append(f"[9] resolved_persons has {bad} invalid rows")
+    orphan = con.execute(
+        "SELECT COUNT(*) FROM ring_members rm "
+        "LEFT JOIN accounts a USING(account_id) "
+        "LEFT JOIN rings r ON r.ring_id = rm.ring_id "
+        "WHERE a.account_id IS NULL OR r.ring_id IS NULL").fetchone()[0]
+    if orphan:
+        out.append(f"[9] ring_members has {orphan} orphan rows")
+    for rid, declared, actual in con.execute(
+            "SELECT r.ring_id, r.account_count, COUNT(rm.account_id) FROM rings r "
+            "LEFT JOIN ring_members rm ON rm.ring_id = r.ring_id "
+            "GROUP BY 1, 2 HAVING r.account_count <> COUNT(rm.account_id) OR r.account_count < 3").fetchall():
+        out.append(f"[9] ring {rid} account_count {declared} != members {actual} or < 3")
+    unsupported = con.execute(
+        "SELECT r.ring_id FROM rings r WHERE NOT EXISTS ("
+        "  SELECT 1 FROM ring_members rm"
+        "  JOIN account_shared_media asm ON asm.account_id = rm.account_id"
+        "  JOIN shared_media sm ON sm.media_type = asm.media_type AND sm.media_value = asm.media_value"
+        "  WHERE rm.ring_id = r.ring_id AND NOT sm.high_frequency"
+        "  GROUP BY sm.media_type, sm.media_value"
+        "  HAVING COUNT(DISTINCT rm.account_id) >= 2)").fetchall()
+    for (rid,) in unsupported:
+        out.append(f"[9] ring {rid} has no non-high-frequency shared media evidence")
+    for mt, mv, wf in con.execute(
+            "SELECT media_type, media_value, weight_factor FROM shared_media "
+            "WHERE high_frequency AND weight_factor >= 0.3").fetchall():
+        out.append(f"[9] high-frequency media {mt}:{mv} not downweighted (factor {wf})")
+    bad = con.execute(
+        "SELECT COUNT(*) FROM entity_match_candidates "
+        "WHERE decision NOT IN ('auto_merged','manual_review') OR confidence < 0 OR confidence > 1").fetchone()[0]
+    if bad:
+        out.append(f"[9] entity_match_candidates has {bad} invalid rows")
+    return out
 
 
 def main():

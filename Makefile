@@ -13,6 +13,7 @@ setup:
 data:
 	$(PY) warehouse/generate.py
 	$(PY) warehouse/build_rule_hits.py
+	$(PY) warehouse/build_network.py
 
 validate:
 	$(PY) ci/validate.py

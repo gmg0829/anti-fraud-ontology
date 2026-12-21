@@ -9,7 +9,7 @@
 - **Git 中的 YAML 是唯一事实源**；UC（以及未来的 OpenSPG）只是编译目标，通过适配器写入。
 - **Palantir 风格**：Object Types（主键 + 承载表）、Link Types（基数）、Properties、Action Types（参数/前置条件/角色/副作用/审计字段，**仅描述，永不执行**），外加反欺诈专属概念 Metric / Typology / Rule。
 - **FIBO 对齐**：核心对象可选 `fibo_ref`（客户→Party，账户→Account，交易→Transaction）。
-- **Quantexa 风格实体解析**：公共域含 `解析实体(ResolvedPerson)`（匹配证据 + 置信度 + 归并策略）与 `团伙(Ring)`，高频共享媒介（公共WiFi/热门设备/营业厅终端）降权。
+- **Quantexa 风格实体解析**：公共域含 `解析实体(ResolvedPerson)`（匹配证据 + 置信度 + 归并策略）与 `团伙(Ring)`，高频共享媒介（公共WiFi/热门设备/营业厅终端）降权；两者均由 `warehouse/build_network.py` 从数仓物化为真实表（`resolved_persons`/`customer_resolved`/`entity_match_candidates`/`rings`/`ring_members`/`shared_media`/`account_shared_media`），并由 CI [9] 校验。
 - **双时态**：口径与规则带 `valid_from / valid_to`（业务生效期）+ `recorded_at`（录入时间）。
 - **适配器隔离**：`sync/ontology_client.py` 是唯一接触后端的模块；预留 `OpenSPGBackend` 桩与映射说明。
 
@@ -30,8 +30,8 @@ ci/validate.py + tests/  ;  eval/ (50题对比)  ;  ranking.py (权威度)
 | `ontology/public/` | `domains.yaml`（公共域/电信网络诈骗域/营销域stub）、`object_types.yaml`（13个对象类型、11个关系）、`metrics.yaml`（23个口径，含"新开户"90天 vs 营销域30天的域内重定义）、`typologies.yaml`（5种手法）、`rules.yaml`（11条规则，阈值仅占位符）、`actions.yaml`（6个处置动作）、`policies.yaml`（1份虚构制度） |
 | `ontology/restricted/thresholds.yaml` | 规则阈值与手法参考阈值，**仅 `strategy_team` 可见** |
 | `ontology/generated/` | `ontology.ttl`（由 YAML 生成的 OWL/SKOS Turtle）、`export_uc-real.ttl`（真实 UC 服务端导出）、`export_uc-mock.ttl` |
-| `warehouse/` | `generate.py`（seed 固定，~2000 客户、90 天、5 类手法 + 良性相似样本）、`build_rule_hits.py`（按规则回放生成命中与处置）、`sources/`（合成决策引擎规则配置 JSON、结案记录） |
-| `ci/validate.py` | 8 类检查（见下） |
+| `warehouse/` | `generate.py`（seed 固定，~2000 客户、90 天、5 类手法 + 良性相似样本 + 植入的同一证件/手机/设备与公共 WiFi 信号）、`build_rule_hits.py`（按规则回放生成命中与处置）、`build_network.py`（实体解析 + 团伙检测 + 高频媒介降权物化）、`sources/`（合成决策引擎规则配置 JSON、结案记录） |
+| `ci/validate.py` | 9 类检查（见下） |
 | `sync/` | `ontology_client.py`（适配器 + 中文同义词表 + 角色过滤 + 权威度重排）、`render.py`、`push.py` |
 | `connectors/` | `rule_config.py`、`case_closure.py`（上游 `Connector`/`SnippetItem` 风格），`review.py`（审核队列 CLI：extract/list/approve/reject/sync/promote） |
 | `ranking.py` | 权威度 = 来源权重(制度1.0>已发布Page0.8>规则配置0.6>草稿0.5>案件0.4>SQL日志0.2) × 认证(1.5) × 引用(1+ln(1+n)) × 新鲜度(半衰期180天) |
@@ -72,8 +72,9 @@ UC_BACKEND=real make sync demo eval
 6. 无阈值泄露：公开 YAML 与生成的 Turtle 中不得出现受限阈值表达式；规则逻辑中数值比较须用 `{tN}` 占位（仅允许 `>=1`/`=1`/`>0` 存在性判断）
 7. 规则冲突：同场景、指标重叠、动作极性相反（放行 vs 拦截/核实）须声明 `conflict_resolution`（示例：R011 放行 vs R008 电话核实）
 8. 漂移：决策引擎配置中的阈值与受限本体文件一致
+9. 网络物化：`ResolvedPerson`/`Ring` 映射一一对应、无孤儿行、置信度在 [0,1]、团伙成员数与声明一致且 ≥3、团伙有非高频共享媒介证据、高频媒介权重已降权、匹配候选决策合法
 
-pytest 用注入错误的方式验证 [4][5][6][7] 能被检出（7 个用例）。
+pytest 用注入错误的方式验证 [4][5][6][7][9] 能被检出；另有实体解析/团伙检测不变量测试（`tests/test_network.py`）。
 
 ## 评测结果（`make eval`，mock-LLM 路由）
 
@@ -136,6 +137,7 @@ bash scripts/start_backend.sh   # 只起后端（复用已构建的 dist）
 | 概念浏览 `/concepts` | 域筛选 + 类型 Tab（指标/手法/规则/动作/对象类型/政策）+ 搜索（name/synonyms/ID）+ 双时态「查看日期」（所选日期会带到详情页） |
 | 概念详情 `/concepts/:id` | 按类型展示；指标可「试算」（后端在 DuckDB 上执行，返回分布摘要 + 前 20 行）；规则按角色替换阈值、实时误报率、变更历史时间线；对象类型含主键/底表/属性(含 FIBO 外链)/关系基数；动作只读 |
 | 关系图 `/graph` | Cytoscape 力导图：规则→指标/手法/动作、手法→指标、对象类型 Link；按域/类型过滤，点击节点跳详情；派生对象（解析实体/团伙）橙色单独着色 |
+| 团伙图谱 `/network` | 实体解析 + 团伙检测物化结果：顶部统计（解析实体/自动归并/人工复核候选/团伙/团伙账户/高频媒介）；账户号查询（所属团伙、解析实体、共用媒介含降权标记）；团伙列表 + 详情（成员表、共用设备/IP 与成员二部图、风险分与状态、摘要）；解析实体（自动归并，可展开成员证据）与人工复核候选；高频共享媒介（降权原因、P99 与权重）。只读展示，不触发处置 |
 | 策略分析助手 `/ask` | 调 `Assistant.answer(q, role)`，展示答案/引用（点击引用按 Page→概念映射跳转到详情页）/执行 SQL；可并排「无本体基线」；无法回答自动进缺口队列 |
 | 治理 `/governance` | CI 面板（一键运行 ci/validate.py 显示错误/警告含规则冲突）、知识缺口队列（指派负责人）、待审草稿（权威度分、来源、通过/驳回/修改后通过；通过 = YAML 补丁 + 跑 CI（把补丁合并进公开 YAML 后真实验证，泄露检出等检查生效）+ 本地 commit，commit 失败如实报错并将草稿置为 failed；「全部恢复为待审」便于演示） |
 | 评估 `/eval` | 读 `eval/report*.md` 与 `eval/report.json`：按类别有/无本体准确率、泄露次数；可页面重跑 |
@@ -148,6 +150,8 @@ GET  /api/concepts?type=&domain=&q=&asof=   GET /api/concepts/{id}?asof=
 GET  /api/concepts/by-page?page=pages/...   （引用跳转：Page → 概念）
 POST /api/metrics/{id}/run        （只读 SQL，10s 超时，行数上限）
 GET  /api/graph?domain=&types=
+GET  /api/network/summary  GET /api/network/rings  GET /api/network/rings/{ring_id}
+GET  /api/network/resolved?limit=   GET /api/network/account/{account_id}
 POST /api/ask {q, role, compare_baseline}   （本体后端不可达时返回 503 + 提示，不再 500）
 POST /api/ci/validate   GET /api/gaps   POST /api/gaps/{id}/assign
 GET  /api/drafts        POST /api/drafts/decision {draft_id, action, reviewer, note}
@@ -178,7 +182,7 @@ GET  /api/eval          POST /api/eval/run
 - **权限是"双保险"而非服务端强制**：UC 的 snippet 可见性依赖表权限（阈值 snippet 已链接到 `antifraud.restricted.rule_thresholds`），但本次 UC 未开启鉴权，因此实际起作用的是适配器的客户端角色过滤。生产需开启 UC 鉴权并对受限表授权给 strategy_team。另外：UC 中**已发布 Page 对能看到域的所有人可见**，所以受限内容只能走"链接受限表的 snippet"，不能放进 Page。
 - 真实 UC 中 snippet 的 `domains` 返回为空（尽管所链接表已打域标签），未深究原因；mock 会按标签推导域。
 - 助手是关键词/模板路由（mock-LLM），对未见过的问法泛化有限；LLM 模式只预留了接口。
-- `IP`、`手机号` 对象类型以 `login_events` / `customers` 列承载，未建独立维表；`解析实体`/`团伙` 为派生对象，只有定义没有物化计算。
+- `IP`、`手机号` 对象类型以 `login_events` / `customers` 列承载，未建独立维表；`解析实体`/`团伙` 已物化（`warehouse/build_network.py`），但仅为合成数据上的离线批算，无增量更新/人工裁决写回，团伙检测为连通分量而非带权社区发现，人工复核候选只生成不落决策。
 - mock 不实现鉴权、分页、幂等、fail-safe；`/knowledge/export` 只输出极简 Turtle。
 - 合成数据中部分规则误报率为 0（如 R003/R004），不够真实。
 - OpenSPG 适配器仅为桩（未安装 OpenSPG）。
@@ -187,6 +191,6 @@ GET  /api/eval          POST /api/eval/run
 
 1. 开启 UC 鉴权，建 analyst / strategy_team 两个主体并授权受限表，验证服务端强制的 snippet 过滤。
 2. 接入真实 LLM（OpenAI 兼容）做问题理解与回答措辞，数值仍由 SQL 注入；用独立作者编写的盲测题集重测。
-3. 实现 ResolvedPerson / Ring 的物化计算（实体解析 + 社区发现 + 高频媒介降权），并作为新口径接入。
+3. 实体解析/团伙检测接入增量更新与人工复核写回，并把团伙风险分作为新口径接入规则/看板。
 4. 实现 OpenSPG 适配器（Object Type→EntityType，Rule→KGDSL 规则，Snippet→KAG chunk）。
 5. 规则冲突检查扩展到条件区间重叠的形式化判断；口径变更自动影响分析（哪些规则/看板受影响）。
